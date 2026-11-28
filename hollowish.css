@@ -849,6 +849,249 @@ body.ownlist ::selection {
 	color: var(--ss-soft);
 }
 
+/* ---------- popups ---------- */
+
+/* "Set as completed?" / "Move to watching?" prompts (MAL's fancybox).
+   Padding and size sit on the inner box: fancybox measures it before showing the popup. */
+body.ownlist #fancybox-overlay {
+	background: var(--ss-ink) !important;
+}
+body.ownlist #fancybox-wrap:has(#fancybox-confirm-yes-button) #fancybox-outer {
+	background: var(--ss-paper) !important;
+	border-radius: 22px;
+	box-shadow: 0 0 0 3px var(--ss-ink), 6px 8px 0 3px var(--ss-completed);
+	animation: ss-pop 0.35s var(--ss-bounce);
+}
+body.ownlist #fancybox-wrap:has(#fancybox-confirm-yes-button) #fancybox-content {
+	background: none !important;
+	border-color: transparent !important;
+}
+body.ownlist #fancybox-wrap:has(#fancybox-confirm-yes-button) .fancybox-bg {
+	display: none;
+}
+body.ownlist div:has(> div > #fancybox-confirm-yes-button) {
+	box-sizing: border-box;
+	width: 340px !important;
+	padding: 14px 8px 12px;
+	color: var(--ss-ink) !important;
+	font: 600 17px/1.35 var(--ss-display) !important;
+}
+body.ownlist div:has(> #fancybox-confirm-yes-button) {
+	display: flex;
+	flex-direction: column;
+	gap: 6px; /* counted twice: the &nbsp; between the buttons is a flex item too */
+	margin-top: 14px !important;
+	font-size: 0;
+}
+body.ownlist #fancybox-confirm-yes-button,
+body.ownlist #fancybox-confirm-no-button {
+	appearance: none;
+	width: 100%;
+	margin: 0;
+	padding: 8px 18px;
+	border: 3px solid var(--ss-ink) !important;
+	border-radius: 999px;
+	background: var(--ss-completed) !important;
+	box-shadow: 0 4px 0 var(--ss-ink);
+	color: var(--ss-ink) !important;
+	font: 600 14px/1.4 var(--ss-display);
+	cursor: pointer;
+	transition: transform 0.3s var(--ss-bounce), box-shadow 0.3s var(--ss-bounce);
+}
+body.ownlist #fancybox-confirm-no-button {
+	background: var(--ss-paper-2) !important;
+}
+body.ownlist #fancybox-confirm-yes-button:hover,
+body.ownlist #fancybox-confirm-no-button:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 6px 0 var(--ss-ink);
+}
+body.ownlist #fancybox-confirm-yes-button:active,
+body.ownlist #fancybox-confirm-no-button:active {
+	transform: translateY(3px);
+	box-shadow: 0 1px 0 var(--ss-ink);
+}
+
+/* close buttons: the same round sticker on both popups */
+body.ownlist #fancybox-wrap #fancybox-close,
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content button.btn-close {
+	box-sizing: border-box;
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	border: 3px solid var(--ss-ink) !important;
+	border-radius: 50% !important;
+	background: var(--ss-accent) !important;
+	box-shadow: 0 3px 0 var(--ss-ink);
+	color: var(--ss-ink) !important;
+	opacity: 1 !important;
+	text-align: center;
+	transition: transform 0.3s var(--ss-bounce);
+}
+body.ownlist #fancybox-wrap #fancybox-close::before,
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content button.btn-close::before {
+	content: "\00d7";
+	display: block;
+	font: 700 22px/28px var(--ss-display);
+	translate: 0 -2px;
+}
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content button.btn-close > i {
+	display: none;
+}
+body.ownlist #fancybox-wrap #fancybox-close:hover,
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content button.btn-close:hover {
+	transform: rotate(90deg) scale(1.1);
+}
+
+/* episode / chapter rating (and the other dialogs in the same modal);
+   !important because MAL's .dark-mode copies of these rules are more specific */
+body.ownlist .mal-modal-backdrop {
+	background-color: var(--ss-ink) !important;
+}
+body.ownlist .mal-modal .mal-modal-dialog {
+	box-shadow: none !important;
+}
+body.ownlist .mal-modal.show .mal-modal-dialog {
+	animation: ss-pop 0.4s var(--ss-bounce);
+}
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content {
+	background: var(--ss-paper) !important;
+	border: 3px solid var(--ss-ink) !important;
+	border-radius: 24px;
+	box-shadow: 6px 8px 0 var(--ss-plan);
+	color: var(--ss-ink) !important;
+	font-family: var(--ss-text);
+}
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-header {
+	padding: 14px 60px 13px 22px;
+	background: var(--ss-plan) !important;
+	border-bottom: 3px solid var(--ss-ink) !important;
+	border-radius: 20px 20px 0 0;
+	color: var(--ss-ink) !important;
+}
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-header .row.row1 .title {
+	color: var(--ss-ink) !important;
+	font: 600 18px/1.3 var(--ss-display);
+}
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-header .row.row1 .subtitle {
+	color: var(--ss-ink) !important;
+	font: 700 13px/1.4 var(--ss-text);
+}
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content button.btn-close {
+	top: 14px;
+	right: 16px;
+}
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body {
+	background: none !important;
+	color: var(--ss-ink) !important;
+}
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score-label {
+	margin: 16px 22px 12px !important;
+	color: var(--ss-ink) !important;
+	font: 600 16px/1.35 var(--ss-display) !important;
+}
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score-label .caution {
+	display: block;
+	color: #a82346 !important;
+	font: 700 12px/1.5 var(--ss-text);
+}
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score {
+	margin: 0 22px 16px !important;
+}
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score li {
+	margin: 0 0 11px !important;
+}
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score li a {
+	--ss-vote: var(--ss-completed);
+	position: relative;
+	padding: 8px 16px !important;
+	background: var(--ss-vote) !important;
+	border: 3px solid var(--ss-ink) !important;
+	border-radius: 999px !important;
+	box-shadow: 0 4px 0 var(--ss-ink);
+	color: var(--ss-ink) !important;
+	font: 600 15px/1.4 var(--ss-display);
+	transition: transform 0.3s var(--ss-bounce), box-shadow 0.3s var(--ss-bounce);
+}
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score li a[rel="4"] { --ss-vote: var(--ss-watching); }
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score li a[rel="3"] { --ss-vote: var(--ss-onhold); }
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score li a[rel="2"] { --ss-vote: #ffa06b; }
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score li a[rel="1"] { --ss-vote: var(--ss-dropped); }
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score li a:hover {
+	transform: translate(5px, -2px);
+	box-shadow: 0 6px 0 var(--ss-ink);
+}
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score li a:active {
+	transform: translateY(3px);
+	box-shadow: 0 1px 0 var(--ss-ink);
+}
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score li a::after {
+	right: 16px !important;
+}
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score-footer {
+	margin: 0 14px;
+	padding: 0 0 14px;
+	background: none !important;
+	border: 0 !important;
+}
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score-footer a {
+	display: inline-block;
+	padding: 5px 12px !important;
+	border-radius: 999px !important;
+	color: var(--ss-muted) !important;
+	font: 800 13px/1.4 var(--ss-text);
+}
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score-footer a:hover {
+	background: var(--ss-paper-2) !important;
+	color: var(--ss-ink) !important;
+}
+/* after voting: write a reply */
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-reply {
+	margin: 0 22px 12px !important;
+	padding: 0 !important;
+	background: none !important;
+	border: 0 !important;
+}
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body textarea {
+	background: #fff !important;
+	border: 3px solid var(--ss-ink) !important;
+	border-radius: 14px !important;
+	color: var(--ss-ink) !important;
+	font: 600 14px/1.5 var(--ss-text) !important;
+}
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body textarea::placeholder {
+	color: var(--ss-muted) !important;
+	opacity: 1;
+}
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-reply .textarea {
+	padding: 10px 12px !important;
+}
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .mal-btn {
+	height: auto;
+	padding: 5px 18px;
+	background: var(--ss-accent) !important;
+	border: 3px solid var(--ss-ink) !important;
+	border-radius: 999px;
+	box-shadow: 0 3px 0 var(--ss-ink);
+	color: var(--ss-ink) !important;
+	font: 600 14px/1.4 var(--ss-display);
+}
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .mal-btn.outline {
+	background: var(--ss-paper-2) !important;
+}
+body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .error {
+	color: #a82346 !important;
+	font: 700 13px/1.5 var(--ss-text);
+}
+body.ownlist #fancybox-wrap :is(input, a):focus-visible,
+body.ownlist .mal-modal :is(a, button, textarea):focus-visible {
+	outline: 3px solid var(--ss-ink);
+	outline-offset: 3px;
+}
+@keyframes ss-pop {
+	from { scale: 0.8; }
+}
+
 /* ---------- Bleach bits in the side margins (wide screens only) ----------
    left:  Hyorinmaru, a hell butterfly, Zangetsu, Benihime
    right: Katen Kyokotsu, Getsuga Tensho, the Quincy cross, a hell butterfly, Nozarashi */
@@ -1000,6 +1243,10 @@ body.ownlist::after {
 	}
 	.ownlist * {
 		transition: none !important;
+	}
+	.ownlist #fancybox-outer,
+	.ownlist .mal-modal-dialog {
+		animation: none !important;
 	}
 	.ownlist .list-table > tbody.list-item:hover {
 		transform: none !important;
