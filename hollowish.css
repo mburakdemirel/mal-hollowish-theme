@@ -543,6 +543,10 @@ body.ownlist ::selection {
 	font-size: 11px;
 	color: var(--ss-muted);
 }
+/* no note yet: drop the "Add notes" link, only keep "Edit" on real notes */
+.ownlist .list-table .list-table-data .data.title .notes:has(.text:empty) .edit {
+	display: none;
+}
 
 /* score: a round star sticker on the cover */
 .ownlist .list-table .list-table-data .data.score {
@@ -700,6 +704,17 @@ body.ownlist ::selection {
 	align-items: center;
 	gap: 2px;
 }
+/* completed: MAL only prints the total, so dress it up as "✓ 11 ep" */
+.ownlist .list-table .list-table-data:has(.data.status.completed) .data.progress > div > span:only-child::before {
+	content: "✓ ";
+	color: var(--ss-completed);
+	-webkit-text-stroke: 0.5px var(--ss-ink);
+	font-weight: 700;
+}
+.ownlist .list-table .list-table-data:has(.data.status.completed) .data.progress > div > span:only-child::after {
+	content: " ep";
+	color: var(--ss-muted);
+}
 /* when the +1 button is there, the type steps aside so progress has room */
 .ownlist .list-table .list-table-data:has(.icon-add-episode) .data.type {
 	visibility: hidden;
@@ -770,7 +785,7 @@ body.ownlist ::selection {
 
 /* "More" panel */
 .ownlist .list-table .more-info {
-	display: block;
+	display: none;
 	margin-top: 10px;
 	background: var(--ss-paper-2);
 	border: 2px solid var(--ss-ink);
@@ -778,8 +793,9 @@ body.ownlist ::selection {
 	max-height: 280px;
 	overflow: auto;
 }
-.ownlist .list-table .more-info[style*="none"] {
-	display: none !important;
+/* only show once MAL opens it via "More" (sets an inline display) */
+.ownlist .list-table .more-info[style*="display"]:not([style*="none"]) {
+	display: block;
 }
 .ownlist .list-table .more-info .more-content {
 	display: block;
