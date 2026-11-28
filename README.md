@@ -2,6 +2,8 @@
 
 Custom CSS for MyAnimeList's **modern** anime list. Your list becomes a grid of sticker cards: chunky ink outlines, rounded corners and bouncy hovers, with a few Bleach bits floating around.
 
+![Hollowish theme on a MyAnimeList anime list](docs/preview.jpg)
+
 - **Sticker cards.** Each card's offset shadow shows its status: watching sky blue, completed mint, on hold yellow, dropped pink, plan to watch lavender.
 - **Score moods.** The score sits in a round sticker that warms up with the score. 9 and 10 burn with a cartoon flame. Anything under 4 cracks, sags, gets a rain cloud, and its cover fades.
 - **+1 episode.** When you're logged in on your own list, MAL's +1 episode link becomes a big round button.

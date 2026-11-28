@@ -329,7 +329,7 @@ body.ownlist ::selection {
 .ownlist .list-table {
 	display: grid !important;
 	grid-template-columns: repeat(auto-fill, minmax(min(176px, 40vw), 1fr));
-	gap: 30px 24px;
+	gap: 58px 24px;
 	width: 100%;
 	margin: 46px 0 0;
 	padding: 0 8px 70px 0;
