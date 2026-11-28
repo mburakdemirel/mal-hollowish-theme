@@ -1,0 +1,3382 @@
+<title>Hollowish — MAL teması</title>
+<style id="mal-base">
+    body.ownlist {
+          background-image: url("https://cdn.myanimelist.net/s/common/uploaded_files/1455540188-934a8b8942494df1086f9402bbb5330b.png");
+              background-attachment: fixed;
+              background-position: center top;
+              background-repeat: repeat\2D x;
+        }
+
+    .list-unit .list-stats a {
+  color: unset;
+  text-decoration: none;
+}
+
+.floatRightHeader
+{
+  float: right;
+  font-weight: normal;
+  font-size: 11px;
+  padding-right: 2px;
+  margin-right: 8px;
+}
+
+            #advanced-options {
+    position: absolute;
+    top: 24px;
+    left: 0;
+    right: 0;
+    background-color: #F6F6F6;
+    display: none;
+    width: 860px;
+    margin: 0 auto;
+    padding: 25px 0px 30px;
+    border: #EBEBEB 1px solid;
+    -moz-box-shadow: 0px 2px 8px 0px rgba(0,0,0,0.3);
+    -webkit-box-shadow: 0px 2px 8px 0px rgba(0,0,0,0.3);
+    -o-box-shadow: 0px 2px 8px 0px rgba(0,0,0,0.3);
+    -ms-box-shadow: 0px 2px 8px 0px rgba(0,0,0,0.3);
+    box-shadow: 0px 2px 8px 0px rgba(0,0,0,0.3);
+    color: #323232;
+    text-align: left;
+    font-family: 'Helvetica neue', Helvetica, "lucida grande", tahoma, verdana, arial, sans-serif;
+    z-index: 1101;
+}
+#advanced-options .advanced-options-header {
+    width: 750px;
+    margin: 0px auto;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #BEBEBE;
+    font-size: 16px;
+}
+
+#advanced-options .advanced-options-header .description {
+    font-size: 12px;
+    font-weight: normal;
+    margin-left: 8px;
+}
+
+#advanced-options select {
+    -ms-appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url(/img/pc/ownlist/icon_pulldown_triangle.png);
+    background-repeat: no-repeat;
+    background-position: center right;
+    background-size: 18px 8px;
+    background-color: #FFFFFF;
+    display: inline-block;
+    height: 25px;
+    padding: 4px 20px 4px 4px;
+    padding-right: 4px\0;
+    border: #BEBEBE 1px solid;
+    border-radius: 0px;
+    font-size: 12px;
+}
+#advanced-options select::-ms-expand {
+    display: none;
+}
+
+#advanced-options select:disabled {
+    background-image: url(/img/pc/ownlist/icon_pulldown_triangle_disable.png);
+    color: #9B9B9B;
+}
+
+#advanced-options input[type=text] {
+    padding: 4px;
+    border: #BEBEBE 1px solid;
+}
+
+#advanced-options input:focus {
+    outline: none;
+}
+
+/* sort */
+#advanced-options .sort-widget {
+    margin: 0px auto;
+    padding: 12px 0px 0px;
+    width: 750px;
+}
+#advanced-options .sort-widget:last-of-type {
+    padding-bottom: 45px;
+}
+
+#advanced-options .sort-widget select {
+    width: 172px;
+    margin-right: 8px;
+}
+
+#advanced-options .sort-widget input[type=radio] {
+    display: none;
+}
+#advanced-options .sort-widget input[type=radio] + label {
+    background-color: #FFFFFF;
+    display: inline-block;
+    width: 56px;
+    padding: 5px 0px;
+    border: #BEBEBE 1px solid;
+    border-radius: 4px;
+    color: #323232;
+    font-size: 12px;
+    text-align: center;
+    cursor: pointer;
+}
+#advanced-options .sort-widget input[type=radio]:checked + label {
+    background-color: #4065BA;
+    border: #4065BA 1px solid;
+    color: #FFFFFF;
+}
+#advanced-options .sort-widget input[type=radio]:disabled + label {
+    border: #BEBEBE 1px solid;
+    color: #9B9B9B;
+}
+#advanced-options .sort-widget input[type=radio]:checked:disabled + label {
+    background-color: #FFFFFF;
+    border: #BEBEBE 1px solid;
+    color: #9B9B9B;
+}
+
+/* filter */
+#advanced-options .filter-widget {
+    margin: 0px auto;
+    padding: 12px 0px 0;
+    width: 750px;
+}
+
+#advanced-options .filter-widget select {
+    margin-right: 8px;
+    font-size: 12px;
+}
+
+#advanced-options .filter-widget.title input[type=text] {
+    width: 360px;
+}
+
+#advanced-options .filter-widget.airing-status select,
+#advanced-options .filter-widget.publishing-status select {
+    width: 152px;
+}
+
+#advanced-options .filter-widget.producer select,
+#advanced-options .filter-widget.magazine select {
+    width: 360px;
+}
+
+#advanced-options .filter-widget.aired-date select.year,
+#advanced-options .filter-widget.published-date select.year {
+    width: 80px;
+}
+
+#advanced-options .filter-widget.aired-date select.month,
+#advanced-options .filter-widget.published-date select.month,
+#advanced-options .filter-widget.aired-date select.day,
+#advanced-options .filter-widget.published-date select.day {
+    width: 60px;
+}
+
+#advanced-options .filter-widget.aired-date .text,
+#advanced-options .filter-widget.published-date .text {
+    display: inline-block;
+    margin-right: 4px;
+    font-size: 12px;
+}
+
+#advanced-options .filter-widget.aired-season select.year {
+    width: 80px;
+}
+
+#advanced-options .filter-widget.aired-season select.season {
+    width: 110px;
+}
+
+#advanced-options .sort-widget .widget-header,
+#advanced-options .filter-widget .widget-header {
+    display: inline-block;
+    width: 110px;
+    font-size: 12px;
+    font-family: 'Helvetica neue', Helvetica, "lucida grande", tahoma, verdana, arial, sans-serif;
+}
+
+#advanced-options .sort-widget:last-of-type,
+#advanced-options .filter-widget:last-of-type {
+    padding-bottom: 40px;
+}
+
+#advanced-options .advanced-options-button {
+    width: 750px;
+    margin: 0px auto;
+    padding: 12px 0px 0px;
+    border-top: 1px solid #BEBEBE;
+    text-align: center;
+}
+
+#advanced-options .btn-apply,
+#advanced-options .btn-clear {
+    background-color: rgba(64, 101, 186, 1);
+    display: inline-block;
+    width: 135px;
+    margin: 0 4px;
+    padding: 6px 0px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #FFFFFF;
+    text-align: center;
+    -moz-transition-property: all;
+    -o-transition-property: all;
+    -webkit-transition-property: all;
+    transition-property: all;
+    -moz-transition-duration: 0.3s;
+    -o-transition-duration: 0.3s;
+    -webkit-transition-duration: 0.3s;
+    transition-duration: 0.3s;
+    -moz-transition-timing-function: ease-in-out;
+    -o-transition-timing-function: ease-in-out;
+    -webkit-transition-timing-function: ease-in-out;
+    transition-timing-function: ease-in-out
+}
+
+#advanced-options .btn-apply:hover,
+#advanced-options .btn-clear:hover {
+  background-color: rgba(64, 101, 186, 0.8);
+}
+
+
+/**
+ * General Styles
+ */
+
+body {
+    margin: 0 0 0 0;
+    text-align: center;
+    font-family: Verdana, Arial;
+    font-size: 11px;
+}
+
+td {
+    line-height: 1.5em;
+}
+
+a {
+    color: #1d439b;
+    text-decoration: none;
+}
+
+#footer-block {
+    padding: 15px 0;
+    background-color: #2E51A2;
+    color: #FFFFFF;
+    font-family: Avenir, "lucida grande", tahoma, verdana, arial, sans-serif;
+}
+
+#copyright {
+    font-size: 12px;
+    color: #9caed9;
+    padding-top: 3px;
+    text-align: center;
+}
+
+#recaptcha-terms {
+    font-size: 8px;
+    margin-top: 4px;
+    color: #9caed9;
+}
+#recaptcha-terms a {
+    color: #9caed9;
+}
+#recaptcha-terms a:hover {
+    color: #e5eaf5;
+}
+
+.grecaptcha-badge {
+    visibility: hidden;
+}
+
+/*
+ * Header
+ */
+.header a {
+    font-weight: bold;
+    color: #fff;
+}
+.header a:hover {
+    text-decoration: underline;
+}
+
+.header {
+    position: relative;
+    color: #fff;
+    display: block;
+    width: 1060px;
+    height: 70px;
+    margin: 0 auto
+}
+
+.header .header-title {
+    position: absolute;
+    top: 21px;
+    background-image: url("/img/pc/ownlist/logo_mal.png");
+    background-position: left top;
+    background-repeat: no-repeat;
+    background-size: auto 36px;
+    display: block;
+    width: 240px;
+    height: 36px;
+    text-indent: -9999px;
+    overflow: hidden
+}
+
+.header .header-menu {
+    position: absolute;
+    top: 25px;
+    right: 4px
+}
+.header .header-menu.other {
+    top: 18px;
+}
+
+.header .header-menu .btn-menu {
+    display: block;
+    text-align: right;
+    font-size: 16px;
+}
+
+.header .header-menu .header-info {
+    font-size: 1.0em;
+    margin-top: 6px;
+    margin-right: 15px;
+    text-align: right;
+}
+
+.header .username {
+    font-weight: bold;
+}
+
+.header .header-menu .list-menu {
+    position: absolute;
+    top: 25px;
+    right: -4px;
+    background-color: #ffffff;
+    display: none;
+    border: #2E51A2 1px solid;
+    -moz-box-shadow: rgba(0, 0, 0, 0.4) 0 0 10px;
+    -webkit-box-shadow: rgba(0, 0, 0, 0.4) 0 0 10px;
+    box-shadow: rgba(0, 0, 0, 0.4) 0 0 10px;
+    z-index: 1;
+}
+
+.header .header-menu .list-menu .icon-menu {
+    display: block;
+    width: 150px;
+    height: 30px;
+    color: #2E51A2;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    -moz-transition-property: all;
+    -o-transition-property: all;
+    -webkit-transition-property: all;
+    transition-property: all;
+    -moz-transition-duration: 0.3s;
+    -o-transition-duration: 0.3s;
+    -webkit-transition-duration: 0.3s;
+    transition-duration: 0.3s;
+    -moz-transition-timing-function: ease-in-out;
+    -o-transition-timing-function: ease-in-out;
+    -webkit-transition-timing-function: ease-in-out;
+    transition-timing-function: ease-in-out
+}
+
+.header .header-menu .list-menu .icon-menu:hover {
+    background-color: #e1e7f5
+}
+
+.header .header-menu .list-menu .icon-menu svg.icon {
+    position: absolute;
+    fill: #2E51A2;
+    left: 12px;
+    top: 4px;
+}
+
+.header .header-menu .list-menu .icon-menu .text {
+    position: absolute;
+    left: 52px;
+    top: 6px;
+}
+
+/**
+ * Floating Menu
+ */
+.list-menu-float {
+    position: fixed;
+    display: block;
+    top: 20%;
+    width: 50px;
+    border: #EBEBEB 1px solid;
+    z-index: 2
+}
+
+.list-menu-float .icon-menu {
+    position: relative;
+    background-color: #f6f6f6;
+    display: block;
+    width: 50px;
+    height: 50px;
+    opacity: 1;
+    -moz-transition-property: all;
+    -o-transition-property: all;
+    -webkit-transition-property: all;
+    transition-property: all;
+    -moz-transition-duration: 0.3s;
+    -o-transition-duration: 0.3s;
+    -webkit-transition-duration: 0.3s;
+    transition-duration: 0.3s;
+    -moz-transition-timing-function: ease-in-out;
+    -o-transition-timing-function: ease-in-out;
+    -webkit-transition-timing-function: ease-in-out;
+    transition-timing-function: ease-in-out;
+}
+
+/* SVG */
+.list-menu-float .icon-menu svg.icon {
+    position: absolute;
+    fill: #323232;
+}
+.list-menu-float .icon-menu:hover svg.icon {
+    position: absolute;
+    fill: #ffffff;
+}
+
+.list-menu-float .icon-menu.profile {
+    background-size: cover;
+}
+
+.list-menu-float .icon-menu.quick-add {}
+.list-menu-float .icon-menu.quick-add svg.icon-quick-add {
+    left: 13px;
+    top: 12px;
+}
+
+.list-menu-float .icon-menu.anime-list {}
+.list-menu-float .icon-menu.anime-list svg.icon-anime-list {
+    left: 13px;
+    top: 12px;
+}
+
+.list-menu-float .icon-menu.manga-list {}
+.list-menu-float .icon-menu.manga-list svg.icon-manga-list {
+    left: 13px;
+    top: 12px;
+}
+
+.list-menu-float .icon-menu.statistics svg.icon-statistics {
+    left: 13px;
+    top: 12px;
+}
+
+.list-menu-float .icon-menu.history {}
+.list-menu-float .icon-menu.history svg.icon-history {
+    left: 13px;
+    top: 12px;
+}
+
+.list-menu-float .icon-menu.export {}
+.list-menu-float .icon-menu.export svg.icon-export {
+    left: 13px;
+    top: 12px;
+}
+
+.list-menu-float .icon-menu.login {}
+.list-menu-float .icon-menu.login svg.icon-login {
+    left: 13px;
+    top: 12px;
+}
+
+.list-menu-float .icon-menu.logout {}
+.list-menu-float .icon-menu.logout svg.icon-logout {
+    left: 13px;
+    top: 14px;
+}
+
+.list-menu-float .icon-menu.setting {}
+.list-menu-float .icon-menu.setting svg.icon-setting {
+    left: 13px;
+    top: 13px;
+}
+
+.list-menu-float .icon-menu .text {
+    position: absolute;
+    top: 14px;
+    left: 50px;
+    width: 0;
+    display: inline-block;
+    color: #ffffff;
+    font-size: 1.4em;
+    font-family: 'Helvetica neue', Helvetica, "lucida grande", tahoma, verdana, arial, sans-serif;
+    text-align: center;
+    vertical-align: middle;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 0;
+    -moz-transition-property: all;
+    -o-transition-property: all;
+    -webkit-transition-property: all;
+    transition-property: all;
+    -moz-transition-duration: 0.3s;
+    -o-transition-duration: 0.3s;
+    -webkit-transition-duration: 0.3s;
+    transition-duration: 0.3s;
+    -moz-transition-timing-function: ease-in-out;
+    -o-transition-timing-function: ease-in-out;
+    -webkit-transition-timing-function: ease-in-out;
+    transition-timing-function: ease-in-out
+}
+
+.list-menu-float .icon-menu:not(.profile):hover {
+    background-color: #4065BA;
+    width: 145px;
+}
+
+.list-menu-float .icon-menu:hover .text {
+    width: 94px;
+    opacity: 1
+}
+
+/* setting */
+.list-menu-float .icon-menu.setting .text {
+    top: 0px;
+    width: 0px;
+    height: 100px;
+    opacity: 0;
+    -moz-transition-property: all;
+    -o-transition-property: all;
+    -webkit-transition-property: all;
+    transition-property: all;
+    -moz-transition-duration: 0.3s;
+    -o-transition-duration: 0.3s;
+    -webkit-transition-duration: 0.3s;
+    transition-duration: 0.3s;
+    -moz-transition-timing-function: ease-in-out;
+    -o-transition-timing-function: ease-in-out;
+    -webkit-transition-timing-function: ease-in-out;
+    transition-timing-function: ease-in-out
+}
+.list-menu-float .icon-menu.setting:hover .text {
+    top: 0px;
+    width: 114px;
+    height: 100px;
+    opacity: 1
+}
+
+.list-menu-float .icon-menu.setting .text .link-list-setting,
+.list-menu-float .icon-menu.setting .text .link-style-setting {
+    display: block;
+    opacity: 0;
+}
+
+.list-menu-float .icon-menu.setting:hover .text .link-list-setting,
+.list-menu-float .icon-menu.setting:hover .text .link-style-setting {
+    position: absolute;
+    background-color: #4065BA;
+    display: block;
+    width: 110px;
+    height: 50px;
+    line-height: 50px;
+    text-decoration: none;
+    color: #ffffff;
+    opacity: 1;
+}
+.list-menu-float .icon-menu.setting:hover .text .link-list-setting {
+    top: 0px;
+}
+
+.list-menu-float .icon-menu.setting:hover .text .link-style-setting {
+    border-top: #EBEBEB 1px solid;
+    top: 50px;
+}
+
+
+/**
+ * List Container
+ */
+
+.list-container {
+    position: relative;
+    background-color: #ffffff;
+    border: #EBEBEB 1px solid;
+    width: 1058px;
+    margin-bottom: 0;
+    margin-right: auto;
+    margin-left: auto;
+    text-align: left;
+}
+
+/**
+ * List Container - Cover Block
+ */
+.cover-block {
+    display: block;
+    width: 1024px;
+    margin: 0 auto;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.cover-block .image-container {
+    display: table-cell;
+    padding-top: 16px;
+    width: 1024px;
+}
+
+.cover-block .image-container.hide {
+    display: none;
+}
+
+.cover-block .image-container img {
+    max-width: 1024px;
+}
+
+/* setting icon */
+.cover-block .image-container .btn-list-setting {
+    display: none;
+}
+
+.cover-block .image-container:hover .btn-list-setting {
+    display: block;
+    position: absolute;
+    top: 20px;
+    right: 28px;
+    padding: 8px;
+    border: rgba(255,255,255,0) 1px solid;
+    font-size: 14px;
+    color: #ffffff;
+    font-family: 'Helvetica neue', Helvetica, "lucida grande", tahoma, verdana, arial, sans-serif;
+}
+
+.cover-block .image-container .btn-list-setting:hover {
+    position: absolute;
+    top: 20px;
+    right: 28px;
+    background-color: rgba(0,0,0,0.6);
+    padding: 8px;
+    border: #ffffff 1px solid;
+    -moz-box-shadow: 0 0 4px #000000;
+    -webkit-box-shadow: 0 0 4px #000000;
+    -o-box-shadow: 0 0 4px #000000;
+    -ms-box-shadow: 0 0 4px #000000;
+    box-shadow: 0 0 4px #000000;
+    font-size: 14px;
+    color: #ffffff;
+    text-shadow: #323232 1px 1px 1px;
+}
+
+.cover-block .image-container .btn-list-setting .fa-camera {
+    font-size: 16px;
+    -moz-text-shadow: #000000 1px 1px 3px;
+    -webkit-text-shadow: #000000 1px 1px 3px;
+    -o-text-shadow: #000000 1px 1px 3px;
+    -ms-text-shadow: #000000 1px 1px 3px;
+    text-shadow: #000000 1px 1px 3px;
+    -ms-filter:"progid:DXImageTransform.Microsoft.DropShadow(color=#000000,offx=1,offy=1)";
+}
+
+.cover-block .image-container .btn-list-setting .icon-plus-circle {
+    position: absolute;
+    top: 4px;
+    left: 18px;
+    background-color: rgba(0,0,0,0.6);
+    border-radius: 50%;
+    -moz-box-shadow: -1px 1px 0px 0px #323232;
+    -webkit-box-shadow: -1px 1px 0px 0px #323232;
+    -o-box-shadow: -1px 1px 0px 0px #323232;
+    -ms-box-shadow: -1px 1px 0px 0px #323232;
+    box-shadow: -1px 1px 0px 0px #323232;
+    font-size: 10px;
+}
+
+.cover-block .image-container .btn-list-setting .text {
+  display: none;
+}
+
+.cover-block .image-container .btn-list-setting:hover .text {
+  display: inline-block;;
+  margin-left: 4px;
+}
+
+/**
+ * List Container - Status Menu
+ */
+.status-menu-container {
+    width: 1058px;
+    height: 46px;
+    background-color: #FFF;
+    border-bottom: #EBEBEB 1px solid;
+    z-index: 1
+}
+
+.status-menu-container.fixed {
+    position: fixed;
+    display: block;
+    top: 0;
+}
+
+.status-menu-container.fixed + div.list-block {
+    margin-top: 62px;
+}
+
+.status-menu-container .status-menu {
+    display: table;
+    margin: 0 auto;
+    border-collapse: separate;
+    border-spacing: 40px 0;
+}
+
+.status-menu-container .status-menu .status-button {
+    position: relative;
+    display: table-cell;
+    padding: 12px 0;
+    margin: 0;
+    font-family: 'Helvetica neue', Helvetica, "lucida grande", tahoma, verdana, arial, sans-serif;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 1.6em;
+    color: #9B9B9B;
+}
+
+.status-menu-container .status-menu .status-button.on {
+    color: #787878;
+    font-weight: bold;
+}
+
+.status-menu-container .status-menu .status-button:after {
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+    background-color: #4065BA;
+    display: block;
+    width: 100%;
+    height: 4px;
+    content: '';
+    opacity: 0;
+    -moz-transition-property: all;
+    -o-transition-property: all;
+    -webkit-transition-property: all;
+    transition-property: all;
+    -moz-transition-duration: 0.3s;
+    -o-transition-duration: 0.3s;
+    -webkit-transition-duration: 0.3s;
+    transition-duration: 0.3s;
+    -moz-transition-timing-function: ease-in-out;
+    -o-transition-timing-function: ease-in-out;
+    -webkit-transition-timing-function: ease-in-out;
+    transition-timing-function: ease-in-out;
+}
+
+.status-menu-container .status-menu .status-button.on:after, .status-menu .status-button:hover:after {
+    opacity: 1
+}
+
+/**
+ * List Container - Status Menu - Search
+ */
+.status-menu-container .search-container {
+    position: absolute;
+    right: 18px;
+}
+.status-menu-container .search-container #search-button {
+    display: inline-block;
+    height: 22px;
+    margin-top: 15px;
+    color: #787878;
+    font-size: 1.6em;
+    vertical-align: middle;
+}
+
+.status-menu-container .search-container #search-box {
+    display: inline-block;
+    width: 0;
+    height: 22px;
+    overflow: hidden;
+    margin-top: 13px;
+    -webkit-transition: width 0.3s;
+    -moz-transition: width 0.3s;
+    transition: width 0.3s;
+    -webkit-backface-visibility: hidden;
+    vertical-align: middle;
+}
+
+.status-menu-container .search-container #search-box.open {
+    display: inline-block;
+    width: 100px;
+}
+
+.status-menu-container .search-container #search-box input {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+/**
+ * List Container - List Block
+ */
+.list-block {
+    margin-top: 16px;
+    min-height: 600px;
+    padding: 0
+}
+
+.list-unit {
+    display: block;
+    margin: 0 auto;
+    width: 1024px
+}
+
+/**
+ * List Container - List Status Title (with Stats)
+ */
+.list-unit .list-status-title {
+    position: relative;
+    display: table;
+    background-color: #4065BA;
+    width: 1024px;
+    height: 38px
+}
+
+.list-unit .list-status-title .text {
+    display: table-cell;
+    width: 1024px;
+    height: 38px;
+    font-size: 2.0em;
+    color: #FFF;
+    font-weight: bold;
+    font-family: 'Helvetica neue', Helvetica, "lucida grande", tahoma, verdana, arial, sans-serif;
+    text-align: center;
+    vertical-align: middle
+}
+
+.list-unit .list-status-title .stats {
+    position: absolute;
+    height: 38px;
+    line-height: 38px;
+    right: 4px;
+}
+
+.list-unit .list-status-title .stats a {
+    margin-right: 8px;
+    color: #FFF;
+}
+
+.list-unit .list-status-title .stats a.filterd {
+    text-shadow: 0px 0px 2px #FFF;
+}
+
+.list-unit .list-stats {
+    display: none;
+    background-color: #4065BA;
+    width: 1024px;
+    height: 30px;
+    line-height: 30px;
+    color: #FFF;
+    text-align: center;
+}
+
+
+/**
+ * List Container - List Table
+ */
+
+.list-table {
+    width: 100%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    border: #EBEBEB 1px solid;
+}
+
+.list-table > tbody:nth-of-type(2n+1) {
+    background-color: #fcfcfc;
+}
+
+
+/**
+ * List Container - List Table - Header
+ */
+
+.list-table .list-table-header .header-title {
+    background: #F6F6F6 url("/img/pc/ownlist/bar-table-header.png") no-repeat right 7px / 1px 22px;
+    display: table-cell;
+    border-bottom: #EBEBEB 1px solid;
+    height: 36px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.list-table .list-table-header .header-title:last-child {
+    background-image: none;
+}
+
+.list-table .list-table-header .header-title.status {
+    background-image: none;
+    width: 4px
+}
+
+.list-table .list-table-header .header-title.number {
+    width: 30px
+}
+
+.list-table .list-table-header .header-title.image {
+    width: 66px
+}
+
+.list-table .list-table-header .header-title.title {
+    padding-left: 8px;
+    text-align: left
+}
+
+.list-table .list-table-header .header-title.score {
+    width: 65px
+}
+
+.list-table .list-table-header .header-title.type {
+    width: 60px
+}
+
+.list-table .list-table-header .header-title.progress {
+    width: 90px
+}
+
+.list-table .list-table-header .header-title.chapters {
+    width: 90px
+}
+
+.list-table .list-table-header .header-title.volumes {
+    width: 90px
+}
+
+.list-table .list-table-header .header-title.tags {
+    width: 120px
+}
+
+.list-table .list-table-header .header-title.rated {
+    width: 70px
+}
+
+.list-table .list-table-header .header-title.started {
+    width: 110px
+}
+
+.list-table .list-table-header .header-title.finished {
+    width: 110px
+}
+
+.list-table .list-table-header .header-title.days {
+    width: 45px
+}
+
+.list-table .list-table-header .header-title.storage {
+    width: 75px
+}
+
+.list-table .list-table-header .header-title.retail {
+    width: 65px;
+}
+
+.list-table .list-table-header .header-title.priority {
+    width: 70px
+}
+
+.list-table .list-table-header .header-title.popularity {
+    width: 85px;
+}
+
+.list-table .list-table-header .header-title .link {
+    font-size: 11px;
+    color: #323232;
+    text-decoration: none
+}
+
+.list-table .list-table-header .header-title .link.sort {
+    position: relative;
+    display: inline-block;
+    color: #323232;
+    white-space: nowrap;
+    -moz-transition-property: all;
+    -o-transition-property: all;
+    -webkit-transition-property: all;
+    transition-property: all;
+    -moz-transition-duration: 0.3s;
+    -o-transition-duration: 0.3s;
+    -webkit-transition-duration: 0.3s;
+    transition-duration: 0.3s;
+    -moz-transition-timing-function: ease-in-out;
+    -o-transition-timing-function: ease-in-out;
+    -webkit-transition-timing-function: ease-in-out;
+    transition-timing-function: ease-in-out
+}
+
+.list-table .list-table-header .header-title .link.sort:hover {
+    color: #2556c6
+}
+
+.list-table .list-table-header .header-title .sort-icon {
+    color: #1d439b;
+}
+
+
+/**
+ * List Container - List Table - Items
+ */
+
+.list-table .list-table-data .data {
+    display: table-cell;
+    padding: 4px 0;
+    text-align: center;
+    vertical-align: middle;
+    border-bottom: #EBEBEB 1px solid
+}
+
+.list-table .list-table-data a:not(.edit-disabled):hover {
+    text-decoration: underline;
+}
+
+.list-table .list-table-data a.edit-disabled {
+    cursor: text;
+    color: black;
+}
+
+.list-table .list-table-data .tags .edit {
+    display: block;
+    width: 100%;
+    text-align: center;
+    color: #2db039;
+    font-size: 10px;
+    font-family: 'Helvetica neue', Helvetica, "lucida grande", tahoma, verdana, arial, sans-serif;
+}
+
+.list-table .list-table-data .tags .edit:hover {
+    color: green !important;
+}
+
+.list-table .list-table-data .tags textarea {
+    box-sizing: border-box;
+    width: 100%;
+    height: 60px;
+}
+
+.list-table .list-table-data .data.image a {
+    display: inline-block;
+}
+.list-table .list-table-data .data.image .image {
+    width: 48px;
+    height: 68px;
+    border: #EBEBEB 1px solid
+}
+
+.list-table .list-table-data .data.title {
+    padding-left: 8px;
+    text-align: left;
+    word-wrap: break-word
+}
+
+.list-table .list-table-data .data.title .link {
+    font-size: 1.1em;
+    font-weight: bold
+}
+
+.list-table .list-table-data .data.title .rewatching, .list-table .list-table-data .data.title .rereading, .list-table .list-table-data .data.title .content-status {
+    color: #BABABA;
+    font-size: 0.9em
+}
+
+.list-table .list-table-data .data.score .link {
+    font-size: 1.1em;
+    font-weight: bold
+}
+
+.list-table .list-table-data .data.title .add-edit-more {
+    float: right;
+    margin-right: 10px;
+    font-size: 0.9em;
+}
+
+.list-table .list-table-data .data.title .more {
+    position: relative;
+}
+
+.list-table .more-info {
+    display: none;
+    border-bottom: #EBEBEB 1px solid;
+}
+
+.list-table .more-info .more-content {
+    padding: 10px;
+}
+
+.list-table .list-table-data .data.tags {
+    word-wrap: break-word
+}
+
+.list-table .list-table-data .data.status {
+    width: 4px
+}
+
+.list-table .list-table-data .data.status .text {
+    display: none
+}
+
+.list-table .list-table-data .data.status.reading, .list-table .list-table-data .data.status.watching {
+    background-color: #2db039
+}
+
+.list-table .list-table-data .data.status.plantoread, .list-table .list-table-data .data.status.plantowatch {
+    background-color: #c3c3c3
+}
+
+.list-table .list-table-data .data.status.completed {
+    background-color: #26448f
+}
+
+.list-table .list-table-data .data.status.onhold {
+    background-color: #f1c83e
+}
+
+.list-table .list-table-data .data.status.dropped {
+    background-color: #a12f31
+}
+
+.list-table .list-table-data .data.title {
+    padding-left: 8px;
+    text-align: left
+}
+
+.list-table .list-table-data .data.title .notes {
+  width: 85%;
+}
+
+.list-table .list-table-data .data.title .notes .text {
+  color: #787878;
+}
+
+.list-table .list-table-data .data.title .notes textarea {
+  width: 100%;
+}
+
+.list-table .list-table-data .data.title .notes .edit {
+  color: #787878;
+  font-size: 10px;
+}
+
+.list-unit .loading-space {
+    margin: 8px;
+    height: 20px;
+    font-size: 20px;
+    text-align: center;
+}
+
+
+  </style>
+<style id="hollowish">/* Hollowish — a soft, cartoonish, Bleach-flavored MyAnimeList modern-list theme.
+   Every title is a sticker card: chunky ink outline, rounded corners, and a solid offset shadow
+   in its status color (watching sky, completed mint, on hold sun, dropped pink, plan lavender).
+   Hover lifts the card with a little bounce. Rank in a bubble, score in a round sticker.
+   Logo is a cartoon hollow mask; on wide screens zanpakuto (Zangetsu, Hyorinmaru, Benihime, Katen Kyokotsu, Nozarashi),
+   a Getsuga crescent, a Quincy cross and hell butterflies float in the margins.
+   Paste into MAL: Profile → Edit Profile → List Style → (modern list) Custom CSS. Needs the "Image" column on. */
+
+@\import "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap";
+
+:root {
+	--ss-bg: #261f3d;
+	--ss-bg-2: #31294f;
+	--ss-ink: #17122b;
+	--ss-paper: #fff8ec;
+	--ss-paper-2: #f3e9d8;
+	--ss-cream: #fff3dc;
+	--ss-muted: #6f6688;
+	--ss-soft: #b7add6;
+	/* status candy */
+	--ss-watching: #5ec8ff;
+	--ss-completed: #7ee08a;
+	--ss-onhold: #ffc94a;
+	--ss-dropped: #ff6b8b;
+	--ss-plan: #b9a7ff;
+	--ss-accent: #ff8fb1;
+	--ss-star: #ffd84a;
+	--ss-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+	--ss-display: "Fredoka", "Baloo 2", "Varela Round", system-ui, sans-serif;
+	--ss-text: "Nunito", "Varela Round", "Segoe UI", system-ui, sans-serif;
+}
+
+/* ---------- page ---------- */
+
+html,
+body.ownlist {
+	min-width: 0 !important;
+	height: auto;
+}
+body.ownlist {
+	background-color: var(--ss-bg) !important;
+	background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1.6px, transparent 1.8px) !important;
+	background-size: 24px 24px !important;
+	background-attachment: fixed !important;
+	color: var(--ss-cream);
+	font: 500 13px/1.5 var(--ss-text);
+	text-align: left;
+	padding-bottom: 0 !important;
+}
+body.ownlist a {
+	color: inherit;
+	text-decoration: none !important;
+}
+body.ownlist ::selection {
+	background: var(--ss-accent);
+	color: var(--ss-ink);
+}
+.ownlist .initialize-tutorial,
+.ownlist .cover-block {
+	display: none !important;
+}
+
+/* ---------- header ---------- */
+
+.ownlist .header {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	width: min(1200px, calc(100% - 48px));
+	height: auto;
+	margin: 0 auto;
+	padding: 30px 0 10px;
+}
+.ownlist .header .header-title {
+	position: static;
+	order: -1;
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	width: auto;
+	height: auto;
+	background: none;
+	text-indent: 0;
+	overflow: visible;
+	font-size: 0;
+}
+/* logo: a cartoon hollow mask */
+.ownlist .header .header-title::before {
+	content: "";
+	width: 40px;
+	height: 44px;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'%3E%3Cdefs%3E%3CclipPath id='m'%3E%3Cpath d='M20 2C31 2 37 9 37 19C37 27 34 33 29 37L27 42H13L11 37C6 33 3 27 3 19C3 9 9 2 20 2Z'/%3E%3C/clipPath%3E%3C/defs%3E%3Cpath d='M20 2C31 2 37 9 37 19C37 27 34 33 29 37L27 42H13L11 37C6 33 3 27 3 19C3 9 9 2 20 2Z' fill='%23fff8ec'/%3E%3Cg clip-path='url(%23m)' fill='none' stroke='%23e2445c' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M8 1Q6 14 9 30'/%3E%3Cpath d='M14 0Q12 8 13 15'/%3E%3C/g%3E%3Cpath d='M20 2C31 2 37 9 37 19C37 27 34 33 29 37L27 42H13L11 37C6 33 3 27 3 19C3 9 9 2 20 2Z' fill='none' stroke='%2317122b' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M8 18Q14 14 18 19Q14 23.5 8 20Z' fill='%2317122b' stroke='%2317122b' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M32 18Q26 14 22 19Q26 23.5 32 20Z' fill='%2317122b' stroke='%2317122b' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='15' cy='18.6' r='1.1' fill='%23fff8ec'/%3E%3Ccircle cx='25' cy='18.6' r='1.1' fill='%23fff8ec'/%3E%3Cpath d='M12 31Q20 34.5 28 31' fill='none' stroke='%2317122b' stroke-width='2.2' stroke-linecap='round'/%3E%3Cg stroke='%2317122b' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M15 32.3V37'/%3E%3Cpath d='M18.3 33V38'/%3E%3Cpath d='M21.7 33V38'/%3E%3Cpath d='M25 32.3V37'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+	filter: drop-shadow(3px 3px 0 var(--ss-accent));
+	transform: rotate(-8deg);
+	transition: transform 0.5s var(--ss-bounce);
+}
+.ownlist .header .header-title:hover::before {
+	transform: rotate(12deg) scale(1.12);
+}
+.ownlist .header .header-title::after {
+	content: "anime shelf";
+	font: 700 28px/1 var(--ss-display);
+	color: var(--ss-cream);
+	letter-spacing: 0.01em;
+}
+.ownlist .header .header-title:hover {
+	text-decoration: none;
+}
+.ownlist .header .header-menu,
+.ownlist .header .header-menu.other {
+	position: relative;
+	top: auto;
+	right: auto;
+	left: auto;
+	text-align: right;
+	font-size: 13px;
+}
+.ownlist .header .header-menu .btn-menu,
+.ownlist .header .header-menu .header-info {
+	color: var(--ss-soft);
+	font-size: 13px;
+}
+.ownlist .header .username,
+.ownlist .header #header-menu-button {
+	color: var(--ss-cream);
+	font-weight: 800;
+}
+
+/* ---------- container + status tabs ---------- */
+
+.ownlist .list-container {
+	position: relative;
+	z-index: 1;
+	width: min(1200px, calc(100% - 48px));
+	margin: 0 auto;
+	background: none !important;
+	border: 0;
+	text-align: left;
+}
+.ownlist .status-menu-container {
+	width: 100%;
+	height: auto;
+	background: none;
+	border: 0;
+}
+.ownlist .status-menu-container.fixed {
+	left: 0;
+	right: 0;
+	width: auto;
+	background: rgba(38, 31, 61, 0.92);
+	backdrop-filter: blur(10px);
+	box-shadow: 0 6px 0 rgba(23, 18, 43, 0.5);
+	z-index: 50;
+}
+.ownlist .status-menu-container .status-menu {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	width: min(1200px, calc(100% - 48px));
+	margin: 0 auto;
+	padding: 14px 0;
+	border-spacing: 0;
+}
+.ownlist .status-menu-container .status-menu .status-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 16px 8px 12px;
+	border: 3px solid var(--ss-ink);
+	border-radius: 999px;
+	background: var(--ss-bg-2);
+	box-shadow: 0 4px 0 var(--ss-ink);
+	font: 600 14px/1 var(--ss-display);
+	color: var(--ss-cream);
+	transition: transform 0.3s var(--ss-bounce), box-shadow 0.3s var(--ss-bounce), background-color 0.2s;
+}
+/* colored dot */
+.ownlist .status-menu .status-button::before {
+	content: "";
+	width: 12px;
+	height: 12px;
+	border: 2px solid var(--ss-ink);
+	border-radius: 50%;
+	background: var(--ss-tone, var(--ss-accent));
+}
+.ownlist .status-menu-container .status-menu .status-button::after {
+	display: none !important;
+}
+.ownlist .status-menu .status-button.watching { --ss-tone: var(--ss-watching); }
+.ownlist .status-menu .status-button.completed { --ss-tone: var(--ss-completed); }
+.ownlist .status-menu .status-button.onhold { --ss-tone: var(--ss-onhold); }
+.ownlist .status-menu .status-button.dropped { --ss-tone: var(--ss-dropped); }
+.ownlist .status-menu .status-button.plantowatch { --ss-tone: var(--ss-plan); }
+
+.ownlist .status-menu-container .status-menu .status-button:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 7px 0 var(--ss-ink);
+	color: var(--ss-cream);
+	font-weight: 600;
+}
+.ownlist .status-menu-container .status-menu .status-button.on {
+	background: var(--ss-tone, var(--ss-accent));
+	color: var(--ss-ink);
+	font-weight: 600;
+}
+.ownlist .status-menu .status-button.on::before {
+	background: var(--ss-paper);
+}
+.ownlist .status-menu-container .status-menu .status-button:active {
+	transform: translateY(2px);
+	box-shadow: 0 2px 0 var(--ss-ink);
+}
+
+.ownlist .status-menu-container .search-container {
+	margin-left: auto;
+	display: flex;
+	align-items: center;
+}
+.ownlist .status-menu-container .search-container #search-box input {
+	background: var(--ss-paper);
+	border: 3px solid var(--ss-ink);
+	border-radius: 999px;
+	box-shadow: 0 4px 0 var(--ss-ink);
+	color: var(--ss-ink);
+	padding: 8px 16px;
+	font: 700 13px var(--ss-text);
+	outline: none;
+}
+.ownlist .status-menu-container .search-container #search-box input:focus {
+	box-shadow: 0 4px 0 var(--ss-ink), 0 0 0 4px rgba(255, 143, 177, 0.45);
+}
+.ownlist .status-menu-container .search-container #search-button {
+	color: var(--ss-soft);
+}
+
+/* ---------- section title ---------- */
+
+.ownlist .list-block {
+	margin-top: 26px;
+	min-height: 400px;
+}
+.ownlist .list-unit {
+	width: 100%;
+	background: none;
+}
+.ownlist .list-unit .list-status-title,
+.ownlist [data-owner="1"] .list-unit .list-status-title {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	width: 100%;
+	height: auto;
+	padding: 0 0 6px;
+	margin: 0 0 8px;
+	background: none;
+	border: 0;
+}
+.ownlist .list-unit .list-status-title .text {
+	width: auto;
+	height: auto;
+	font-size: 0;
+	text-align: left;
+}
+.ownlist .list-unit .list-status-title .text::before {
+	font: 700 clamp(30px, 4.5vw, 46px)/1.1 var(--ss-display);
+	color: var(--ss-cream);
+	text-shadow: 3px 3px 0 var(--ss-ink);
+}
+.ownlist .list-unit.all_anime .list-status-title .text::before { content: "All anime"; }
+.ownlist .list-unit.watching .list-status-title .text::before { content: "Watching"; color: var(--ss-watching); }
+.ownlist .list-unit.completed .list-status-title .text::before { content: "Completed"; color: var(--ss-completed); }
+.ownlist .list-unit.onhold .list-status-title .text::before { content: "On hold"; color: var(--ss-onhold); }
+.ownlist .list-unit.dropped .list-status-title .text::before { content: "Dropped"; color: var(--ss-dropped); }
+.ownlist .list-unit.plantowatch .list-status-title .text::before { content: "Plan to watch"; color: var(--ss-plan); }
+
+.ownlist .list-unit .list-status-title .stats {
+	position: static;
+	margin-left: auto;
+	height: auto;
+	line-height: 1;
+	display: flex;
+	gap: 10px;
+}
+.ownlist .list-unit .list-status-title .stats a {
+	margin: 0;
+	padding: 7px 14px;
+	border: 3px solid var(--ss-ink);
+	border-radius: 999px;
+	background: var(--ss-paper);
+	box-shadow: 0 3px 0 var(--ss-ink);
+	color: var(--ss-ink);
+	font: 600 13px/1 var(--ss-display);
+	transition: transform 0.3s var(--ss-bounce), box-shadow 0.3s var(--ss-bounce);
+}
+.ownlist .list-unit .list-status-title .stats a:hover,
+.ownlist .list-unit .list-status-title .stats a.filterd {
+	transform: translateY(-2px);
+	box-shadow: 0 5px 0 var(--ss-ink);
+	background: var(--ss-star);
+	color: var(--ss-ink);
+	text-shadow: none;
+}
+.ownlist .list-unit .list-stats {
+	width: auto;
+	height: auto;
+	margin: 6px 0 10px;
+	padding: 12px 16px;
+	border: 3px solid var(--ss-ink);
+	border-radius: 18px;
+	background: var(--ss-paper);
+	box-shadow: 0 4px 0 var(--ss-ink);
+	color: var(--ss-muted);
+	text-align: left;
+	line-height: 1.6;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+.ownlist .list-unit .list-stats .score-label {
+	color: var(--ss-ink);
+	font-weight: 800;
+}
+
+/* ---------- the grid of sticker cards ---------- */
+
+.ownlist .list-table {
+	display: grid !important;
+	grid-template-columns: repeat(auto-fill, minmax(min(176px, 40vw), 1fr));
+	gap: 30px 24px;
+	width: 100%;
+	margin: 46px 0 0;
+	padding: 0 8px 70px 0;
+	border: 0 !important;
+	background: none;
+}
+.ownlist .list-table > tbody:first-of-type {
+	display: none !important;
+}
+.ownlist .list-table > tbody.list-item,
+.ownlist .list-table > tbody:nth-of-type(2n + 1) {
+	position: relative;
+	display: block;
+	--ss-tone: var(--ss-soft);
+	padding: 8px 8px 10px;
+	border: 3px solid var(--ss-ink) !important;
+	border-radius: 22px;
+	background: var(--ss-paper) !important;
+	box-shadow: 6px 6px 0 var(--ss-tone);
+	transition: transform 0.4s var(--ss-bounce), box-shadow 0.4s var(--ss-bounce);
+}
+.ownlist .list-table > tbody.list-item:has(.data.status.watching) { --ss-tone: var(--ss-watching); }
+.ownlist .list-table > tbody.list-item:has(.data.status.completed) { --ss-tone: var(--ss-completed); }
+.ownlist .list-table > tbody.list-item:has(.data.status.onhold) { --ss-tone: var(--ss-onhold); }
+.ownlist .list-table > tbody.list-item:has(.data.status.dropped) { --ss-tone: var(--ss-dropped); }
+.ownlist .list-table > tbody.list-item:has(.data.status.plantowatch) { --ss-tone: var(--ss-plan); }
+.ownlist .list-table > tbody.list-item:hover {
+	transform: translate(-3px, -4px) rotate(-1deg);
+	box-shadow: 10px 11px 0 var(--ss-tone);
+	z-index: 2;
+}
+.ownlist .list-table > tbody.list-item:nth-of-type(2n):hover {
+	transform: translate(-3px, -4px) rotate(1deg);
+}
+
+.ownlist .list-table .list-table-data {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	grid-template-areas:
+		"img img img"
+		"title title title"
+		"status type progress"
+		"tags tags tags";
+	align-items: center;
+	column-gap: 6px;
+	row-gap: 6px;
+	border: 0 !important;
+	background: none !important;
+}
+.ownlist .list-table .list-table-data::after,
+.ownlist .list-table .list-table-data::before {
+	display: none !important;
+}
+.ownlist .list-table .list-table-data .data {
+	display: block;
+	width: auto !important;
+	height: auto;
+	padding: 0;
+	border: 0 !important;
+	background: none !important;
+	text-align: left;
+	vertical-align: middle;
+	font-size: 12px;
+	color: var(--ss-ink);
+}
+
+/* status: a little candy pill under the title */
+.ownlist .list-table .list-table-data .data.status {
+	grid-area: status;
+	display: inline-block;
+	padding: 3px 9px !important;
+	border: 2px solid var(--ss-ink) !important;
+	border-radius: 999px;
+	background: var(--ss-tone) !important;
+	font: 600 10.5px/1.2 var(--ss-display);
+	color: var(--ss-ink);
+	white-space: nowrap;
+}
+.ownlist .list-table .list-table-data .data.status::before { content: "•"; }
+.ownlist .list-table .list-table-data .data.status.watching::before { content: "Watching"; }
+.ownlist .list-table .list-table-data .data.status.completed::before { content: "Done"; }
+.ownlist .list-table .list-table-data .data.status.onhold::before { content: "Paused"; }
+.ownlist .list-table .list-table-data .data.status.dropped::before { content: "Dropped"; }
+.ownlist .list-table .list-table-data .data.status.plantowatch::before { content: "Planned"; }
+
+/* rank: a round bubble on the cover */
+.ownlist .list-table .list-table-data .data.number {
+	position: absolute;
+	top: 14px;
+	left: 14px;
+	z-index: 3;
+	display: grid !important;
+	place-items: center;
+	min-width: 30px;
+	height: 30px;
+	padding: 0 6px !important;
+	border: 2.5px solid var(--ss-ink) !important;
+	border-radius: 999px;
+	background: var(--ss-paper) !important;
+	box-shadow: 2px 2px 0 var(--ss-ink);
+	font: 700 12px/1 var(--ss-display);
+	color: var(--ss-ink);
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+}
+
+/* cover */
+.ownlist .list-table .list-table-data .data.image {
+	grid-area: img;
+	position: relative;
+}
+.ownlist .list-table .list-table-data .data.image a {
+	display: block;
+	aspect-ratio: 192 / 272;
+	overflow: hidden;
+	border: 3px solid var(--ss-ink);
+	border-radius: 16px;
+	background: var(--ss-paper-2);
+}
+.ownlist .list-table .list-table-data .data.image a::after {
+	display: none !important;
+}
+.ownlist .list-table .list-table-data .data.image img,
+.ownlist .list-table .list-table-data .data.image .image {
+	display: block;
+	width: 100% !important;
+	height: 100% !important;
+	max-width: none;
+	object-fit: cover;
+	border-radius: 0;
+	transition: transform 0.5s var(--ss-bounce), filter 0.3s ease;
+}
+.ownlist .list-table .list-item:hover .data.image img {
+	transform: scale(1.06);
+}
+.ownlist .list-table .data.status.dropped ~ .data.image img {
+	filter: grayscale(0.75) contrast(0.9);
+}
+.ownlist .list-table .list-item:hover .data.status.dropped ~ .data.image img {
+	filter: none;
+}
+
+/* title */
+.ownlist .list-table .list-table-data .data.title {
+	grid-area: title;
+	min-width: 0;
+	padding: 4px 2px 0 !important;
+}
+.ownlist .list-table .list-table-data .data.title .link,
+.ownlist .list-table .list-item:hover .data.title .link {
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	font: 600 14px/1.3 var(--ss-display);
+	color: var(--ss-ink);
+	white-space: normal;
+	padding: 0;
+}
+.ownlist .list-table .list-table-data .data.title .link:hover {
+	color: #c2416e;
+}
+.ownlist .list-table .list-table-data .data.title .content-status,
+.ownlist .list-table .list-table-data .data.title .rewatching,
+.ownlist .list-item:hover .content-status,
+.ownlist .list-item:hover .rewatching {
+	display: inline-block;
+	margin: 6px 6px 0 0;
+	padding: 2px 8px;
+	border: 2px solid var(--ss-ink);
+	border-radius: 999px;
+	font: 600 10px/1.3 var(--ss-display) !important;
+	color: var(--ss-ink);
+	background: var(--ss-accent);
+}
+.ownlist .list-table .list-table-data .data.title .rewatching {
+	background: var(--ss-star);
+}
+.ownlist .list-table .list-table-data .data.title .content-status:empty,
+.ownlist .list-table .list-table-data .data.title .rewatching:empty {
+	display: none;
+}
+.ownlist .list-table .list-table-data .data.title .icon-watch2 {
+	display: none;
+}
+.ownlist .list-table .list-table-data .data.title .add-edit-more {
+	display: block;
+	margin-top: 4px;
+	font-size: 11px;
+	font-weight: 700;
+	color: var(--ss-muted);
+	opacity: 0;
+	transition: opacity 0.2s;
+}
+.ownlist .list-item:hover .add-edit-more {
+	opacity: 1;
+}
+.ownlist .list-table .list-table-data .data.title .add-edit-more a {
+	color: var(--ss-muted);
+}
+.ownlist .list-table .list-table-data .data.title .notes .text {
+	margin-top: 4px;
+	font-size: 11px;
+	font-style: italic;
+	color: var(--ss-muted);
+}
+.ownlist .list-table .list-table-data .data.title .notes .text:empty {
+	display: none;
+}
+.ownlist .list-table .list-table-data .data.title .notes .edit {
+	font-size: 11px;
+	color: var(--ss-muted);
+}
+
+/* score: a round star sticker on the cover */
+.ownlist .list-table .list-table-data .data.score {
+	position: absolute;
+	top: 0;
+	right: 0;
+	z-index: 3;
+}
+.ownlist .list-table .list-table-data .data.score .link {
+	display: block;
+	padding: 0;
+}
+.ownlist .list-table .list-table-data .data.score .score-label {
+	position: absolute;
+	right: -10px;
+	top: -10px;
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border: 3px solid var(--ss-ink);
+	border-radius: 50%;
+	background: var(--ss-star);
+	box-shadow: 3px 3px 0 var(--ss-ink), inset -4px -4px 0 rgba(23, 18, 43, 0.12);
+	transform: rotate(10deg);
+	font: 700 17px/1 var(--ss-display);
+	color: var(--ss-ink);
+	font-variant-numeric: tabular-nums;
+	transition: transform 0.45s var(--ss-bounce);
+}
+.ownlist .list-table .list-item:hover .data.score .score-label {
+	transform: rotate(-8deg) scale(1.12);
+}
+.ownlist .list-table .list-table-data .data.score .score-label.score-na {
+	display: none;
+}
+.ownlist .list-table .list-table-data .data.score select {
+	position: absolute;
+	right: -6px;
+	top: -6px;
+	background: var(--ss-paper);
+	color: var(--ss-ink);
+	border: 3px solid var(--ss-ink);
+	border-radius: 10px;
+}
+
+/* ---------- score moods ---------- */
+
+/* 9 and 10 are on fire: a cartoon flame burns behind the sticker */
+.ownlist .list-table .list-table-data .data.score .link:has(.score-9, .score-10)::before {
+	content: "";
+	position: absolute;
+	right: -16px;
+	top: -44px;
+	width: 52px;
+	height: 62px;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 72'%3E %3Cpath d='M30 69C12 69 4 55 8 41C11 31 18 27 18 14C26 20 28 28 28 33C32 25 36 15 34 3C46 13 56 29 54 45C52 59 44 69 30 69Z' fill='%23ff6b3d' stroke='%2317122b' stroke-width='3' stroke-linejoin='round'/%3E %3Cpath d='M30 64C21 64 16 57 18 49C20 43 24 41 26 35C30 41 31 44 31 47C35 43 37 39 37 34C43 40 46 48 44 54C42 60 37 64 30 64Z' fill='%23ffd84a'/%3E %3Cellipse cx='31' cy='56' rx='6' ry='7' fill='%23fff8ec'/%3E%3C/svg%3E") center bottom / contain no-repeat;
+	transform-origin: 50% 90%;
+	animation: ss-burn 0.9s ease-in-out infinite alternate;
+	pointer-events: none;
+}
+.ownlist .list-table .list-table-data .data.score .link:has(.score-10)::before {
+	right: -22px;
+	top: -58px;
+	width: 64px;
+	height: 76px;
+	animation-duration: 0.7s;
+}
+.ownlist .list-table .list-item:hover .data.score .link:has(.score-9, .score-10)::before {
+	animation-duration: 0.35s;
+}
+.ownlist .list-table .list-table-data .data.score .score-label.score-10 {
+	background: #ff8f3d;
+}
+.ownlist .list-table .list-table-data .data.score .score-label.score-9 {
+	background: #ffb347;
+}
+
+/* 4 to 8 warm up step by step: dull sage, cream, butter, yellow, gold */
+.ownlist .list-table .list-table-data .data.score .score-label.score-4 {
+	background: #c4c8b0;
+	color: #3d4136;
+	transform: rotate(-4deg);
+}
+.ownlist .list-table .list-table-data .data.score .score-label.score-5 { background: #dcdcbe; }
+.ownlist .list-table .list-table-data .data.score .score-label.score-6 { background: #ece5a8; }
+.ownlist .list-table .list-table-data .data.score .score-label.score-7 { background: #f7e27e; }
+.ownlist .list-table .list-table-data .data.score .score-label.score-8 { background: var(--ss-star); }
+
+/* under 4 it all goes wrong: grey cracked sticker that sags, a rain cloud, a washed-out cover */
+.ownlist .list-table .list-table-data .data.score .score-label:is(.score-1, .score-2, .score-3) {
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E %3Cpath d='M3 13L10 15L9 19L15 21' fill='none' stroke='%2317122b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' opacity='.5'/%3E %3Cpath d='M37 26L31 28L32 32' fill='none' stroke='%2317122b' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round' opacity='.4'/%3E%3C/svg%3E") center / 100% no-repeat, #a7ad9c;
+	color: #3d4136;
+	box-shadow: 2px 2px 0 var(--ss-ink);
+	transform: rotate(-22deg) translate(-2px, 4px);
+}
+.ownlist .list-table .list-item:hover .data.score .score-label:is(.score-1, .score-2, .score-3) {
+	transform: rotate(-22deg) translate(-2px, 4px);
+	animation: ss-shiver 0.35s linear infinite;
+}
+.ownlist .list-table .list-table-data .data.score .link:has(.score-1, .score-2, .score-3)::before {
+	content: "";
+	position: absolute;
+	right: -14px;
+	top: -38px;
+	width: 46px;
+	height: 42px;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 50'%3E %3Cpath d='M14 30C6 30 4 20 11 17C11 9 21 6 26 11C29 4 42 5 43 14C51 14 53 26 45 30Z' fill='%239a95ad' stroke='%2317122b' stroke-width='3' stroke-linejoin='round'/%3E %3Cpath d='M16 22C18 18 22 17 25 18' fill='none' stroke='%23c7c2d8' stroke-width='2.5' stroke-linecap='round'/%3E %3Cg fill='%235ec8ff' stroke='%2317122b' stroke-width='2'%3E%3Cpath d='M18 36q3 4 0 7q-3-3 0-7Z'/%3E%3Cpath d='M30 38q3 4 0 7q-3-3 0-7Z'/%3E%3Cpath d='M41 35q3 4 0 7q-3-3 0-7Z'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+	animation: ss-drizzle 2.4s ease-in-out infinite;
+	pointer-events: none;
+}
+.ownlist .list-table .list-item:has(.score-1, .score-2, .score-3) .data.image img {
+	filter: grayscale(0.7) brightness(0.8) contrast(0.9);
+}
+.ownlist .list-table .list-item:has(.score-1, .score-2, .score-3):hover .data.image img {
+	filter: none;
+}
+
+@keyframes ss-burn {
+	from { transform: scale(0.94, 0.9) rotate(-4deg); }
+	to { transform: scale(1.04, 1.1) rotate(4deg); }
+}
+@keyframes ss-drizzle {
+	50% { translate: 0 3px; }
+}
+@keyframes ss-shiver {
+	25% { translate: -1px 0; }
+	75% { translate: 1px 0; }
+}
+
+/* type + progress */
+.ownlist .list-table .list-table-data .data.type {
+	grid-area: type;
+	min-width: 0;
+	font: 700 11px/1.3 var(--ss-text);
+	color: var(--ss-muted);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.ownlist .list-table .list-table-data .data.progress {
+	grid-area: progress;
+	font: 600 12px/1.3 var(--ss-display);
+	color: var(--ss-muted);
+	text-align: right;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+.ownlist .list-table .list-table-data .data.progress a,
+.ownlist .list-table .list-table-data .data.progress span {
+	color: var(--ss-ink);
+}
+.ownlist .list-table .list-table-data .data.progress > div {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+}
+/* when the +1 button is there, the type steps aside so progress has room */
+.ownlist .list-table .list-table-data:has(.icon-add-episode) .data.type {
+	visibility: hidden;
+}
+/* +1 episode (owner only): a chunky round button, always visible */
+.ownlist .list-table .list-table-data .data.progress .icon-add-episode {
+	display: inline-grid !important;
+	place-items: center;
+	visibility: visible !important;
+	opacity: 1 !important;
+	flex: none;
+	width: 24px;
+	height: 24px;
+	margin-left: 5px;
+	border: 2.5px solid var(--ss-ink);
+	border-radius: 50%;
+	background: var(--ss-tone, var(--ss-watching));
+	box-shadow: 0 3px 0 var(--ss-ink);
+	color: var(--ss-ink);
+	font-size: 0;
+	cursor: pointer;
+	transition: transform 0.3s var(--ss-bounce), box-shadow 0.3s var(--ss-bounce);
+}
+.ownlist .list-table .list-table-data .data.progress .icon-add-episode > * {
+	display: none;
+}
+.ownlist .list-table .list-table-data .data.progress .icon-add-episode::before {
+	content: "+";
+	font: 700 18px/1 var(--ss-display);
+	translate: 0 -1px;
+}
+.ownlist .list-table .list-table-data .data.progress .icon-add-episode:hover {
+	transform: translateY(-2px) scale(1.12);
+	box-shadow: 0 5px 0 var(--ss-ink);
+}
+.ownlist .list-table .list-table-data .data.progress .icon-add-episode:active {
+	transform: translateY(2px) scale(0.92);
+	box-shadow: 0 1px 0 var(--ss-ink);
+}
+.ownlist .list-table .list-table-data .data.progress input {
+	width: 34px !important;
+	background: var(--ss-paper);
+	color: var(--ss-ink);
+	border: 2px solid var(--ss-ink);
+	border-radius: 6px;
+}
+
+/* tags */
+.ownlist .list-table .list-table-data .data.tags {
+	grid-area: tags;
+	font-size: 11px;
+	font-weight: 700;
+	color: var(--ss-muted);
+}
+.ownlist .list-table .list-table-data .data.tags:has(div:empty) {
+	display: none;
+}
+.ownlist .list-table .list-table-data .data.tags a {
+	color: var(--ss-muted);
+}
+.ownlist .list-table .list-table-data .data.tags .edit {
+	font-size: 11px;
+	opacity: 0;
+}
+.ownlist .list-item:hover .data.tags .edit {
+	opacity: 1;
+}
+
+/* "More" panel */
+.ownlist .list-table .more-info {
+	display: block;
+	margin-top: 10px;
+	background: var(--ss-paper-2);
+	border: 2px solid var(--ss-ink);
+	border-radius: 14px;
+	max-height: 280px;
+	overflow: auto;
+}
+.ownlist .list-table .more-info[style*="none"] {
+	display: none !important;
+}
+.ownlist .list-table .more-info .more-content {
+	display: block;
+	padding: 10px 12px;
+	font-size: 11px;
+	color: var(--ss-muted);
+}
+
+/* ---------- filters panel, loading, footer ---------- */
+
+.ownlist #advanced-options {
+	background: var(--ss-paper);
+	color: var(--ss-ink);
+	border: 3px solid var(--ss-ink);
+	border-radius: 22px;
+	box-shadow: 8px 8px 0 var(--ss-ink);
+}
+.ownlist #advanced-options .advanced-options-header,
+.ownlist #advanced-options .widget-header {
+	color: var(--ss-ink);
+	font-family: var(--ss-display);
+}
+.ownlist #advanced-options select,
+.ownlist #advanced-options input[type="text"] {
+	background: #fff;
+	color: var(--ss-ink);
+	border: 2px solid var(--ss-ink);
+	border-radius: 10px;
+}
+.ownlist #advanced-options .advanced-options-button a {
+	background: var(--ss-accent);
+	color: var(--ss-ink);
+	border: 3px solid var(--ss-ink);
+	border-radius: 999px;
+	box-shadow: 0 3px 0 var(--ss-ink);
+}
+.ownlist .loading-space {
+	color: var(--ss-soft);
+}
+.ownlist footer,
+.ownlist #footer-block {
+	position: relative;
+	z-index: 1;
+	background: none;
+	border: 0;
+	color: var(--ss-soft);
+}
+.ownlist #copyright,
+.ownlist #recaptcha-terms,
+.ownlist #recaptcha-terms a {
+	color: var(--ss-soft);
+}
+
+/* ---------- Bleach bits in the side margins (wide screens only) ----------
+   left:  Hyorinmaru, a hell butterfly, Zangetsu, Benihime
+   right: Katen Kyokotsu, Getsuga Tensho, the Quincy cross, a hell butterfly, Nozarashi */
+
+body.ownlist::before,
+body.ownlist::after,
+.ownlist .header::before,
+.ownlist .header::after,
+.ownlist .list-container::before,
+.ownlist .list-container::after,
+.ownlist .list-block::before,
+.ownlist footer::before,
+.ownlist footer::after {
+	display: none;
+	content: "";
+	position: fixed;
+	z-index: 0;
+	pointer-events: none;
+	background: center / contain no-repeat;
+	filter: drop-shadow(4px 4px 0 rgba(23, 18, 43, 0.55));
+}
+@media (min-width: 1400px) {
+	body.ownlist::before,
+	body.ownlist::after,
+	.ownlist .header::before,
+	.ownlist .header::after,
+	.ownlist .list-container::before,
+	.ownlist .list-container::after,
+	.ownlist .list-block::before,
+	.ownlist footer::before,
+	.ownlist footer::after {
+		display: block;
+	}
+}
+
+/* left side */
+.ownlist .list-container::before {
+	left: calc((100vw - 1200px) / 4 - 30px);
+	top: 3vh;
+	width: 60px;
+	height: 190px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 250'%3E %3Cpath d='M26 140V32Q27 14 37 4Q36 20 37 32V140Z' fill='%23d9f3ff' stroke='%2317122b' stroke-width='3.5' stroke-linejoin='round'/%3E %3Cpath d='M30 134V34' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E %3Cpath d='M31 128L36 141L49 146L36 151L31 164L26 151L13 146L26 141Z' fill='%235ec8ff' stroke='%2317122b' stroke-width='3.5' stroke-linejoin='round'/%3E %3Crect x='26' y='162' width='10' height='40' rx='3' fill='%232f8fd0' stroke='%2317122b' stroke-width='3.5' stroke-linejoin='round'/%3E %3Cpath d='M26 168l10 7M36 168l-10 7M26 181l10 7M36 181l-10 7' stroke='%23fff8ec' stroke-width='1.8'/%3E %3Cpath d='M31 203C29 220 58 214 58 232' fill='none' stroke='%2317122b' stroke-width='6' stroke-linecap='round'/%3E %3Cpath d='M31 203C29 220 58 214 58 232' fill='none' stroke='%23b7c4d8' stroke-width='3' stroke-dasharray='5 3'/%3E %3Cpath d='M48 232Q60 228 70 238Q62 246 50 244Q58 240 48 232Z' fill='%23d9f3ff' stroke='%2317122b' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+	rotate: 14deg;
+	animation: ss-float 6s ease-in-out infinite;
+}
+body.ownlist::before {
+	left: calc((100vw - 1200px) / 4 - 32px);
+	top: 40vh;
+	width: 64px;
+	height: 210px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 230'%3E %3Cpath d='M14 6L52 24V150H14Z' fill='%23e6ecf7'/%3E%3Cpath d='M41 18.8L52 24V150H41Z' fill='%23b4c0d8'/%3E %3Cpath d='M21 22V140' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E %3Cpath d='M14 6L52 24V150H14Z' fill='none' stroke='%2317122b' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M41 18.8V150' stroke='%2317122b' stroke-width='1.6' opacity='.45'/%3E %3Cpath d='M33 198C29 210 44 212 37 226' fill='none' stroke='%2317122b' stroke-width='8' stroke-linecap='round'/%3E %3Cpath d='M33 198C29 210 44 212 37 226' fill='none' stroke='%23fff8ec' stroke-width='3.5' stroke-linecap='round'/%3E %3Crect x='26' y='150' width='14' height='48' rx='3' fill='%23fff8ec' stroke='%2317122b' stroke-width='3.5' stroke-linejoin='round'/%3E %3Cpath d='M26 158l14 7M26 169l14 7M26 180l14 7M26 191l14 6' stroke='%2317122b' stroke-width='2'/%3E%3C/svg%3E");
+	rotate: -16deg;
+	animation: ss-float 5.5s ease-in-out -2s infinite;
+}
+.ownlist footer::before {
+	left: calc((100vw - 1200px) / 4 - 26px);
+	bottom: 3vh;
+	width: 52px;
+	height: 200px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 62 236'%3E %3Cpath d='M25 150V28L38 8V150Z' fill='%23f1f3fa' stroke='%2317122b' stroke-width='3.5' stroke-linejoin='round'/%3E %3Cpath d='M29 144V30' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E %3Cpath d='M34 150V22' stroke='%2317122b' stroke-width='1.5' opacity='.35'/%3E %3Cellipse cx='31.5' cy='153' rx='13' ry='4.5' fill='%2317122b'/%3E %3Crect x='26' y='156' width='11' height='42' rx='3' fill='%23e2445c' stroke='%2317122b' stroke-width='3.5' stroke-linejoin='round'/%3E %3Cpath d='M26 163l11 6M37 163l-11 6M26 177l11 6M37 177l-11 6' stroke='%23fff8ec' stroke-width='1.8'/%3E %3Cpath d='M31.5 198Q22 208 30 216' fill='none' stroke='%2317122b' stroke-width='3'/%3E %3Cpath d='M25 214H35L39 230H21Z' fill='%23e2445c' stroke='%2317122b' stroke-width='3.5' stroke-linejoin='round'/%3E %3Cpath d='M27 219V228M31 219V228M35 219V228' stroke='%23fff8ec' stroke-width='1.4'/%3E%3C/svg%3E");
+	rotate: 10deg;
+	animation: ss-float 6.5s ease-in-out -4s infinite;
+}
+
+/* right side */
+.ownlist .list-container::after {
+	right: calc((100vw - 1200px) / 4 - 50px);
+	top: 3vh;
+	width: 100px;
+	height: 108px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 160'%3E %3Cg transform='translate(54 92) rotate(38)'%3E%3Cpath d='M-10 38C-13 -2 2 -40 17 -60C22 -28 16 10 10 38Z' fill='%23e9edf6' stroke='%2317122b' stroke-width='3.5' stroke-linejoin='round'/%3E %3Cpath d='M-4 32C-5 4 4 -24 12 -44' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E %3Crect x='-12' y='37' width='24' height='6' rx='2' fill='%2317122b'/%3E %3Crect x='-4.5' y='43' width='9' height='28' rx='3' fill='%23ff8fb1' stroke='%2317122b' stroke-width='3.5' stroke-linejoin='round'/%3E %3Cpath d='M-4.5 50l9 5M-4.5 60l9 5' stroke='%2317122b' stroke-width='1.6'/%3E %3Cpath d='M0 71Q-6 80 2 86' fill='none' stroke='%23ff8fb1' stroke-width='3.5' stroke-linecap='round'/%3E%3C/g%3E %3Cg transform='translate(96 92) rotate(-38) scale(-1 1)'%3E%3Cpath d='M-10 38C-13 -2 2 -40 17 -60C22 -28 16 10 10 38Z' fill='%23e9edf6' stroke='%2317122b' stroke-width='3.5' stroke-linejoin='round'/%3E %3Cpath d='M-4 32C-5 4 4 -24 12 -44' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E %3Crect x='-12' y='37' width='24' height='6' rx='2' fill='%2317122b'/%3E %3Crect x='-4.5' y='43' width='9' height='28' rx='3' fill='%23ff8fb1' stroke='%2317122b' stroke-width='3.5' stroke-linejoin='round'/%3E %3Cpath d='M-4.5 50l9 5M-4.5 60l9 5' stroke='%2317122b' stroke-width='1.6'/%3E %3Cpath d='M0 71Q-6 80 2 86' fill='none' stroke='%23ff8fb1' stroke-width='3.5' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
+	animation: ss-float 7s ease-in-out -1s infinite;
+}
+body.ownlist::after {
+	right: calc((100vw - 1200px) / 4 - 50px);
+	top: 19vh;
+	width: 100px;
+	height: 100px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E %3Cpath d='M4 92h30M10 110h26M22 126h18' stroke='%23e2445c' stroke-width='5' stroke-linecap='round'/%3E %3Cpath d='M133.9 29.9L153.0 51.8L127.7 55.6ZM120.1 72.3L129.6 99.9L104.7 93.9ZM91.4 106.5L89.9 135.6L69.1 120.8ZM55.9 126.2L44.5 153.0L30.0 132.0Z' fill='%23e2445c' stroke='%2317122b' stroke-width='3.5' stroke-linejoin='round'/%3E %3Cpath d='M14 136A120 120 0 0 0 138 8A400 400 0 0 1 14 136Z' fill='%23e2445c' stroke='%2317122b' stroke-width='3.5' stroke-linejoin='round'/%3E %3Cpath d='M30 126A108 108 0 0 0 130 26A330 330 0 0 1 30 126Z' fill='%2317122b'/%3E %3Cpath d='M50 124A104 104 0 0 0 128 46' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E %3Cpath d='M140 108Q140 116 148 116Q140 116 140 124Q140 116 132 116Q140 116 140 108Z' fill='%23fff8ec'/%3E%3Cpath d='M150 65Q150 70 155 70Q150 70 150 75Q150 70 145 70Q150 70 150 65Z' fill='%23ff8fb1'/%3E%3Cpath d='M52 91Q52 96 57 96Q52 96 52 101Q52 96 47 96Q52 96 52 91Z' fill='%23fff8ec'/%3E %3C/svg%3E");
+	animation: ss-swoosh 4s var(--ss-bounce) infinite;
+}
+.ownlist .list-block::before {
+	right: calc((100vw - 1200px) / 4 - 38px);
+	top: 39vh;
+	width: 76px;
+	height: 86px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 112'%3E %3Cpath d='M50.0 25.0L58.2 54.7L89.0 53.3L63.3 70.3L74.1 99.2L50.0 80.0L25.9 99.2L36.7 70.3L11.0 53.3L41.8 54.7Z' fill='%235ec8ff' opacity='.28'/%3E %3Cpath d='M8 4C20 16 32 20 44 22' fill='none' stroke='%2317122b' stroke-width='5' stroke-linecap='round'/%3E %3Cpath d='M8 4C20 16 32 20 44 22' fill='none' stroke='%23c9d3e6' stroke-width='2.5' stroke-dasharray='3 2.5'/%3E %3Ccircle cx='50' cy='26' r='5' fill='none' stroke='%2317122b' stroke-width='3.5'/%3E %3Ccircle cx='50' cy='26' r='5' fill='none' stroke='%23e6ecf7' stroke-width='1.3'/%3E %3Cpath d='M50.0 32.0L55.3 58.7L82.3 55.5L58.6 68.8L70.0 93.5L50.0 75.0L30.0 93.5L41.4 68.8L17.7 55.5L44.7 58.7Z' fill='%23e6ecf7' stroke='%2317122b' stroke-width='3.5' stroke-linejoin='round'/%3E %3Cpath d='M50 66L50.0 38.0M50 66L76.6 57.3M50 66L66.5 88.7M50 66L33.5 88.7M50 66L23.4 57.3' stroke='%239fb0cc' stroke-width='1.6' stroke-linecap='round'/%3E %3Ccircle cx='50' cy='66' r='4.5' fill='%235ec8ff' stroke='%2317122b' stroke-width='2'/%3E %3Cpath d='M88 34Q88 40 94 40Q88 40 88 46Q88 40 82 40Q88 40 88 34Z' fill='%23bfe9ff'/%3E%3Cpath d='M14 87Q14 92 19 92Q14 92 14 97Q14 92 9 92Q14 92 14 87Z' fill='%23bfe9ff'/%3E %3C/svg%3E");
+	transform-origin: 50% 0;
+	animation: ss-sway 3.6s ease-in-out infinite;
+}
+.ownlist footer::after {
+	right: calc((100vw - 1200px) / 4 - 25px);
+	bottom: 3vh;
+	width: 50px;
+	height: 210px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 240'%3E %3Cpath d='M24 160V26Q26 10 36 4Q35 14 36 26V44L32 49L36 54V86L31 92L36 97V126L33 130L36 134V160Z' fill='%23d3d9e6' stroke='%2317122b' stroke-width='3.5' stroke-linejoin='round'/%3E %3Cpath d='M28 154V30' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E %3Crect x='16' y='160' width='28' height='7' rx='2' fill='%2317122b'/%3E %3Crect x='25' y='167' width='10' height='52' rx='3' fill='%2317122b'/%3E %3Cpath d='M30 172l4 6-4 6-4-6zM30 186l4 6-4 6-4-6zM30 200l4 6-4 6-4-6z' fill='%23fff8ec'/%3E%3C/svg%3E");
+	rotate: -12deg;
+	animation: ss-float 6s ease-in-out -3s infinite;
+}
+
+/* hell butterflies */
+.ownlist .header::before,
+.ownlist .header::after {
+	width: 38px;
+	height: 30px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 32'%3E %3Cg fill='%2317122b' stroke='%23b7add6' stroke-width='1.6' stroke-linejoin='round'%3E %3Cpath d='M20 14C14 2 2 0 3 9C4 15 12 16 20 16Z'/%3E%3Cpath d='M20 14C26 2 38 0 37 9C36 15 28 16 20 16Z'/%3E %3Cpath d='M20 16C12 17 7 24 10 28C13 31 18 24 20 18Z'/%3E%3Cpath d='M20 16C28 17 33 24 30 28C27 31 22 24 20 18Z'/%3E%3C/g%3E %3Cg fill='%23ff8fb1'%3E%3Ccircle cx='9' cy='8' r='2.2'/%3E%3Ccircle cx='31' cy='8' r='2.2'/%3E%3Ccircle cx='12.5' cy='25' r='1.5'/%3E%3Ccircle cx='27.5' cy='25' r='1.5'/%3E%3C/g%3E %3Cpath d='M20 11V25' stroke='%2317122b' stroke-width='3' stroke-linecap='round'/%3E %3Cpath d='M20 11Q18 5 15 3M20 11Q22 5 25 3' fill='none' stroke='%23b7add6' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E");
+	filter: none;
+	animation: ss-flap 0.45s ease-in-out infinite alternate, ss-drift 11s ease-in-out infinite;
+}
+.ownlist .header::before {
+	right: calc((100vw - 1200px) / 4 - 19px);
+	top: 62vh;
+}
+.ownlist .header::after {
+	left: calc((100vw - 1200px) / 4 - 15px);
+	top: 31vh;
+	width: 30px;
+	height: 24px;
+	animation-delay: -0.2s, -5s;
+	animation-direction: alternate, reverse;
+}
+
+@keyframes ss-float {
+	50% { translate: 0 -14px; }
+}
+@keyframes ss-sway {
+	0%, 100% { rotate: -9deg; }
+	50% { rotate: 9deg; }
+}
+@keyframes ss-swoosh {
+	0%, 70%, 100% { translate: 0 0; rotate: 0deg; }
+	80% { translate: -10px 6px; rotate: -10deg; }
+	90% { translate: 4px -3px; rotate: 4deg; }
+}
+@keyframes ss-flap {
+	to { scale: 0.45 1; }
+}
+@keyframes ss-drift {
+	0%, 100% { translate: 0 0; rotate: 0deg; }
+	25% { translate: -26px -34px; rotate: -12deg; }
+	50% { translate: 8px -60px; rotate: 8deg; }
+	75% { translate: 24px -22px; rotate: 14deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ownlist .data.score .link::before,
+	.ownlist .data.score .score-label {
+		animation: none !important;
+	}
+	.ownlist * {
+		transition: none !important;
+	}
+	.ownlist .list-table > tbody.list-item:hover {
+		transform: none !important;
+	}
+	body.ownlist::before,
+	body.ownlist::after,
+	.ownlist .header::before,
+	.ownlist .header::after,
+	.ownlist .list-container::before,
+	.ownlist .list-container::after,
+	.ownlist .list-block::before,
+	.ownlist footer::before,
+	.ownlist footer::after {
+		animation: none !important;
+	}
+}
+
+/* narrow windows */
+@media (max-width: 600px) {
+	.ownlist .header,
+	.ownlist .list-container,
+	.ownlist .status-menu-container .status-menu {
+		width: calc(100% - 32px);
+	}
+	.ownlist .status-menu-container .status-menu .status-button {
+		padding: 6px 12px 6px 9px;
+		font-size: 12.5px;
+	}
+	.ownlist .status-menu-container .search-container {
+		margin-left: 0;
+		width: 100%;
+	}
+	.ownlist .list-table {
+		gap: 22px 18px;
+	}
+}
+</style>
+<style>
+/* Preview-only parts (the install band); the theme never touches rk- classes */
+.rk-band { position: relative; z-index: 5; background: #fff8ec; color: #17122b; font: 500 14px/1.55 "Nunito", system-ui, sans-serif; border-bottom: 3px solid #17122b; }
+.rk-band-in { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px 36px; width: min(1200px, calc(100% - 48px)); margin: 0 auto; padding-block: 22px; }
+.rk-band h1 { margin: 0 0 6px; font: 700 24px/1.2 "Fredoka", system-ui, sans-serif; text-wrap: balance; }
+.rk-band p { margin: 0; color: #474a56; max-width: 62ch; }
+.rk-band ol { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; color: #2a2d37; }
+.rk-band code { font: 12px ui-monospace, monospace; background: rgba(25,27,34,.08); padding: 1px 5px; border-radius: 3px; }
+.rk-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+.rk-btn { appearance: none; border: 0; border: 3px solid #17122b; border-radius: 999px; padding: 8px 18px; font: 600 14px "Fredoka", system-ui, sans-serif; background: #ff8fb1; color: #17122b; box-shadow: 0 4px 0 #17122b; cursor: pointer; }
+.rk-btn:focus-visible { outline: 2px solid #191b22; outline-offset: 2px; }
+.rk-note { font-size: 12px; color: #5d606c; }
+.rk-css { position: absolute; left: -9999px; width: 1px; height: 1px; }
+.rk-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: 12px; color: #474a56; }
+.rk-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.rk-legend i { display: inline-block; width: 12px; height: 12px; border: 2px solid #17122b; border-radius: 50%; }
+@media (max-width: 760px) { .rk-band-in { grid-template-columns: 1fr; } }
+</style>
+
+<section class="rk-band" aria-label="Kurulum">
+  <div class="rk-band-in">
+    <div>
+      <h1>Hollowish — MAL listen için tema</h1>
+      <p>Aşağıdaki liste senin MyAnimeList kaydından 60 başlıkla kuruldu; MAL'ın kendi liste yapısı ve varsayılan CSS'i üzerinde çalışıyor. Her kart bir çıkartma: gölgesinin rengi durumunu söyler, sol üstteki baloncuk sırayı, sağ üstteki yıldız çıkartma puanı.</p>
+      <div class="rk-legend" aria-label="Durum renkleri">
+        <span><i style="background:#5ec8ff"></i>İzleniyor</span>
+        <span><i style="background:#7ee08a"></i>Bitti</span>
+        <span><i style="background:#ffc94a"></i>Beklemede</span>
+        <span><i style="background:#ff6b8b"></i>Bırakıldı</span>
+        <span><i style="background:#b9a7ff"></i>Planlandı</span>
+      </div>
+      <div class="rk-actions">
+        <button type="button" class="rk-btn" id="rk-copy">CSS'i kopyala</button>
+        <button type="button" class="rk-btn" id="rk-low" style="background:#a7ad9c" aria-pressed="false">Puan örnekleri (1–8)</button>
+        <span class="rk-note" id="rk-copied" role="status"></span>
+      </div>
+    </div>
+    <ol>
+      <li>MAL'da <code>Profile → Edit Profile → List Style</code> sayfasını aç (liste "Modern" tasarımda olmalı).</li>
+      <li>Custom CSS kutusundakini sil, kopyaladığını yapıştır, kaydet.</li>
+      <li>Liste sütunlarında <b>Image</b> açık kalsın (kapaklar oradan geliyor; şu an açık).</li>
+    </ol>
+  </div>
+  <textarea class="rk-css" id="rk-css" readonly aria-label="Tema CSS'i">/* Hollowish — a soft, cartoonish, Bleach-flavored MyAnimeList modern-list theme.
+   Every title is a sticker card: chunky ink outline, rounded corners, and a solid offset shadow
+   in its status color (watching sky, completed mint, on hold sun, dropped pink, plan lavender).
+   Hover lifts the card with a little bounce. Rank in a bubble, score in a round sticker.
+   Logo is a cartoon hollow mask; on wide screens zanpakuto (Zangetsu, Hyorinmaru, Benihime, Katen Kyokotsu, Nozarashi),
+   a Getsuga crescent, a Quincy cross and hell butterflies float in the margins.
+   Paste into MAL: Profile → Edit Profile → List Style → (modern list) Custom CSS. Needs the &quot;Image&quot; column on. */
+
+@\import &quot;https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@500;700;800&amp;display=swap&quot;;
+
+:root {
+	--ss-bg: #261f3d;
+	--ss-bg-2: #31294f;
+	--ss-ink: #17122b;
+	--ss-paper: #fff8ec;
+	--ss-paper-2: #f3e9d8;
+	--ss-cream: #fff3dc;
+	--ss-muted: #6f6688;
+	--ss-soft: #b7add6;
+	/* status candy */
+	--ss-watching: #5ec8ff;
+	--ss-completed: #7ee08a;
+	--ss-onhold: #ffc94a;
+	--ss-dropped: #ff6b8b;
+	--ss-plan: #b9a7ff;
+	--ss-accent: #ff8fb1;
+	--ss-star: #ffd84a;
+	--ss-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+	--ss-display: &quot;Fredoka&quot;, &quot;Baloo 2&quot;, &quot;Varela Round&quot;, system-ui, sans-serif;
+	--ss-text: &quot;Nunito&quot;, &quot;Varela Round&quot;, &quot;Segoe UI&quot;, system-ui, sans-serif;
+}
+
+/* ---------- page ---------- */
+
+html,
+body.ownlist {
+	min-width: 0 !important;
+	height: auto;
+}
+body.ownlist {
+	background-color: var(--ss-bg) !important;
+	background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1.6px, transparent 1.8px) !important;
+	background-size: 24px 24px !important;
+	background-attachment: fixed !important;
+	color: var(--ss-cream);
+	font: 500 13px/1.5 var(--ss-text);
+	text-align: left;
+	padding-bottom: 0 !important;
+}
+body.ownlist a {
+	color: inherit;
+	text-decoration: none !important;
+}
+body.ownlist ::selection {
+	background: var(--ss-accent);
+	color: var(--ss-ink);
+}
+.ownlist .initialize-tutorial,
+.ownlist .cover-block {
+	display: none !important;
+}
+
+/* ---------- header ---------- */
+
+.ownlist .header {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	width: min(1200px, calc(100% - 48px));
+	height: auto;
+	margin: 0 auto;
+	padding: 30px 0 10px;
+}
+.ownlist .header .header-title {
+	position: static;
+	order: -1;
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	width: auto;
+	height: auto;
+	background: none;
+	text-indent: 0;
+	overflow: visible;
+	font-size: 0;
+}
+/* logo: a cartoon hollow mask */
+.ownlist .header .header-title::before {
+	content: &quot;&quot;;
+	width: 40px;
+	height: 44px;
+	background: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 40 44&#x27;%3E%3Cdefs%3E%3CclipPath id=&#x27;m&#x27;%3E%3Cpath d=&#x27;M20 2C31 2 37 9 37 19C37 27 34 33 29 37L27 42H13L11 37C6 33 3 27 3 19C3 9 9 2 20 2Z&#x27;/%3E%3C/clipPath%3E%3C/defs%3E%3Cpath d=&#x27;M20 2C31 2 37 9 37 19C37 27 34 33 29 37L27 42H13L11 37C6 33 3 27 3 19C3 9 9 2 20 2Z&#x27; fill=&#x27;%23fff8ec&#x27;/%3E%3Cg clip-path=&#x27;url(%23m)&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23e2445c&#x27; stroke-width=&#x27;3.2&#x27; stroke-linecap=&#x27;round&#x27;%3E%3Cpath d=&#x27;M8 1Q6 14 9 30&#x27;/%3E%3Cpath d=&#x27;M14 0Q12 8 13 15&#x27;/%3E%3C/g%3E%3Cpath d=&#x27;M20 2C31 2 37 9 37 19C37 27 34 33 29 37L27 42H13L11 37C6 33 3 27 3 19C3 9 9 2 20 2Z&#x27; fill=&#x27;none&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;3&#x27; stroke-linejoin=&#x27;round&#x27;/%3E%3Cpath d=&#x27;M8 18Q14 14 18 19Q14 23.5 8 20Z&#x27; fill=&#x27;%2317122b&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;1.5&#x27; stroke-linejoin=&#x27;round&#x27;/%3E%3Cpath d=&#x27;M32 18Q26 14 22 19Q26 23.5 32 20Z&#x27; fill=&#x27;%2317122b&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;1.5&#x27; stroke-linejoin=&#x27;round&#x27;/%3E%3Ccircle cx=&#x27;15&#x27; cy=&#x27;18.6&#x27; r=&#x27;1.1&#x27; fill=&#x27;%23fff8ec&#x27;/%3E%3Ccircle cx=&#x27;25&#x27; cy=&#x27;18.6&#x27; r=&#x27;1.1&#x27; fill=&#x27;%23fff8ec&#x27;/%3E%3Cpath d=&#x27;M12 31Q20 34.5 28 31&#x27; fill=&#x27;none&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;2.2&#x27; stroke-linecap=&#x27;round&#x27;/%3E%3Cg stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;1.8&#x27; stroke-linecap=&#x27;round&#x27;%3E%3Cpath d=&#x27;M15 32.3V37&#x27;/%3E%3Cpath d=&#x27;M18.3 33V38&#x27;/%3E%3Cpath d=&#x27;M21.7 33V38&#x27;/%3E%3Cpath d=&#x27;M25 32.3V37&#x27;/%3E%3C/g%3E%3C/svg%3E&quot;) center / contain no-repeat;
+	filter: drop-shadow(3px 3px 0 var(--ss-accent));
+	transform: rotate(-8deg);
+	transition: transform 0.5s var(--ss-bounce);
+}
+.ownlist .header .header-title:hover::before {
+	transform: rotate(12deg) scale(1.12);
+}
+.ownlist .header .header-title::after {
+	content: &quot;anime shelf&quot;;
+	font: 700 28px/1 var(--ss-display);
+	color: var(--ss-cream);
+	letter-spacing: 0.01em;
+}
+.ownlist .header .header-title:hover {
+	text-decoration: none;
+}
+.ownlist .header .header-menu,
+.ownlist .header .header-menu.other {
+	position: relative;
+	top: auto;
+	right: auto;
+	left: auto;
+	text-align: right;
+	font-size: 13px;
+}
+.ownlist .header .header-menu .btn-menu,
+.ownlist .header .header-menu .header-info {
+	color: var(--ss-soft);
+	font-size: 13px;
+}
+.ownlist .header .username,
+.ownlist .header #header-menu-button {
+	color: var(--ss-cream);
+	font-weight: 800;
+}
+
+/* ---------- container + status tabs ---------- */
+
+.ownlist .list-container {
+	position: relative;
+	z-index: 1;
+	width: min(1200px, calc(100% - 48px));
+	margin: 0 auto;
+	background: none !important;
+	border: 0;
+	text-align: left;
+}
+.ownlist .status-menu-container {
+	width: 100%;
+	height: auto;
+	background: none;
+	border: 0;
+}
+.ownlist .status-menu-container.fixed {
+	left: 0;
+	right: 0;
+	width: auto;
+	background: rgba(38, 31, 61, 0.92);
+	backdrop-filter: blur(10px);
+	box-shadow: 0 6px 0 rgba(23, 18, 43, 0.5);
+	z-index: 50;
+}
+.ownlist .status-menu-container .status-menu {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	width: min(1200px, calc(100% - 48px));
+	margin: 0 auto;
+	padding: 14px 0;
+	border-spacing: 0;
+}
+.ownlist .status-menu-container .status-menu .status-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 16px 8px 12px;
+	border: 3px solid var(--ss-ink);
+	border-radius: 999px;
+	background: var(--ss-bg-2);
+	box-shadow: 0 4px 0 var(--ss-ink);
+	font: 600 14px/1 var(--ss-display);
+	color: var(--ss-cream);
+	transition: transform 0.3s var(--ss-bounce), box-shadow 0.3s var(--ss-bounce), background-color 0.2s;
+}
+/* colored dot */
+.ownlist .status-menu .status-button::before {
+	content: &quot;&quot;;
+	width: 12px;
+	height: 12px;
+	border: 2px solid var(--ss-ink);
+	border-radius: 50%;
+	background: var(--ss-tone, var(--ss-accent));
+}
+.ownlist .status-menu-container .status-menu .status-button::after {
+	display: none !important;
+}
+.ownlist .status-menu .status-button.watching { --ss-tone: var(--ss-watching); }
+.ownlist .status-menu .status-button.completed { --ss-tone: var(--ss-completed); }
+.ownlist .status-menu .status-button.onhold { --ss-tone: var(--ss-onhold); }
+.ownlist .status-menu .status-button.dropped { --ss-tone: var(--ss-dropped); }
+.ownlist .status-menu .status-button.plantowatch { --ss-tone: var(--ss-plan); }
+
+.ownlist .status-menu-container .status-menu .status-button:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 7px 0 var(--ss-ink);
+	color: var(--ss-cream);
+	font-weight: 600;
+}
+.ownlist .status-menu-container .status-menu .status-button.on {
+	background: var(--ss-tone, var(--ss-accent));
+	color: var(--ss-ink);
+	font-weight: 600;
+}
+.ownlist .status-menu .status-button.on::before {
+	background: var(--ss-paper);
+}
+.ownlist .status-menu-container .status-menu .status-button:active {
+	transform: translateY(2px);
+	box-shadow: 0 2px 0 var(--ss-ink);
+}
+
+.ownlist .status-menu-container .search-container {
+	margin-left: auto;
+	display: flex;
+	align-items: center;
+}
+.ownlist .status-menu-container .search-container #search-box input {
+	background: var(--ss-paper);
+	border: 3px solid var(--ss-ink);
+	border-radius: 999px;
+	box-shadow: 0 4px 0 var(--ss-ink);
+	color: var(--ss-ink);
+	padding: 8px 16px;
+	font: 700 13px var(--ss-text);
+	outline: none;
+}
+.ownlist .status-menu-container .search-container #search-box input:focus {
+	box-shadow: 0 4px 0 var(--ss-ink), 0 0 0 4px rgba(255, 143, 177, 0.45);
+}
+.ownlist .status-menu-container .search-container #search-button {
+	color: var(--ss-soft);
+}
+
+/* ---------- section title ---------- */
+
+.ownlist .list-block {
+	margin-top: 26px;
+	min-height: 400px;
+}
+.ownlist .list-unit {
+	width: 100%;
+	background: none;
+}
+.ownlist .list-unit .list-status-title,
+.ownlist [data-owner=&quot;1&quot;] .list-unit .list-status-title {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	width: 100%;
+	height: auto;
+	padding: 0 0 6px;
+	margin: 0 0 8px;
+	background: none;
+	border: 0;
+}
+.ownlist .list-unit .list-status-title .text {
+	width: auto;
+	height: auto;
+	font-size: 0;
+	text-align: left;
+}
+.ownlist .list-unit .list-status-title .text::before {
+	font: 700 clamp(30px, 4.5vw, 46px)/1.1 var(--ss-display);
+	color: var(--ss-cream);
+	text-shadow: 3px 3px 0 var(--ss-ink);
+}
+.ownlist .list-unit.all_anime .list-status-title .text::before { content: &quot;All anime&quot;; }
+.ownlist .list-unit.watching .list-status-title .text::before { content: &quot;Watching&quot;; color: var(--ss-watching); }
+.ownlist .list-unit.completed .list-status-title .text::before { content: &quot;Completed&quot;; color: var(--ss-completed); }
+.ownlist .list-unit.onhold .list-status-title .text::before { content: &quot;On hold&quot;; color: var(--ss-onhold); }
+.ownlist .list-unit.dropped .list-status-title .text::before { content: &quot;Dropped&quot;; color: var(--ss-dropped); }
+.ownlist .list-unit.plantowatch .list-status-title .text::before { content: &quot;Plan to watch&quot;; color: var(--ss-plan); }
+
+.ownlist .list-unit .list-status-title .stats {
+	position: static;
+	margin-left: auto;
+	height: auto;
+	line-height: 1;
+	display: flex;
+	gap: 10px;
+}
+.ownlist .list-unit .list-status-title .stats a {
+	margin: 0;
+	padding: 7px 14px;
+	border: 3px solid var(--ss-ink);
+	border-radius: 999px;
+	background: var(--ss-paper);
+	box-shadow: 0 3px 0 var(--ss-ink);
+	color: var(--ss-ink);
+	font: 600 13px/1 var(--ss-display);
+	transition: transform 0.3s var(--ss-bounce), box-shadow 0.3s var(--ss-bounce);
+}
+.ownlist .list-unit .list-status-title .stats a:hover,
+.ownlist .list-unit .list-status-title .stats a.filterd {
+	transform: translateY(-2px);
+	box-shadow: 0 5px 0 var(--ss-ink);
+	background: var(--ss-star);
+	color: var(--ss-ink);
+	text-shadow: none;
+}
+.ownlist .list-unit .list-stats {
+	width: auto;
+	height: auto;
+	margin: 6px 0 10px;
+	padding: 12px 16px;
+	border: 3px solid var(--ss-ink);
+	border-radius: 18px;
+	background: var(--ss-paper);
+	box-shadow: 0 4px 0 var(--ss-ink);
+	color: var(--ss-muted);
+	text-align: left;
+	line-height: 1.6;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+.ownlist .list-unit .list-stats .score-label {
+	color: var(--ss-ink);
+	font-weight: 800;
+}
+
+/* ---------- the grid of sticker cards ---------- */
+
+.ownlist .list-table {
+	display: grid !important;
+	grid-template-columns: repeat(auto-fill, minmax(min(176px, 40vw), 1fr));
+	gap: 30px 24px;
+	width: 100%;
+	margin: 46px 0 0;
+	padding: 0 8px 70px 0;
+	border: 0 !important;
+	background: none;
+}
+.ownlist .list-table &gt; tbody:first-of-type {
+	display: none !important;
+}
+.ownlist .list-table &gt; tbody.list-item,
+.ownlist .list-table &gt; tbody:nth-of-type(2n + 1) {
+	position: relative;
+	display: block;
+	--ss-tone: var(--ss-soft);
+	padding: 8px 8px 10px;
+	border: 3px solid var(--ss-ink) !important;
+	border-radius: 22px;
+	background: var(--ss-paper) !important;
+	box-shadow: 6px 6px 0 var(--ss-tone);
+	transition: transform 0.4s var(--ss-bounce), box-shadow 0.4s var(--ss-bounce);
+}
+.ownlist .list-table &gt; tbody.list-item:has(.data.status.watching) { --ss-tone: var(--ss-watching); }
+.ownlist .list-table &gt; tbody.list-item:has(.data.status.completed) { --ss-tone: var(--ss-completed); }
+.ownlist .list-table &gt; tbody.list-item:has(.data.status.onhold) { --ss-tone: var(--ss-onhold); }
+.ownlist .list-table &gt; tbody.list-item:has(.data.status.dropped) { --ss-tone: var(--ss-dropped); }
+.ownlist .list-table &gt; tbody.list-item:has(.data.status.plantowatch) { --ss-tone: var(--ss-plan); }
+.ownlist .list-table &gt; tbody.list-item:hover {
+	transform: translate(-3px, -4px) rotate(-1deg);
+	box-shadow: 10px 11px 0 var(--ss-tone);
+	z-index: 2;
+}
+.ownlist .list-table &gt; tbody.list-item:nth-of-type(2n):hover {
+	transform: translate(-3px, -4px) rotate(1deg);
+}
+
+.ownlist .list-table .list-table-data {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	grid-template-areas:
+		&quot;img img img&quot;
+		&quot;title title title&quot;
+		&quot;status type progress&quot;
+		&quot;tags tags tags&quot;;
+	align-items: center;
+	column-gap: 6px;
+	row-gap: 6px;
+	border: 0 !important;
+	background: none !important;
+}
+.ownlist .list-table .list-table-data::after,
+.ownlist .list-table .list-table-data::before {
+	display: none !important;
+}
+.ownlist .list-table .list-table-data .data {
+	display: block;
+	width: auto !important;
+	height: auto;
+	padding: 0;
+	border: 0 !important;
+	background: none !important;
+	text-align: left;
+	vertical-align: middle;
+	font-size: 12px;
+	color: var(--ss-ink);
+}
+
+/* status: a little candy pill under the title */
+.ownlist .list-table .list-table-data .data.status {
+	grid-area: status;
+	display: inline-block;
+	padding: 3px 9px !important;
+	border: 2px solid var(--ss-ink) !important;
+	border-radius: 999px;
+	background: var(--ss-tone) !important;
+	font: 600 10.5px/1.2 var(--ss-display);
+	color: var(--ss-ink);
+	white-space: nowrap;
+}
+.ownlist .list-table .list-table-data .data.status::before { content: &quot;•&quot;; }
+.ownlist .list-table .list-table-data .data.status.watching::before { content: &quot;Watching&quot;; }
+.ownlist .list-table .list-table-data .data.status.completed::before { content: &quot;Done&quot;; }
+.ownlist .list-table .list-table-data .data.status.onhold::before { content: &quot;Paused&quot;; }
+.ownlist .list-table .list-table-data .data.status.dropped::before { content: &quot;Dropped&quot;; }
+.ownlist .list-table .list-table-data .data.status.plantowatch::before { content: &quot;Planned&quot;; }
+
+/* rank: a round bubble on the cover */
+.ownlist .list-table .list-table-data .data.number {
+	position: absolute;
+	top: 14px;
+	left: 14px;
+	z-index: 3;
+	display: grid !important;
+	place-items: center;
+	min-width: 30px;
+	height: 30px;
+	padding: 0 6px !important;
+	border: 2.5px solid var(--ss-ink) !important;
+	border-radius: 999px;
+	background: var(--ss-paper) !important;
+	box-shadow: 2px 2px 0 var(--ss-ink);
+	font: 700 12px/1 var(--ss-display);
+	color: var(--ss-ink);
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+}
+
+/* cover */
+.ownlist .list-table .list-table-data .data.image {
+	grid-area: img;
+	position: relative;
+}
+.ownlist .list-table .list-table-data .data.image a {
+	display: block;
+	aspect-ratio: 192 / 272;
+	overflow: hidden;
+	border: 3px solid var(--ss-ink);
+	border-radius: 16px;
+	background: var(--ss-paper-2);
+}
+.ownlist .list-table .list-table-data .data.image a::after {
+	display: none !important;
+}
+.ownlist .list-table .list-table-data .data.image img,
+.ownlist .list-table .list-table-data .data.image .image {
+	display: block;
+	width: 100% !important;
+	height: 100% !important;
+	max-width: none;
+	object-fit: cover;
+	border-radius: 0;
+	transition: transform 0.5s var(--ss-bounce), filter 0.3s ease;
+}
+.ownlist .list-table .list-item:hover .data.image img {
+	transform: scale(1.06);
+}
+.ownlist .list-table .data.status.dropped ~ .data.image img {
+	filter: grayscale(0.75) contrast(0.9);
+}
+.ownlist .list-table .list-item:hover .data.status.dropped ~ .data.image img {
+	filter: none;
+}
+
+/* title */
+.ownlist .list-table .list-table-data .data.title {
+	grid-area: title;
+	min-width: 0;
+	padding: 4px 2px 0 !important;
+}
+.ownlist .list-table .list-table-data .data.title .link,
+.ownlist .list-table .list-item:hover .data.title .link {
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	font: 600 14px/1.3 var(--ss-display);
+	color: var(--ss-ink);
+	white-space: normal;
+	padding: 0;
+}
+.ownlist .list-table .list-table-data .data.title .link:hover {
+	color: #c2416e;
+}
+.ownlist .list-table .list-table-data .data.title .content-status,
+.ownlist .list-table .list-table-data .data.title .rewatching,
+.ownlist .list-item:hover .content-status,
+.ownlist .list-item:hover .rewatching {
+	display: inline-block;
+	margin: 6px 6px 0 0;
+	padding: 2px 8px;
+	border: 2px solid var(--ss-ink);
+	border-radius: 999px;
+	font: 600 10px/1.3 var(--ss-display) !important;
+	color: var(--ss-ink);
+	background: var(--ss-accent);
+}
+.ownlist .list-table .list-table-data .data.title .rewatching {
+	background: var(--ss-star);
+}
+.ownlist .list-table .list-table-data .data.title .content-status:empty,
+.ownlist .list-table .list-table-data .data.title .rewatching:empty {
+	display: none;
+}
+.ownlist .list-table .list-table-data .data.title .icon-watch2 {
+	display: none;
+}
+.ownlist .list-table .list-table-data .data.title .add-edit-more {
+	display: block;
+	margin-top: 4px;
+	font-size: 11px;
+	font-weight: 700;
+	color: var(--ss-muted);
+	opacity: 0;
+	transition: opacity 0.2s;
+}
+.ownlist .list-item:hover .add-edit-more {
+	opacity: 1;
+}
+.ownlist .list-table .list-table-data .data.title .add-edit-more a {
+	color: var(--ss-muted);
+}
+.ownlist .list-table .list-table-data .data.title .notes .text {
+	margin-top: 4px;
+	font-size: 11px;
+	font-style: italic;
+	color: var(--ss-muted);
+}
+.ownlist .list-table .list-table-data .data.title .notes .text:empty {
+	display: none;
+}
+.ownlist .list-table .list-table-data .data.title .notes .edit {
+	font-size: 11px;
+	color: var(--ss-muted);
+}
+
+/* score: a round star sticker on the cover */
+.ownlist .list-table .list-table-data .data.score {
+	position: absolute;
+	top: 0;
+	right: 0;
+	z-index: 3;
+}
+.ownlist .list-table .list-table-data .data.score .link {
+	display: block;
+	padding: 0;
+}
+.ownlist .list-table .list-table-data .data.score .score-label {
+	position: absolute;
+	right: -10px;
+	top: -10px;
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border: 3px solid var(--ss-ink);
+	border-radius: 50%;
+	background: var(--ss-star);
+	box-shadow: 3px 3px 0 var(--ss-ink), inset -4px -4px 0 rgba(23, 18, 43, 0.12);
+	transform: rotate(10deg);
+	font: 700 17px/1 var(--ss-display);
+	color: var(--ss-ink);
+	font-variant-numeric: tabular-nums;
+	transition: transform 0.45s var(--ss-bounce);
+}
+.ownlist .list-table .list-item:hover .data.score .score-label {
+	transform: rotate(-8deg) scale(1.12);
+}
+.ownlist .list-table .list-table-data .data.score .score-label.score-na {
+	display: none;
+}
+.ownlist .list-table .list-table-data .data.score select {
+	position: absolute;
+	right: -6px;
+	top: -6px;
+	background: var(--ss-paper);
+	color: var(--ss-ink);
+	border: 3px solid var(--ss-ink);
+	border-radius: 10px;
+}
+
+/* ---------- score moods ---------- */
+
+/* 9 and 10 are on fire: a cartoon flame burns behind the sticker */
+.ownlist .list-table .list-table-data .data.score .link:has(.score-9, .score-10)::before {
+	content: &quot;&quot;;
+	position: absolute;
+	right: -16px;
+	top: -44px;
+	width: 52px;
+	height: 62px;
+	background: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 60 72&#x27;%3E %3Cpath d=&#x27;M30 69C12 69 4 55 8 41C11 31 18 27 18 14C26 20 28 28 28 33C32 25 36 15 34 3C46 13 56 29 54 45C52 59 44 69 30 69Z&#x27; fill=&#x27;%23ff6b3d&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;3&#x27; stroke-linejoin=&#x27;round&#x27;/%3E %3Cpath d=&#x27;M30 64C21 64 16 57 18 49C20 43 24 41 26 35C30 41 31 44 31 47C35 43 37 39 37 34C43 40 46 48 44 54C42 60 37 64 30 64Z&#x27; fill=&#x27;%23ffd84a&#x27;/%3E %3Cellipse cx=&#x27;31&#x27; cy=&#x27;56&#x27; rx=&#x27;6&#x27; ry=&#x27;7&#x27; fill=&#x27;%23fff8ec&#x27;/%3E%3C/svg%3E&quot;) center bottom / contain no-repeat;
+	transform-origin: 50% 90%;
+	animation: ss-burn 0.9s ease-in-out infinite alternate;
+	pointer-events: none;
+}
+.ownlist .list-table .list-table-data .data.score .link:has(.score-10)::before {
+	right: -22px;
+	top: -58px;
+	width: 64px;
+	height: 76px;
+	animation-duration: 0.7s;
+}
+.ownlist .list-table .list-item:hover .data.score .link:has(.score-9, .score-10)::before {
+	animation-duration: 0.35s;
+}
+.ownlist .list-table .list-table-data .data.score .score-label.score-10 {
+	background: #ff8f3d;
+}
+.ownlist .list-table .list-table-data .data.score .score-label.score-9 {
+	background: #ffb347;
+}
+
+/* 4 to 8 warm up step by step: dull sage, cream, butter, yellow, gold */
+.ownlist .list-table .list-table-data .data.score .score-label.score-4 {
+	background: #c4c8b0;
+	color: #3d4136;
+	transform: rotate(-4deg);
+}
+.ownlist .list-table .list-table-data .data.score .score-label.score-5 { background: #dcdcbe; }
+.ownlist .list-table .list-table-data .data.score .score-label.score-6 { background: #ece5a8; }
+.ownlist .list-table .list-table-data .data.score .score-label.score-7 { background: #f7e27e; }
+.ownlist .list-table .list-table-data .data.score .score-label.score-8 { background: var(--ss-star); }
+
+/* under 4 it all goes wrong: grey cracked sticker that sags, a rain cloud, a washed-out cover */
+.ownlist .list-table .list-table-data .data.score .score-label:is(.score-1, .score-2, .score-3) {
+	background: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 40 40&#x27;%3E %3Cpath d=&#x27;M3 13L10 15L9 19L15 21&#x27; fill=&#x27;none&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;1.6&#x27; stroke-linecap=&#x27;round&#x27; stroke-linejoin=&#x27;round&#x27; opacity=&#x27;.5&#x27;/%3E %3Cpath d=&#x27;M37 26L31 28L32 32&#x27; fill=&#x27;none&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;1.4&#x27; stroke-linecap=&#x27;round&#x27; stroke-linejoin=&#x27;round&#x27; opacity=&#x27;.4&#x27;/%3E%3C/svg%3E&quot;) center / 100% no-repeat, #a7ad9c;
+	color: #3d4136;
+	box-shadow: 2px 2px 0 var(--ss-ink);
+	transform: rotate(-22deg) translate(-2px, 4px);
+}
+.ownlist .list-table .list-item:hover .data.score .score-label:is(.score-1, .score-2, .score-3) {
+	transform: rotate(-22deg) translate(-2px, 4px);
+	animation: ss-shiver 0.35s linear infinite;
+}
+.ownlist .list-table .list-table-data .data.score .link:has(.score-1, .score-2, .score-3)::before {
+	content: &quot;&quot;;
+	position: absolute;
+	right: -14px;
+	top: -38px;
+	width: 46px;
+	height: 42px;
+	background: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 56 50&#x27;%3E %3Cpath d=&#x27;M14 30C6 30 4 20 11 17C11 9 21 6 26 11C29 4 42 5 43 14C51 14 53 26 45 30Z&#x27; fill=&#x27;%239a95ad&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;3&#x27; stroke-linejoin=&#x27;round&#x27;/%3E %3Cpath d=&#x27;M16 22C18 18 22 17 25 18&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23c7c2d8&#x27; stroke-width=&#x27;2.5&#x27; stroke-linecap=&#x27;round&#x27;/%3E %3Cg fill=&#x27;%235ec8ff&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;2&#x27;%3E%3Cpath d=&#x27;M18 36q3 4 0 7q-3-3 0-7Z&#x27;/%3E%3Cpath d=&#x27;M30 38q3 4 0 7q-3-3 0-7Z&#x27;/%3E%3Cpath d=&#x27;M41 35q3 4 0 7q-3-3 0-7Z&#x27;/%3E%3C/g%3E%3C/svg%3E&quot;) center / contain no-repeat;
+	animation: ss-drizzle 2.4s ease-in-out infinite;
+	pointer-events: none;
+}
+.ownlist .list-table .list-item:has(.score-1, .score-2, .score-3) .data.image img {
+	filter: grayscale(0.7) brightness(0.8) contrast(0.9);
+}
+.ownlist .list-table .list-item:has(.score-1, .score-2, .score-3):hover .data.image img {
+	filter: none;
+}
+
+@keyframes ss-burn {
+	from { transform: scale(0.94, 0.9) rotate(-4deg); }
+	to { transform: scale(1.04, 1.1) rotate(4deg); }
+}
+@keyframes ss-drizzle {
+	50% { translate: 0 3px; }
+}
+@keyframes ss-shiver {
+	25% { translate: -1px 0; }
+	75% { translate: 1px 0; }
+}
+
+/* type + progress */
+.ownlist .list-table .list-table-data .data.type {
+	grid-area: type;
+	min-width: 0;
+	font: 700 11px/1.3 var(--ss-text);
+	color: var(--ss-muted);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.ownlist .list-table .list-table-data .data.progress {
+	grid-area: progress;
+	font: 600 12px/1.3 var(--ss-display);
+	color: var(--ss-muted);
+	text-align: right;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+.ownlist .list-table .list-table-data .data.progress a,
+.ownlist .list-table .list-table-data .data.progress span {
+	color: var(--ss-ink);
+}
+.ownlist .list-table .list-table-data .data.progress &gt; div {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+}
+/* when the +1 button is there, the type steps aside so progress has room */
+.ownlist .list-table .list-table-data:has(.icon-add-episode) .data.type {
+	visibility: hidden;
+}
+/* +1 episode (owner only): a chunky round button, always visible */
+.ownlist .list-table .list-table-data .data.progress .icon-add-episode {
+	display: inline-grid !important;
+	place-items: center;
+	visibility: visible !important;
+	opacity: 1 !important;
+	flex: none;
+	width: 24px;
+	height: 24px;
+	margin-left: 5px;
+	border: 2.5px solid var(--ss-ink);
+	border-radius: 50%;
+	background: var(--ss-tone, var(--ss-watching));
+	box-shadow: 0 3px 0 var(--ss-ink);
+	color: var(--ss-ink);
+	font-size: 0;
+	cursor: pointer;
+	transition: transform 0.3s var(--ss-bounce), box-shadow 0.3s var(--ss-bounce);
+}
+.ownlist .list-table .list-table-data .data.progress .icon-add-episode &gt; * {
+	display: none;
+}
+.ownlist .list-table .list-table-data .data.progress .icon-add-episode::before {
+	content: &quot;+&quot;;
+	font: 700 18px/1 var(--ss-display);
+	translate: 0 -1px;
+}
+.ownlist .list-table .list-table-data .data.progress .icon-add-episode:hover {
+	transform: translateY(-2px) scale(1.12);
+	box-shadow: 0 5px 0 var(--ss-ink);
+}
+.ownlist .list-table .list-table-data .data.progress .icon-add-episode:active {
+	transform: translateY(2px) scale(0.92);
+	box-shadow: 0 1px 0 var(--ss-ink);
+}
+.ownlist .list-table .list-table-data .data.progress input {
+	width: 34px !important;
+	background: var(--ss-paper);
+	color: var(--ss-ink);
+	border: 2px solid var(--ss-ink);
+	border-radius: 6px;
+}
+
+/* tags */
+.ownlist .list-table .list-table-data .data.tags {
+	grid-area: tags;
+	font-size: 11px;
+	font-weight: 700;
+	color: var(--ss-muted);
+}
+.ownlist .list-table .list-table-data .data.tags:has(div:empty) {
+	display: none;
+}
+.ownlist .list-table .list-table-data .data.tags a {
+	color: var(--ss-muted);
+}
+.ownlist .list-table .list-table-data .data.tags .edit {
+	font-size: 11px;
+	opacity: 0;
+}
+.ownlist .list-item:hover .data.tags .edit {
+	opacity: 1;
+}
+
+/* &quot;More&quot; panel */
+.ownlist .list-table .more-info {
+	display: block;
+	margin-top: 10px;
+	background: var(--ss-paper-2);
+	border: 2px solid var(--ss-ink);
+	border-radius: 14px;
+	max-height: 280px;
+	overflow: auto;
+}
+.ownlist .list-table .more-info[style*=&quot;none&quot;] {
+	display: none !important;
+}
+.ownlist .list-table .more-info .more-content {
+	display: block;
+	padding: 10px 12px;
+	font-size: 11px;
+	color: var(--ss-muted);
+}
+
+/* ---------- filters panel, loading, footer ---------- */
+
+.ownlist #advanced-options {
+	background: var(--ss-paper);
+	color: var(--ss-ink);
+	border: 3px solid var(--ss-ink);
+	border-radius: 22px;
+	box-shadow: 8px 8px 0 var(--ss-ink);
+}
+.ownlist #advanced-options .advanced-options-header,
+.ownlist #advanced-options .widget-header {
+	color: var(--ss-ink);
+	font-family: var(--ss-display);
+}
+.ownlist #advanced-options select,
+.ownlist #advanced-options input[type=&quot;text&quot;] {
+	background: #fff;
+	color: var(--ss-ink);
+	border: 2px solid var(--ss-ink);
+	border-radius: 10px;
+}
+.ownlist #advanced-options .advanced-options-button a {
+	background: var(--ss-accent);
+	color: var(--ss-ink);
+	border: 3px solid var(--ss-ink);
+	border-radius: 999px;
+	box-shadow: 0 3px 0 var(--ss-ink);
+}
+.ownlist .loading-space {
+	color: var(--ss-soft);
+}
+.ownlist footer,
+.ownlist #footer-block {
+	position: relative;
+	z-index: 1;
+	background: none;
+	border: 0;
+	color: var(--ss-soft);
+}
+.ownlist #copyright,
+.ownlist #recaptcha-terms,
+.ownlist #recaptcha-terms a {
+	color: var(--ss-soft);
+}
+
+/* ---------- Bleach bits in the side margins (wide screens only) ----------
+   left:  Hyorinmaru, a hell butterfly, Zangetsu, Benihime
+   right: Katen Kyokotsu, Getsuga Tensho, the Quincy cross, a hell butterfly, Nozarashi */
+
+body.ownlist::before,
+body.ownlist::after,
+.ownlist .header::before,
+.ownlist .header::after,
+.ownlist .list-container::before,
+.ownlist .list-container::after,
+.ownlist .list-block::before,
+.ownlist footer::before,
+.ownlist footer::after {
+	display: none;
+	content: &quot;&quot;;
+	position: fixed;
+	z-index: 0;
+	pointer-events: none;
+	background: center / contain no-repeat;
+	filter: drop-shadow(4px 4px 0 rgba(23, 18, 43, 0.55));
+}
+@media (min-width: 1400px) {
+	body.ownlist::before,
+	body.ownlist::after,
+	.ownlist .header::before,
+	.ownlist .header::after,
+	.ownlist .list-container::before,
+	.ownlist .list-container::after,
+	.ownlist .list-block::before,
+	.ownlist footer::before,
+	.ownlist footer::after {
+		display: block;
+	}
+}
+
+/* left side */
+.ownlist .list-container::before {
+	left: calc((100vw - 1200px) / 4 - 30px);
+	top: 3vh;
+	width: 60px;
+	height: 190px;
+	background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 80 250&#x27;%3E %3Cpath d=&#x27;M26 140V32Q27 14 37 4Q36 20 37 32V140Z&#x27; fill=&#x27;%23d9f3ff&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;3.5&#x27; stroke-linejoin=&#x27;round&#x27;/%3E %3Cpath d=&#x27;M30 134V34&#x27; stroke=&#x27;%23fff&#x27; stroke-width=&#x27;3&#x27; stroke-linecap=&#x27;round&#x27;/%3E %3Cpath d=&#x27;M31 128L36 141L49 146L36 151L31 164L26 151L13 146L26 141Z&#x27; fill=&#x27;%235ec8ff&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;3.5&#x27; stroke-linejoin=&#x27;round&#x27;/%3E %3Crect x=&#x27;26&#x27; y=&#x27;162&#x27; width=&#x27;10&#x27; height=&#x27;40&#x27; rx=&#x27;3&#x27; fill=&#x27;%232f8fd0&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;3.5&#x27; stroke-linejoin=&#x27;round&#x27;/%3E %3Cpath d=&#x27;M26 168l10 7M36 168l-10 7M26 181l10 7M36 181l-10 7&#x27; stroke=&#x27;%23fff8ec&#x27; stroke-width=&#x27;1.8&#x27;/%3E %3Cpath d=&#x27;M31 203C29 220 58 214 58 232&#x27; fill=&#x27;none&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;6&#x27; stroke-linecap=&#x27;round&#x27;/%3E %3Cpath d=&#x27;M31 203C29 220 58 214 58 232&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23b7c4d8&#x27; stroke-width=&#x27;3&#x27; stroke-dasharray=&#x27;5 3&#x27;/%3E %3Cpath d=&#x27;M48 232Q60 228 70 238Q62 246 50 244Q58 240 48 232Z&#x27; fill=&#x27;%23d9f3ff&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;3.5&#x27; stroke-linejoin=&#x27;round&#x27;/%3E%3C/svg%3E&quot;);
+	rotate: 14deg;
+	animation: ss-float 6s ease-in-out infinite;
+}
+body.ownlist::before {
+	left: calc((100vw - 1200px) / 4 - 32px);
+	top: 40vh;
+	width: 64px;
+	height: 210px;
+	background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 70 230&#x27;%3E %3Cpath d=&#x27;M14 6L52 24V150H14Z&#x27; fill=&#x27;%23e6ecf7&#x27;/%3E%3Cpath d=&#x27;M41 18.8L52 24V150H41Z&#x27; fill=&#x27;%23b4c0d8&#x27;/%3E %3Cpath d=&#x27;M21 22V140&#x27; stroke=&#x27;%23fff&#x27; stroke-width=&#x27;3.5&#x27; stroke-linecap=&#x27;round&#x27;/%3E %3Cpath d=&#x27;M14 6L52 24V150H14Z&#x27; fill=&#x27;none&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;3.5&#x27; stroke-linejoin=&#x27;round&#x27;/%3E%3Cpath d=&#x27;M41 18.8V150&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;1.6&#x27; opacity=&#x27;.45&#x27;/%3E %3Cpath d=&#x27;M33 198C29 210 44 212 37 226&#x27; fill=&#x27;none&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;8&#x27; stroke-linecap=&#x27;round&#x27;/%3E %3Cpath d=&#x27;M33 198C29 210 44 212 37 226&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23fff8ec&#x27; stroke-width=&#x27;3.5&#x27; stroke-linecap=&#x27;round&#x27;/%3E %3Crect x=&#x27;26&#x27; y=&#x27;150&#x27; width=&#x27;14&#x27; height=&#x27;48&#x27; rx=&#x27;3&#x27; fill=&#x27;%23fff8ec&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;3.5&#x27; stroke-linejoin=&#x27;round&#x27;/%3E %3Cpath d=&#x27;M26 158l14 7M26 169l14 7M26 180l14 7M26 191l14 6&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;2&#x27;/%3E%3C/svg%3E&quot;);
+	rotate: -16deg;
+	animation: ss-float 5.5s ease-in-out -2s infinite;
+}
+.ownlist footer::before {
+	left: calc((100vw - 1200px) / 4 - 26px);
+	bottom: 3vh;
+	width: 52px;
+	height: 200px;
+	background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 62 236&#x27;%3E %3Cpath d=&#x27;M25 150V28L38 8V150Z&#x27; fill=&#x27;%23f1f3fa&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;3.5&#x27; stroke-linejoin=&#x27;round&#x27;/%3E %3Cpath d=&#x27;M29 144V30&#x27; stroke=&#x27;%23fff&#x27; stroke-width=&#x27;3&#x27; stroke-linecap=&#x27;round&#x27;/%3E %3Cpath d=&#x27;M34 150V22&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;1.5&#x27; opacity=&#x27;.35&#x27;/%3E %3Cellipse cx=&#x27;31.5&#x27; cy=&#x27;153&#x27; rx=&#x27;13&#x27; ry=&#x27;4.5&#x27; fill=&#x27;%2317122b&#x27;/%3E %3Crect x=&#x27;26&#x27; y=&#x27;156&#x27; width=&#x27;11&#x27; height=&#x27;42&#x27; rx=&#x27;3&#x27; fill=&#x27;%23e2445c&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;3.5&#x27; stroke-linejoin=&#x27;round&#x27;/%3E %3Cpath d=&#x27;M26 163l11 6M37 163l-11 6M26 177l11 6M37 177l-11 6&#x27; stroke=&#x27;%23fff8ec&#x27; stroke-width=&#x27;1.8&#x27;/%3E %3Cpath d=&#x27;M31.5 198Q22 208 30 216&#x27; fill=&#x27;none&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;3&#x27;/%3E %3Cpath d=&#x27;M25 214H35L39 230H21Z&#x27; fill=&#x27;%23e2445c&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;3.5&#x27; stroke-linejoin=&#x27;round&#x27;/%3E %3Cpath d=&#x27;M27 219V228M31 219V228M35 219V228&#x27; stroke=&#x27;%23fff8ec&#x27; stroke-width=&#x27;1.4&#x27;/%3E%3C/svg%3E&quot;);
+	rotate: 10deg;
+	animation: ss-float 6.5s ease-in-out -4s infinite;
+}
+
+/* right side */
+.ownlist .list-container::after {
+	right: calc((100vw - 1200px) / 4 - 50px);
+	top: 3vh;
+	width: 100px;
+	height: 108px;
+	background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 150 160&#x27;%3E %3Cg transform=&#x27;translate(54 92) rotate(38)&#x27;%3E%3Cpath d=&#x27;M-10 38C-13 -2 2 -40 17 -60C22 -28 16 10 10 38Z&#x27; fill=&#x27;%23e9edf6&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;3.5&#x27; stroke-linejoin=&#x27;round&#x27;/%3E %3Cpath d=&#x27;M-4 32C-5 4 4 -24 12 -44&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23fff&#x27; stroke-width=&#x27;3&#x27; stroke-linecap=&#x27;round&#x27;/%3E %3Crect x=&#x27;-12&#x27; y=&#x27;37&#x27; width=&#x27;24&#x27; height=&#x27;6&#x27; rx=&#x27;2&#x27; fill=&#x27;%2317122b&#x27;/%3E %3Crect x=&#x27;-4.5&#x27; y=&#x27;43&#x27; width=&#x27;9&#x27; height=&#x27;28&#x27; rx=&#x27;3&#x27; fill=&#x27;%23ff8fb1&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;3.5&#x27; stroke-linejoin=&#x27;round&#x27;/%3E %3Cpath d=&#x27;M-4.5 50l9 5M-4.5 60l9 5&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;1.6&#x27;/%3E %3Cpath d=&#x27;M0 71Q-6 80 2 86&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23ff8fb1&#x27; stroke-width=&#x27;3.5&#x27; stroke-linecap=&#x27;round&#x27;/%3E%3C/g%3E %3Cg transform=&#x27;translate(96 92) rotate(-38) scale(-1 1)&#x27;%3E%3Cpath d=&#x27;M-10 38C-13 -2 2 -40 17 -60C22 -28 16 10 10 38Z&#x27; fill=&#x27;%23e9edf6&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;3.5&#x27; stroke-linejoin=&#x27;round&#x27;/%3E %3Cpath d=&#x27;M-4 32C-5 4 4 -24 12 -44&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23fff&#x27; stroke-width=&#x27;3&#x27; stroke-linecap=&#x27;round&#x27;/%3E %3Crect x=&#x27;-12&#x27; y=&#x27;37&#x27; width=&#x27;24&#x27; height=&#x27;6&#x27; rx=&#x27;2&#x27; fill=&#x27;%2317122b&#x27;/%3E %3Crect x=&#x27;-4.5&#x27; y=&#x27;43&#x27; width=&#x27;9&#x27; height=&#x27;28&#x27; rx=&#x27;3&#x27; fill=&#x27;%23ff8fb1&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;3.5&#x27; stroke-linejoin=&#x27;round&#x27;/%3E %3Cpath d=&#x27;M-4.5 50l9 5M-4.5 60l9 5&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;1.6&#x27;/%3E %3Cpath d=&#x27;M0 71Q-6 80 2 86&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23ff8fb1&#x27; stroke-width=&#x27;3.5&#x27; stroke-linecap=&#x27;round&#x27;/%3E%3C/g%3E%3C/svg%3E&quot;);
+	animation: ss-float 7s ease-in-out -1s infinite;
+}
+body.ownlist::after {
+	right: calc((100vw - 1200px) / 4 - 50px);
+	top: 19vh;
+	width: 100px;
+	height: 100px;
+	background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 160 160&#x27;%3E %3Cpath d=&#x27;M4 92h30M10 110h26M22 126h18&#x27; stroke=&#x27;%23e2445c&#x27; stroke-width=&#x27;5&#x27; stroke-linecap=&#x27;round&#x27;/%3E %3Cpath d=&#x27;M133.9 29.9L153.0 51.8L127.7 55.6ZM120.1 72.3L129.6 99.9L104.7 93.9ZM91.4 106.5L89.9 135.6L69.1 120.8ZM55.9 126.2L44.5 153.0L30.0 132.0Z&#x27; fill=&#x27;%23e2445c&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;3.5&#x27; stroke-linejoin=&#x27;round&#x27;/%3E %3Cpath d=&#x27;M14 136A120 120 0 0 0 138 8A400 400 0 0 1 14 136Z&#x27; fill=&#x27;%23e2445c&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;3.5&#x27; stroke-linejoin=&#x27;round&#x27;/%3E %3Cpath d=&#x27;M30 126A108 108 0 0 0 130 26A330 330 0 0 1 30 126Z&#x27; fill=&#x27;%2317122b&#x27;/%3E %3Cpath d=&#x27;M50 124A104 104 0 0 0 128 46&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23fff&#x27; stroke-width=&#x27;3&#x27; stroke-linecap=&#x27;round&#x27;/%3E %3Cpath d=&#x27;M140 108Q140 116 148 116Q140 116 140 124Q140 116 132 116Q140 116 140 108Z&#x27; fill=&#x27;%23fff8ec&#x27;/%3E%3Cpath d=&#x27;M150 65Q150 70 155 70Q150 70 150 75Q150 70 145 70Q150 70 150 65Z&#x27; fill=&#x27;%23ff8fb1&#x27;/%3E%3Cpath d=&#x27;M52 91Q52 96 57 96Q52 96 52 101Q52 96 47 96Q52 96 52 91Z&#x27; fill=&#x27;%23fff8ec&#x27;/%3E %3C/svg%3E&quot;);
+	animation: ss-swoosh 4s var(--ss-bounce) infinite;
+}
+.ownlist .list-block::before {
+	right: calc((100vw - 1200px) / 4 - 38px);
+	top: 39vh;
+	width: 76px;
+	height: 86px;
+	background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 100 112&#x27;%3E %3Cpath d=&#x27;M50.0 25.0L58.2 54.7L89.0 53.3L63.3 70.3L74.1 99.2L50.0 80.0L25.9 99.2L36.7 70.3L11.0 53.3L41.8 54.7Z&#x27; fill=&#x27;%235ec8ff&#x27; opacity=&#x27;.28&#x27;/%3E %3Cpath d=&#x27;M8 4C20 16 32 20 44 22&#x27; fill=&#x27;none&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;5&#x27; stroke-linecap=&#x27;round&#x27;/%3E %3Cpath d=&#x27;M8 4C20 16 32 20 44 22&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23c9d3e6&#x27; stroke-width=&#x27;2.5&#x27; stroke-dasharray=&#x27;3 2.5&#x27;/%3E %3Ccircle cx=&#x27;50&#x27; cy=&#x27;26&#x27; r=&#x27;5&#x27; fill=&#x27;none&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;3.5&#x27;/%3E %3Ccircle cx=&#x27;50&#x27; cy=&#x27;26&#x27; r=&#x27;5&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23e6ecf7&#x27; stroke-width=&#x27;1.3&#x27;/%3E %3Cpath d=&#x27;M50.0 32.0L55.3 58.7L82.3 55.5L58.6 68.8L70.0 93.5L50.0 75.0L30.0 93.5L41.4 68.8L17.7 55.5L44.7 58.7Z&#x27; fill=&#x27;%23e6ecf7&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;3.5&#x27; stroke-linejoin=&#x27;round&#x27;/%3E %3Cpath d=&#x27;M50 66L50.0 38.0M50 66L76.6 57.3M50 66L66.5 88.7M50 66L33.5 88.7M50 66L23.4 57.3&#x27; stroke=&#x27;%239fb0cc&#x27; stroke-width=&#x27;1.6&#x27; stroke-linecap=&#x27;round&#x27;/%3E %3Ccircle cx=&#x27;50&#x27; cy=&#x27;66&#x27; r=&#x27;4.5&#x27; fill=&#x27;%235ec8ff&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;2&#x27;/%3E %3Cpath d=&#x27;M88 34Q88 40 94 40Q88 40 88 46Q88 40 82 40Q88 40 88 34Z&#x27; fill=&#x27;%23bfe9ff&#x27;/%3E%3Cpath d=&#x27;M14 87Q14 92 19 92Q14 92 14 97Q14 92 9 92Q14 92 14 87Z&#x27; fill=&#x27;%23bfe9ff&#x27;/%3E %3C/svg%3E&quot;);
+	transform-origin: 50% 0;
+	animation: ss-sway 3.6s ease-in-out infinite;
+}
+.ownlist footer::after {
+	right: calc((100vw - 1200px) / 4 - 25px);
+	bottom: 3vh;
+	width: 50px;
+	height: 210px;
+	background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 60 240&#x27;%3E %3Cpath d=&#x27;M24 160V26Q26 10 36 4Q35 14 36 26V44L32 49L36 54V86L31 92L36 97V126L33 130L36 134V160Z&#x27; fill=&#x27;%23d3d9e6&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;3.5&#x27; stroke-linejoin=&#x27;round&#x27;/%3E %3Cpath d=&#x27;M28 154V30&#x27; stroke=&#x27;%23fff&#x27; stroke-width=&#x27;3&#x27; stroke-linecap=&#x27;round&#x27;/%3E %3Crect x=&#x27;16&#x27; y=&#x27;160&#x27; width=&#x27;28&#x27; height=&#x27;7&#x27; rx=&#x27;2&#x27; fill=&#x27;%2317122b&#x27;/%3E %3Crect x=&#x27;25&#x27; y=&#x27;167&#x27; width=&#x27;10&#x27; height=&#x27;52&#x27; rx=&#x27;3&#x27; fill=&#x27;%2317122b&#x27;/%3E %3Cpath d=&#x27;M30 172l4 6-4 6-4-6zM30 186l4 6-4 6-4-6zM30 200l4 6-4 6-4-6z&#x27; fill=&#x27;%23fff8ec&#x27;/%3E%3C/svg%3E&quot;);
+	rotate: -12deg;
+	animation: ss-float 6s ease-in-out -3s infinite;
+}
+
+/* hell butterflies */
+.ownlist .header::before,
+.ownlist .header::after {
+	width: 38px;
+	height: 30px;
+	background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 40 32&#x27;%3E %3Cg fill=&#x27;%2317122b&#x27; stroke=&#x27;%23b7add6&#x27; stroke-width=&#x27;1.6&#x27; stroke-linejoin=&#x27;round&#x27;%3E %3Cpath d=&#x27;M20 14C14 2 2 0 3 9C4 15 12 16 20 16Z&#x27;/%3E%3Cpath d=&#x27;M20 14C26 2 38 0 37 9C36 15 28 16 20 16Z&#x27;/%3E %3Cpath d=&#x27;M20 16C12 17 7 24 10 28C13 31 18 24 20 18Z&#x27;/%3E%3Cpath d=&#x27;M20 16C28 17 33 24 30 28C27 31 22 24 20 18Z&#x27;/%3E%3C/g%3E %3Cg fill=&#x27;%23ff8fb1&#x27;%3E%3Ccircle cx=&#x27;9&#x27; cy=&#x27;8&#x27; r=&#x27;2.2&#x27;/%3E%3Ccircle cx=&#x27;31&#x27; cy=&#x27;8&#x27; r=&#x27;2.2&#x27;/%3E%3Ccircle cx=&#x27;12.5&#x27; cy=&#x27;25&#x27; r=&#x27;1.5&#x27;/%3E%3Ccircle cx=&#x27;27.5&#x27; cy=&#x27;25&#x27; r=&#x27;1.5&#x27;/%3E%3C/g%3E %3Cpath d=&#x27;M20 11V25&#x27; stroke=&#x27;%2317122b&#x27; stroke-width=&#x27;3&#x27; stroke-linecap=&#x27;round&#x27;/%3E %3Cpath d=&#x27;M20 11Q18 5 15 3M20 11Q22 5 25 3&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23b7add6&#x27; stroke-width=&#x27;1.3&#x27; stroke-linecap=&#x27;round&#x27;/%3E%3C/svg%3E&quot;);
+	filter: none;
+	animation: ss-flap 0.45s ease-in-out infinite alternate, ss-drift 11s ease-in-out infinite;
+}
+.ownlist .header::before {
+	right: calc((100vw - 1200px) / 4 - 19px);
+	top: 62vh;
+}
+.ownlist .header::after {
+	left: calc((100vw - 1200px) / 4 - 15px);
+	top: 31vh;
+	width: 30px;
+	height: 24px;
+	animation-delay: -0.2s, -5s;
+	animation-direction: alternate, reverse;
+}
+
+@keyframes ss-float {
+	50% { translate: 0 -14px; }
+}
+@keyframes ss-sway {
+	0%, 100% { rotate: -9deg; }
+	50% { rotate: 9deg; }
+}
+@keyframes ss-swoosh {
+	0%, 70%, 100% { translate: 0 0; rotate: 0deg; }
+	80% { translate: -10px 6px; rotate: -10deg; }
+	90% { translate: 4px -3px; rotate: 4deg; }
+}
+@keyframes ss-flap {
+	to { scale: 0.45 1; }
+}
+@keyframes ss-drift {
+	0%, 100% { translate: 0 0; rotate: 0deg; }
+	25% { translate: -26px -34px; rotate: -12deg; }
+	50% { translate: 8px -60px; rotate: 8deg; }
+	75% { translate: 24px -22px; rotate: 14deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ownlist .data.score .link::before,
+	.ownlist .data.score .score-label {
+		animation: none !important;
+	}
+	.ownlist * {
+		transition: none !important;
+	}
+	.ownlist .list-table &gt; tbody.list-item:hover {
+		transform: none !important;
+	}
+	body.ownlist::before,
+	body.ownlist::after,
+	.ownlist .header::before,
+	.ownlist .header::after,
+	.ownlist .list-container::before,
+	.ownlist .list-container::after,
+	.ownlist .list-block::before,
+	.ownlist footer::before,
+	.ownlist footer::after {
+		animation: none !important;
+	}
+}
+
+/* narrow windows */
+@media (max-width: 600px) {
+	.ownlist .header,
+	.ownlist .list-container,
+	.ownlist .status-menu-container .status-menu {
+		width: calc(100% - 32px);
+	}
+	.ownlist .status-menu-container .status-menu .status-button {
+		padding: 6px 12px 6px 9px;
+		font-size: 12.5px;
+	}
+	.ownlist .status-menu-container .search-container {
+		margin-left: 0;
+		width: 100%;
+	}
+	.ownlist .list-table {
+		gap: 22px 18px;
+	}
+}
+</textarea>
+</section>
+
+<div class="header">
+  <div class="header-menu other">
+    <div class="btn-menu">Viewing <a class="username" href="https://myanimelist.net/profile/UluLGM">UluLGM</a>'s <a href="#" id="header-menu-button">Anime List</a></div>
+  </div>
+  <a href="https://myanimelist.net/" class="header-title">MyAnimeList.net</a>
+</div>
+<div id="list-container" class="list-container">
+  <div class="cover-block"></div>
+  <div id="status-menu" class="status-menu-container">
+    <div class="status-menu">
+      <a href="#all" data-s="7" class="status-button all_anime on">All Anime</a><a href="#watching" data-s="1" class="status-button watching">Currently Watching</a><a href="#completed" data-s="2" class="status-button completed">Completed</a><a href="#onhold" data-s="3" class="status-button onhold">On Hold</a><a href="#dropped" data-s="4" class="status-button dropped">Dropped</a><a href="#plan" data-s="6" class="status-button plantowatch">Plan to Watch</a>
+      <div class="search-container"><div id="search-box"><input type="text" id="rk-search" aria-label="Search" placeholder="Ara"></div></div>
+    </div>
+  </div>
+  <div class="list-block">
+    <div class="list-unit all_anime" id="unit">
+      <div class="list-status-title">
+        <span class="text" id="unit-text">ALL ANIME</span>
+        <span class="stats"><a href="#" id="show-stats-button">Stats</a><a href="#" id="advanced-options-button">Filters</a></span>
+      </div>
+      <div class="list-stats" id="stats" style="display:none">TV: 213, OVA: 35, Movies: 95, <span title="Specials">Spcl.</span>: 32, Eps: 4362, Days: 74.23, Mean Score: <span class="score-label score-7">7.3</span>, Score <span title="Deviation">Dev.</span>: -0.63</div>
+      <table class="list-table" id="table">
+        <tbody><tr class="list-table-header"><th class="header-title status"></th><th class="header-title number">#</th><th class="header-title image">Image</th><th class="header-title title">Anime Title</th><th class="header-title score">Score</th><th class="header-title type">Type</th><th class="header-title progress">Progress</th><th class="header-title tags">Tags</th></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<footer><div id="footer-block"><div id="copyright">MyAnimeList.net is a property of MyAnimeList Co., Ltd. Önizleme: Hollowish teması.</div></div></footer>
+
+<script>
+const ITEMS = [{"status": 1, "score": 0, "is_rewatching": 0, "num_watched_episodes": 7, "anime_title": "Ao no Hako Season 2", "anime_num_episodes": 12, "anime_airing_status": 1, "anime_id": 61323, "anime_url": "/anime/61323/Ao_no_Hako_Season_2", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/61323.jpg"}, {"status": 1, "score": 6, "is_rewatching": 0, "num_watched_episodes": 67, "anime_title": "Boruto: Naruto Next Generations", "anime_num_episodes": 293, "anime_airing_status": 2, "anime_id": 34566, "anime_url": "/anime/34566/Boruto__Naruto_Next_Generations", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/34566.jpg"}, {"status": 1, "score": 0, "is_rewatching": 0, "num_watched_episodes": 14, "anime_title": "Kingdom", "anime_num_episodes": 38, "anime_airing_status": 2, "anime_id": 12031, "anime_url": "/anime/12031/Kingdom", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/12031.jpg"}, {"status": 1, "score": 0, "is_rewatching": 0, "num_watched_episodes": 6, "anime_title": "Nige Jouzu no Wakagimi", "anime_num_episodes": 12, "anime_airing_status": 2, "anime_id": 54724, "anime_url": "/anime/54724/Nige_Jouzu_no_Wakagimi", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/54724.jpg"}, {"status": 1, "score": 0, "is_rewatching": 0, "num_watched_episodes": 0, "anime_title": "Shibou Yuugi de Meshi wo Kuu. 44: Cloudy Beach", "anime_num_episodes": 1, "anime_airing_status": 2, "anime_id": 63819, "anime_url": "/anime/63819/Shibou_Yuugi_de_Meshi_wo_Kuu_44__Cloudy_Beach", "anime_media_type_string": "Movie", "tags": "", "notes": "", "anime_image_path": "covers/63819.jpg"}, {"status": 1, "score": 10, "is_rewatching": 0, "num_watched_episodes": 10, "anime_title": "Steel Ball Run: JoJo no Kimyou na Bouken", "anime_num_episodes": 0, "anime_airing_status": 1, "anime_id": 61469, "anime_url": "/anime/61469/Steel_Ball_Run__JoJo_no_Kimyou_na_Bouken", "anime_media_type_string": "ONA", "tags": "", "notes": "", "anime_image_path": "covers/61469.jpg"}, {"status": 2, "score": 10, "is_rewatching": 0, "num_watched_episodes": 52, "anime_title": "Bakugan Battle Brawlers: New Vestroia", "anime_num_episodes": 52, "anime_airing_status": 2, "anime_id": 5337, "anime_url": "/anime/5337/Bakugan_Battle_Brawlers__New_Vestroia", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/5337.jpg"}, {"status": 2, "score": 10, "is_rewatching": 0, "num_watched_episodes": 366, "anime_title": "Bleach", "anime_num_episodes": 366, "anime_airing_status": 2, "anime_id": 269, "anime_url": "/anime/269/Bleach", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/269.jpg"}, {"status": 2, "score": 10, "is_rewatching": 0, "num_watched_episodes": 1, "anime_title": "Bleach 20th PV", "anime_num_episodes": 1, "anime_airing_status": 2, "anime_id": 60048, "anime_url": "/anime/60048/Bleach_20th_PV", "anime_media_type_string": "PV", "tags": "", "notes": "", "anime_image_path": "covers/60048.jpg"}, {"status": 2, "score": 10, "is_rewatching": 0, "num_watched_episodes": 13, "anime_title": "Bleach: Sennen Kessen-hen", "anime_num_episodes": 13, "anime_airing_status": 2, "anime_id": 41467, "anime_url": "/anime/41467/Bleach__Sennen_Kessen-hen", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/41467.jpg"}, {"status": 2, "score": 10, "is_rewatching": 0, "num_watched_episodes": 10, "anime_title": "Bleach: Sennen Kessen-hen - Kashin-tan", "anime_num_episodes": 10, "anime_airing_status": 2, "anime_id": 60636, "anime_url": "/anime/60636/Bleach__Sennen_Kessen-hen_-_Kashin-tan", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/60636.jpg"}, {"status": 2, "score": 10, "is_rewatching": 0, "num_watched_episodes": 13, "anime_title": "Bleach: Sennen Kessen-hen - Ketsubetsu-tan", "anime_num_episodes": 13, "anime_airing_status": 2, "anime_id": 53998, "anime_url": "/anime/53998/Bleach__Sennen_Kessen-hen_-_Ketsubetsu-tan", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/53998.jpg"}, {"status": 2, "score": 10, "is_rewatching": 0, "num_watched_episodes": 14, "anime_title": "Bleach: Sennen Kessen-hen - Soukoku-tan", "anime_num_episodes": 14, "anime_airing_status": 2, "anime_id": 56784, "anime_url": "/anime/56784/Bleach__Sennen_Kessen-hen_-_Soukoku-tan", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/56784.jpg"}, {"status": 2, "score": 10, "is_rewatching": 0, "num_watched_episodes": 13, "anime_title": "Fate/Zero", "anime_num_episodes": 13, "anime_airing_status": 2, "anime_id": 10087, "anime_url": "/anime/10087/Fate_Zero", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/10087.jpg"}, {"status": 2, "score": 10, "is_rewatching": 0, "num_watched_episodes": 12, "anime_title": "Fate/Zero 2nd Season", "anime_num_episodes": 12, "anime_airing_status": 2, "anime_id": 11741, "anime_url": "/anime/11741/Fate_Zero_2nd_Season", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/11741.jpg"}, {"status": 2, "score": 10, "is_rewatching": 0, "num_watched_episodes": 51, "anime_title": "Gintama°", "anime_num_episodes": 51, "anime_airing_status": 2, "anime_id": 28977, "anime_url": "/anime/28977/Gintama°", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/28977.jpg"}, {"status": 2, "score": 10, "is_rewatching": 0, "num_watched_episodes": 148, "anime_title": "Hunter x Hunter (2011)", "anime_num_episodes": 148, "anime_airing_status": 2, "anime_id": 11061, "anime_url": "/anime/11061/Hunter_x_Hunter_2011", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/11061.jpg"}, {"status": 2, "score": 10, "is_rewatching": 0, "num_watched_episodes": 1, "anime_title": "Kaguya-sama wa Kokurasetai: First Kiss wa Owaranai", "anime_num_episodes": 1, "anime_airing_status": 2, "anime_id": 52198, "anime_url": "/anime/52198/Kaguya-sama_wa_Kokurasetai__First_Kiss_wa_Owaranai", "anime_media_type_string": "Movie", "tags": "", "notes": "", "anime_image_path": "covers/52198.jpg"}, {"status": 2, "score": 10, "is_rewatching": 0, "num_watched_episodes": 13, "anime_title": "Kaguya-sama wa Kokurasetai: Ultra Romantic", "anime_num_episodes": 13, "anime_airing_status": 2, "anime_id": 43608, "anime_url": "/anime/43608/Kaguya-sama_wa_Kokurasetai__Ultra_Romantic", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/43608.jpg"}, {"status": 2, "score": 10, "is_rewatching": 0, "num_watched_episodes": 1, "anime_title": "Koe no Katachi", "anime_num_episodes": 1, "anime_airing_status": 2, "anime_id": 28851, "anime_url": "/anime/28851/Koe_no_Katachi", "anime_media_type_string": "Movie", "tags": "", "notes": "", "anime_image_path": "covers/28851.jpg"}, {"status": 2, "score": 10, "is_rewatching": 0, "num_watched_episodes": 12, "anime_title": "NieR:Automata Ver1.1a", "anime_num_episodes": 12, "anime_airing_status": 2, "anime_id": 51105, "anime_url": "/anime/51105/NieR_Automata_Ver11a", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/51105.jpg"}, {"status": 2, "score": 10, "is_rewatching": 0, "num_watched_episodes": 12, "anime_title": "NieR:Automata Ver1.1a Part 2", "anime_num_episodes": 12, "anime_airing_status": 2, "anime_id": 56063, "anime_url": "/anime/56063/NieR_Automata_Ver11a_Part_2", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/56063.jpg"}, {"status": 2, "score": 10, "is_rewatching": 0, "num_watched_episodes": 13, "anime_title": "Ore dake Level Up na Ken Season 2: Arise from the Shadow", "anime_num_episodes": 13, "anime_airing_status": 2, "anime_id": 58567, "anime_url": "/anime/58567/Ore_dake_Level_Up_na_Ken_Season_2__Arise_from_the_Shadow", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/58567.jpg"}, {"status": 2, "score": 10, "is_rewatching": 0, "num_watched_episodes": 24, "anime_title": "Steins;Gate", "anime_num_episodes": 24, "anime_airing_status": 2, "anime_id": 9253, "anime_url": "/anime/9253/Steins_Gate", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/9253.jpg"}, {"status": 2, "score": 10, "is_rewatching": 0, "num_watched_episodes": 23, "anime_title": "Steins;Gate 0", "anime_num_episodes": 23, "anime_airing_status": 2, "anime_id": 30484, "anime_url": "/anime/30484/Steins_Gate_0", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/30484.jpg"}, {"status": 2, "score": 10, "is_rewatching": 0, "num_watched_episodes": 1, "anime_title": "Steins;Gate: Oukoubakko no Poriomania", "anime_num_episodes": 1, "anime_airing_status": 2, "anime_id": 10863, "anime_url": "/anime/10863/Steins_Gate__Oukoubakko_no_Poriomania", "anime_media_type_string": "Special", "tags": "", "notes": "", "anime_image_path": "covers/10863.jpg"}, {"status": 2, "score": 10, "is_rewatching": 0, "num_watched_episodes": 24, "anime_title": "Vinland Saga", "anime_num_episodes": 24, "anime_airing_status": 2, "anime_id": 37521, "anime_url": "/anime/37521/Vinland_Saga", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/37521.jpg"}, {"status": 2, "score": 10, "is_rewatching": 0, "num_watched_episodes": 13, "anime_title": "Violet Evergarden", "anime_num_episodes": 13, "anime_airing_status": 2, "anime_id": 33352, "anime_url": "/anime/33352/Violet_Evergarden", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/33352.jpg"}, {"status": 2, "score": 9, "is_rewatching": 0, "num_watched_episodes": 24, "anime_title": "Akame ga Kill!", "anime_num_episodes": 24, "anime_airing_status": 2, "anime_id": 22199, "anime_url": "/anime/22199/Akame_ga_Kill", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/22199.jpg"}, {"status": 2, "score": 9, "is_rewatching": 0, "num_watched_episodes": 52, "anime_title": "Bakugan Battle Brawlers", "anime_num_episodes": 52, "anime_airing_status": 2, "anime_id": 2156, "anime_url": "/anime/2156/Bakugan_Battle_Brawlers", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/2156.jpg"}, {"status": 2, "score": 9, "is_rewatching": 0, "num_watched_episodes": 1, "anime_title": "Bleach Movie 4: Jigoku-hen", "anime_num_episodes": 1, "anime_airing_status": 2, "anime_id": 8247, "anime_url": "/anime/8247/Bleach_Movie_4__Jigoku-hen", "anime_media_type_string": "Movie", "tags": "", "notes": "", "anime_image_path": "covers/8247.jpg"}, {"status": 2, "score": 9, "is_rewatching": 0, "num_watched_episodes": 1, "anime_title": "Chainsaw Man Movie: Reze-hen", "anime_num_episodes": 1, "anime_airing_status": 2, "anime_id": 57555, "anime_url": "/anime/57555/Chainsaw_Man_Movie__Reze-hen", "anime_media_type_string": "Movie", "tags": "", "notes": "", "anime_image_path": "covers/57555.jpg"}, {"status": 2, "score": 9, "is_rewatching": 0, "num_watched_episodes": 25, "anime_title": "Chi. Chikyuu no Undou ni Tsuite", "anime_num_episodes": 25, "anime_airing_status": 2, "anime_id": 52215, "anime_url": "/anime/52215/Chi_Chikyuu_no_Undou_ni_Tsuite", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/52215.jpg"}, {"status": 2, "score": 9, "is_rewatching": 0, "num_watched_episodes": 64, "anime_title": "Fullmetal Alchemist: Brotherhood", "anime_num_episodes": 64, "anime_airing_status": 2, "anime_id": 5114, "anime_url": "/anime/5114/Fullmetal_Alchemist__Brotherhood", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/5114.jpg"}, {"status": 2, "score": 9, "is_rewatching": 0, "num_watched_episodes": 201, "anime_title": "Gintama", "anime_num_episodes": 201, "anime_airing_status": 2, "anime_id": 918, "anime_url": "/anime/918/Gintama", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/918.jpg"}, {"status": 2, "score": 9, "is_rewatching": 0, "num_watched_episodes": 13, "anime_title": "Gintama': Enchousen", "anime_num_episodes": 13, "anime_airing_status": 2, "anime_id": 15417, "anime_url": "/anime/15417/Gintama__Enchousen", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/15417.jpg"}, {"status": 3, "score": 0, "is_rewatching": 0, "num_watched_episodes": 0, "anime_title": "Boruto: Naruto the Movie - Naruto ga Hokage ni Natta Hi", "anime_num_episodes": 1, "anime_airing_status": 2, "anime_id": 32365, "anime_url": "/anime/32365/Boruto__Naruto_the_Movie_-_Naruto_ga_Hokage_ni_Natta_Hi", "anime_media_type_string": "Special", "tags": "", "notes": "", "anime_image_path": "covers/32365.jpg"}, {"status": 3, "score": 0, "is_rewatching": 0, "num_watched_episodes": 0, "anime_title": "Chainsaw Man Recap", "anime_num_episodes": 2, "anime_airing_status": 2, "anime_id": 62352, "anime_url": "/anime/62352/Chainsaw_Man_Recap", "anime_media_type_string": "ONA", "tags": "", "notes": "", "anime_image_path": "covers/62352.jpg"}, {"status": 3, "score": 0, "is_rewatching": 0, "num_watched_episodes": 2, "anime_title": "Fate/Grand Carnival", "anime_num_episodes": 4, "anime_airing_status": 2, "anime_id": 44248, "anime_url": "/anime/44248/Fate_Grand_Carnival", "anime_media_type_string": "OVA", "tags": "", "notes": "", "anime_image_path": "covers/44248.jpg"}, {"status": 3, "score": 0, "is_rewatching": 0, "num_watched_episodes": 0, "anime_title": "Haikyuu!! Movie 1: Owari to Hajimari", "anime_num_episodes": 1, "anime_airing_status": 2, "anime_id": 29755, "anime_url": "/anime/29755/Haikyuu_Movie_1__Owari_to_Hajimari", "anime_media_type_string": "Movie", "tags": "", "notes": "", "anime_image_path": "covers/29755.jpg"}, {"status": 3, "score": 0, "is_rewatching": 0, "num_watched_episodes": 0, "anime_title": "Haikyuu!! Movie 2: Shousha to Haisha", "anime_num_episodes": 1, "anime_airing_status": 2, "anime_id": 30364, "anime_url": "/anime/30364/Haikyuu_Movie_2__Shousha_to_Haisha", "anime_media_type_string": "Movie", "tags": "", "notes": "", "anime_image_path": "covers/30364.jpg"}, {"status": 3, "score": 0, "is_rewatching": 0, "num_watched_episodes": 0, "anime_title": "Haikyuu!! Movie 3: Sainou to Sense", "anime_num_episodes": 1, "anime_airing_status": 2, "anime_id": 35110, "anime_url": "/anime/35110/Haikyuu_Movie_3__Sainou_to_Sense", "anime_media_type_string": "Movie", "tags": "", "notes": "", "anime_image_path": "covers/35110.jpg"}, {"status": 3, "score": 0, "is_rewatching": 0, "num_watched_episodes": 0, "anime_title": "Haikyuu!! Movie 4: Concept no Tatakai", "anime_num_episodes": 1, "anime_airing_status": 2, "anime_id": 35111, "anime_url": "/anime/35111/Haikyuu_Movie_4__Concept_no_Tatakai", "anime_media_type_string": "Movie", "tags": "", "notes": "", "anime_image_path": "covers/35111.jpg"}, {"status": 3, "score": 0, "is_rewatching": 0, "num_watched_episodes": 3, "anime_title": "Nageki no Bourei wa Intai shitai Part 2", "anime_num_episodes": 11, "anime_airing_status": 2, "anime_id": 60619, "anime_url": "/anime/60619/Nageki_no_Bourei_wa_Intai_shitai_Part_2", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/60619.jpg"}, {"status": 3, "score": 0, "is_rewatching": 0, "num_watched_episodes": 9, "anime_title": "One Piece", "anime_num_episodes": 0, "anime_airing_status": 1, "anime_id": 21, "anime_url": "/anime/21/One_Piece", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/21.jpg"}, {"status": 6, "score": 0, "is_rewatching": 0, "num_watched_episodes": 0, "anime_title": "[Oshi no Ko] 4th Season", "anime_num_episodes": 0, "anime_airing_status": 3, "anime_id": 63794, "anime_url": "/anime/63794/Oshi_no_Ko_4th_Season", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/63794.jpg"}, {"status": 6, "score": 0, "is_rewatching": 0, "num_watched_episodes": 0, "anime_title": "91 Days", "anime_num_episodes": 12, "anime_airing_status": 2, "anime_id": 32998, "anime_url": "/anime/32998/91_Days", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/32998.jpg"}, {"status": 6, "score": 0, "is_rewatching": 0, "num_watched_episodes": 0, "anime_title": "Angel Beats!", "anime_num_episodes": 13, "anime_airing_status": 2, "anime_id": 6547, "anime_url": "/anime/6547/Angel_Beats", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/6547.jpg"}, {"status": 6, "score": 0, "is_rewatching": 0, "num_watched_episodes": 0, "anime_title": "Another", "anime_num_episodes": 12, "anime_airing_status": 2, "anime_id": 11111, "anime_url": "/anime/11111/Another", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/11111.jpg"}, {"status": 6, "score": 0, "is_rewatching": 0, "num_watched_episodes": 0, "anime_title": "Ansatsu Kyoushitsu", "anime_num_episodes": 22, "anime_airing_status": 2, "anime_id": 24833, "anime_url": "/anime/24833/Ansatsu_Kyoushitsu", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/24833.jpg"}, {"status": 6, "score": 0, "is_rewatching": 0, "num_watched_episodes": 0, "anime_title": "Ansatsu Kyoushitsu 2nd Season", "anime_num_episodes": 25, "anime_airing_status": 2, "anime_id": 30654, "anime_url": "/anime/30654/Ansatsu_Kyoushitsu_2nd_Season", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/30654.jpg"}, {"status": 6, "score": 0, "is_rewatching": 0, "num_watched_episodes": 0, "anime_title": "Ansatsu Kyoushitsu Movie: 365-nichi no Jikan", "anime_num_episodes": 1, "anime_airing_status": 2, "anime_id": 33513, "anime_url": "/anime/33513/Ansatsu_Kyoushitsu_Movie__365-nichi_no_Jikan", "anime_media_type_string": "Movie", "tags": "", "notes": "", "anime_image_path": "covers/33513.jpg"}, {"status": 6, "score": 0, "is_rewatching": 0, "num_watched_episodes": 0, "anime_title": "Ansatsu Kyoushitsu Movie: Minna no Jikan", "anime_num_episodes": 1, "anime_airing_status": 2, "anime_id": 62421, "anime_url": "/anime/62421/Ansatsu_Kyoushitsu_Movie__Minna_no_Jikan", "anime_media_type_string": "Movie", "tags": "", "notes": "", "anime_image_path": "covers/62421.jpg"}, {"status": 6, "score": 0, "is_rewatching": 0, "num_watched_episodes": 0, "anime_title": "Ansatsu Kyoushitsu: Deai no Jikan", "anime_num_episodes": 1, "anime_airing_status": 2, "anime_id": 28405, "anime_url": "/anime/28405/Ansatsu_Kyoushitsu__Deai_no_Jikan", "anime_media_type_string": "Special", "tags": "", "notes": "", "anime_image_path": "covers/28405.jpg"}, {"status": 6, "score": 0, "is_rewatching": 0, "num_watched_episodes": 0, "anime_title": "Ansatsu Kyoushitsu: Kagaijugyou-hen", "anime_num_episodes": 8, "anime_airing_status": 2, "anime_id": 32863, "anime_url": "/anime/32863/Ansatsu_Kyoushitsu__Kagaijugyou-hen", "anime_media_type_string": "ONA", "tags": "", "notes": "", "anime_image_path": "covers/32863.jpg"}, {"status": 6, "score": 0, "is_rewatching": 0, "num_watched_episodes": 0, "anime_title": "Arifureta Shokugyou de Sekai Saikyou", "anime_num_episodes": 13, "anime_airing_status": 2, "anime_id": 36882, "anime_url": "/anime/36882/Arifureta_Shokugyou_de_Sekai_Saikyou", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/36882.jpg"}, {"status": 6, "score": 0, "is_rewatching": 0, "num_watched_episodes": 0, "anime_title": "Baccano!", "anime_num_episodes": 13, "anime_airing_status": 2, "anime_id": 2251, "anime_url": "/anime/2251/Baccano", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/2251.jpg"}, {"status": 6, "score": 0, "is_rewatching": 0, "num_watched_episodes": 0, "anime_title": "Bakuman.", "anime_num_episodes": 25, "anime_airing_status": 2, "anime_id": 7674, "anime_url": "/anime/7674/Bakuman", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/7674.jpg"}, {"status": 6, "score": 0, "is_rewatching": 0, "num_watched_episodes": 0, "anime_title": "Barakamon", "anime_num_episodes": 12, "anime_airing_status": 2, "anime_id": 22789, "anime_url": "/anime/22789/Barakamon", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/22789.jpg"}, {"status": 6, "score": 0, "is_rewatching": 0, "num_watched_episodes": 0, "anime_title": "Boku no Kokoro no Yabai Yatsu", "anime_num_episodes": 12, "anime_airing_status": 2, "anime_id": 52578, "anime_url": "/anime/52578/Boku_no_Kokoro_no_Yabai_Yatsu", "anime_media_type_string": "TV", "tags": "", "notes": "", "anime_image_path": "covers/52578.jpg"}];
+const STATUS = {1: 'watching', 2: 'completed', 3: 'onhold', 4: 'dropped', 6: 'plantowatch'};
+const UNIT = {7: ['all_anime', 'ALL ANIME'], 1: ['watching', 'CURRENTLY WATCHING'], 2: ['completed', 'COMPLETED'], 3: ['onhold', 'ON HOLD'], 4: ['dropped', 'DROPPED'], 6: ['plantowatch', 'PLAN TO WATCH']};
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+const contentStatus = (x) => (x.anime_airing_status === 1 ? 'Airing' : x.anime_airing_status === 3 ? 'Not Yet Aired' : '');
+let current = 7;
+
+function row(x, i) {
+  const url = 'https://myanimelist.net' + x.anime_url;
+  const done = x.status === 2;
+  const prog = done
+    ? `<span>${x.anime_num_episodes || '-'}</span>`
+    : `<span><a href="#" class="link edit-disabled">${x.num_watched_episodes || '-'}</a> / </span><span>${x.anime_num_episodes || '-'}</span><a href="#" class="icon-add-episode" data-id="${x.anime_id}" title="+1 bölüm"><i class="fa fa-plus-circle"></i></a>`;
+  return `<tbody class="list-item"><tr class="list-table-data">
+<td class="data status ${STATUS[x.status]}"></td>
+<td class="data number">${i + 1}</td>
+<td class="data image"><a href="${url}" class="link sort" target="_blank" rel="noopener noreferrer"><img src="${x.anime_image_path}" class="hover-info image" alt="" loading="lazy"></a></td>
+<td class="data title clearfix"><a href="${url}" class="link sort" target="_blank" rel="noopener noreferrer">${esc(x.anime_title)}</a><div class="icon-watch2"></div><span class="rewatching">${x.status === 2 && x.is_rewatching ? 'Re-watching' : ''}</span><span class="content-status">${contentStatus(x)}</span><div class="notes"><div class="text">${esc(x.notes || '')}</div></div></td>
+<td class="data score"><a href="#" class="link"><span class="score-label score-${x.score > 0 ? x.score : 'na'}">${x.score || '-'}</span></a></td>
+<td class="data type">${esc(x.anime_media_type_string)}</td>
+<td class="data progress"><div class="progress-${x.anime_id}">${prog}</div></td>
+<td class="data tags"><div>${esc(x.tags || '')}</div></td>
+</tr><tr class="more-info" style="display:none"><td colspan="9" class="more-content"></td></tr></tbody>`;
+}
+
+function render() {
+  const q = document.getElementById('rk-search').value.trim().toLowerCase();
+  const list = ITEMS.filter((x) => (current === 7 || x.status === current) && (!q || x.anime_title.toLowerCase().includes(q)));
+  const table = document.getElementById('table');
+  table.querySelectorAll('tbody.list-item').forEach((n) => n.remove());
+  table.insertAdjacentHTML('beforeend', list.map(row).join(''));
+  const [cls, text] = UNIT[current];
+  document.getElementById('unit').className = 'list-unit ' + cls;
+  document.getElementById('unit-text').textContent = text;
+  document.querySelectorAll('.status-button').forEach((b) => b.classList.toggle('on', Number(b.dataset.s) === current));
+}
+
+document.body.classList.add('ownlist', 'anime');
+document.body.dataset.work = 'anime';
+document.querySelectorAll('.status-button').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); current = Number(b.dataset.s); render(); }));
+document.getElementById('rk-search').addEventListener('input', render);
+document.getElementById('show-stats-button').addEventListener('click', (e) => {
+  e.preventDefault();
+  const s = document.getElementById('stats');
+  s.style.display = s.style.display === 'none' ? 'block' : 'none';
+});
+document.querySelectorAll('.list-table, #advanced-options-button, #header-menu-button').forEach((n) => n.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href="#"]');
+  if (a) e.preventDefault();
+}));
+// preview stand-in for MAL's +1 episode button (on MAL its own script saves it)
+document.getElementById('table').addEventListener('click', (e) => {
+  const plus = e.target.closest('.icon-add-episode');
+  if (!plus) return;
+  e.preventDefault();
+  const x = ITEMS.find((i) => String(i.anime_id) === plus.dataset.id);
+  if (!x.anime_num_episodes || x.num_watched_episodes < x.anime_num_episodes) x.num_watched_episodes = (x.num_watched_episodes || 0) + 1;
+  render();
+});
+// preview-only: lend eight cards scores 1–8 to show every score tone, then give them back
+const LOW = [[2, 1], [3, 2], [4, 3], [5, 4], [6, 5], [7, 6], [8, 7], [9, 8]];
+document.getElementById('rk-low').addEventListener('click', (e) => {
+  const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+  e.currentTarget.setAttribute('aria-pressed', String(on));
+  e.currentTarget.textContent = on ? 'Gerçek puanlara dön' : 'Puan örnekleri (1–8)';
+  for (const [i, sc] of LOW) {
+    if (on) { ITEMS[i]._score = ITEMS[i].score; ITEMS[i].score = sc; } else ITEMS[i].score = ITEMS[i]._score;
+  }
+  render();
+});
+document.getElementById('rk-copy').addEventListener('click', async () => {
+  const ta = document.getElementById('rk-css');
+  const msg = document.getElementById('rk-copied');
+  try {
+    await navigator.clipboard.writeText(ta.value);
+    msg.textContent = 'Kopyalandı. MAL\'da Custom CSS kutusuna yapıştır.';
+  } catch {
+    ta.style.cssText = 'position:static;width:100%;height:160px;margin-top:10px;font:12px ui-monospace,monospace';
+    ta.focus();
+    ta.select();
+    msg.textContent = 'Pano izin vermedi: metin seçildi, Ctrl+C ile kopyala.';
+  }
+});
+render();
+</script>
