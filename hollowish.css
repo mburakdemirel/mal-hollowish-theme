@@ -101,7 +101,7 @@ body.ownlist ::selection {
 	transform: rotate(12deg) scale(1.12);
 }
 .ownlist .header .header-title::after {
-	content: "anime shelf";
+	content: "hollowish";
 	font: 700 28px/1 var(--ss-display);
 	color: var(--ss-cream);
 	letter-spacing: 0.01em;
