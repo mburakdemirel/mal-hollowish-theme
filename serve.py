@@ -72,10 +72,14 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return self.send(CSS.read_text(), "text/css; charset=utf-8")
         if path == "/__version":
             return self.send(json.dumps(version()), "application/json")
+        if path == "/favicon.ico":
+            self.send_response(204)
+            return self.end_headers()
         return super().do_GET()
 
     def log_message(self, fmt, *args):
-        if "/__version" not in (args[0] if args else ""):
+        # on errors args[0] is an HTTPStatus, not the request line
+        if "/__version" not in str(args[0] if args else ""):
             super().log_message(fmt, *args)
 
 

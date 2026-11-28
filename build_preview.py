@@ -16,6 +16,8 @@ OUT = ROOT / "preview"
 items = json.loads(Path(sys.argv[1]).read_text())
 covers = Path(sys.argv[2])
 base_css = (ROOT / "vendor" / "mal-base-list.css").read_text()
+popups_css = (ROOT / "vendor" / "mal-popups.css").read_text()
+panels_js = (ROOT / "preview_panels.js").read_text()
 theme_css = (ROOT / "hollowish.css").read_text()
 assert "</textarea" not in theme_css and "</style" not in theme_css
 
@@ -25,7 +27,7 @@ for x in items:
     x["anime_image_path"] = f"covers/{x['anime_id']}.jpg"
 
 page = f"""<title>Hollowish — MAL teması</title>
-<style id="mal-base">{base_css}</style>
+<style id="mal-base">{base_css}{popups_css}</style>
 <style id="hollowish">{theme_css}</style>
 <style>
 /* Preview-only parts (the install band); the theme never touches rk- classes */
@@ -43,6 +45,14 @@ page = f"""<title>Hollowish — MAL teması</title>
 .rk-legend {{ display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: 12px; color: #474a56; }}
 .rk-legend span {{ display: inline-flex; align-items: center; gap: 6px; }}
 .rk-legend i {{ display: inline-block; width: 12px; height: 12px; border: 2px solid #17122b; border-radius: 50%; }}
+.rk-panels {{ grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 14px; border-top: 2px dashed #d8ccb8; }}
+.rk-panels b {{ font: 600 15px "Fredoka", system-ui, sans-serif; margin-right: 6px; }}
+#rk-panels {{ display: contents; }}
+.rk-chip {{ border: 2px solid #17122b; border-radius: 999px; padding: 4px 13px; background: #fff; color: #17122b; font: 600 13px "Fredoka", system-ui, sans-serif; cursor: pointer; }}
+.rk-chip:hover {{ background: #ffd84a; }}
+.rk-chip-dark[aria-pressed="true"] {{ background: #17122b; color: #fff8ec; }}
+.rk-chip:focus-visible {{ outline: 2px solid #191b22; outline-offset: 2px; }}
+.fa-star::before {{ content: "★"; font-style: normal; }} .fa-star {{ font-style: normal; margin-right: 4px; }}
 @media (max-width: 760px) {{ .rk-band-in {{ grid-template-columns: 1fr; }} }}
 </style>
 
@@ -69,6 +79,7 @@ page = f"""<title>Hollowish — MAL teması</title>
       <li>Custom CSS kutusundakini sil, kopyaladığını yapıştır, kaydet.</li>
       <li>Liste sütunlarında <b>Image</b> açık kalsın (kapaklar oradan geliyor; şu an açık).</li>
     </ol>
+    <div class="rk-panels"><b>Panelleri dene</b><div id="rk-panels"></div></div>
   </div>
   <textarea class="rk-css" id="rk-css" readonly aria-label="Tema CSS'i">{html.escape(theme_css)}</textarea>
 </section>
@@ -188,6 +199,8 @@ document.getElementById('rk-copy').addEventListener('click', async () => {{
 }});
 render();
 </script>
+<script>
+{panels_js}</script>
 """
 (OUT / "index.html").write_text(page)
 print("wrote", OUT / "index.html", len(page))

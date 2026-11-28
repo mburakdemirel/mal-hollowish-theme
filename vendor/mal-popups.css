@@ -1,0 +1,532 @@
+/* MyAnimeList's own popup CSS (fancybox, mal-modal, filters panel), light and dark, for the preview only. */
+#fancybox-loading{background:transparent;cursor:pointer;display:none;height:40px;left:50%;margin-left:-20px;margin-top:-20px;overflow:hidden;position:fixed;top:50%;width:40px;z-index:1104}
+* html #fancybox-loading{margin-top:0;position:absolute}
+#fancybox-loading div{background:transparent url(https://cdn.myanimelist.net/images/fancybox/fancy_loading.png) no-repeat;height:480px;left:0;position:absolute;top:0;width:40px}
+#fancybox-overlay{background:#000;bottom:0;display:none;left:0;position:fixed;right:0;top:0;z-index:1100}
+* html #fancybox-overlay{position:absolute;width:100%}
+#fancybox-tmp{border:0;display:none;margin:0;overflow:auto;padding:0}
+#fancybox-wrap{display:none;left:0;margin:0;padding:20px;position:absolute;top:0;z-index:1101}
+#fancybox-outer{background:#fff;height:100%;position:relative;width:100%}
+#fancybox-inner{color:#000;height:1px;left:0;margin:0;outline:none;overflow:hidden;padding:0;position:absolute;top:0;width:1px}
+#fancybox-hide-sel-frame{background:transparent;height:100%;left:0;position:absolute;top:0;width:100%}
+#fancybox-close{background:url(https://cdn.myanimelist.net/images/fancybox/fancy_close.png) top left no-repeat;cursor:pointer;display:none;height:32px;position:absolute;right:-15px;top:-15px;width:32px;z-index:1103}
+#fancybox_error{color:#444;font:normal 12px/20px Arial}
+#fancybox-content{height:auto;margin:0;padding:0;width:auto}
+#fancybox-img{border:none;height:100%;-ms-interpolation-mode:bicubic;line-height:0;margin:0;outline:none;padding:0;vertical-align:top;width:100%}
+#fancybox-frame{border:none;display:block;height:100%;position:relative;width:100%}
+#fancybox-title{bottom:0;font-family:Arial;font-size:12px;left:0;position:absolute;z-index:1102}
+.fancybox-title-inside{color:#303030;padding:10px 0;text-align:center}
+.fancybox-title-outside{color:#fff;font-weight:700;padding-top:5px;text-align:center}
+.fancybox-title-over{color:#fff;text-align:left}
+#fancybox-title-over{background:url(https://cdn.myanimelist.net/images/fancybox/fancy_title_over.png);display:block;padding:10px}
+#fancybox-title-wrap{display:inline-block}
+#fancybox-title-wrap span{float:left;height:32px}
+#fancybox-title-left{background:transparent url(https://cdn.myanimelist.net/images/fancybox/fancy_title_left.png) repeat-x;padding-left:15px}
+#fancybox-title-main{background:transparent url(https://cdn.myanimelist.net/images/fancybox/fancy_title_main.png) repeat-x;color:#fff;font-weight:700;line-height:29px}
+#fancybox-title-right{background:transparent url(https://cdn.myanimelist.net/images/fancybox/fancy_title_right.png) repeat-x;padding-left:15px}
+#fancybox-left,#fancybox-right{background-image:url(https://cdn.myanimelist.net/images/fancybox/blank.gif);bottom:0;cursor:pointer;display:none;height:100%;outline:none;position:absolute;width:35%;z-index:1102}
+#fancybox-left{left:0}
+#fancybox-right{right:0}
+#fancybox-left-ico,#fancybox-right-ico{cursor:pointer;display:block;height:30px;left:-9999px;margin-top:-15px;position:absolute;top:50%;width:30px;z-index:1102}
+#fancybox-left-ico{background:transparent url(https://cdn.myanimelist.net/images/fancybox/fancy_nav_left.png) no-repeat}
+#fancybox-right-ico{background:transparent url(https://cdn.myanimelist.net/images/fancybox/fancy_nav_right.png) no-repeat}
+#fancybox-left:hover,#fancybox-right:hover{visibility:visible}
+#fancybox-left:hover span{left:20px}
+#fancybox-right:hover span{left:auto;right:20px}
+div.fancy-bg{border:0;margin:0;padding:0;position:absolute;z-index:1001}
+div#fancy-bg-n{background:transparent url(https://cdn.myanimelist.net/images/fancybox/fancy_shadow_n.png) repeat-x;height:20px;left:0;top:-20px;width:100%}
+div#fancy-bg-ne{background:transparent url(https://cdn.myanimelist.net/images/fancybox/fancy_shadow_ne.png) no-repeat;height:20px;right:-20px;top:-20px;width:20px}
+div#fancy-bg-e{background:transparent url(https://cdn.myanimelist.net/images/fancybox/fancy_shadow_e.png) repeat-y;height:100%;right:-20px;top:0;width:20px}
+div#fancy-bg-se{background:transparent url(https://cdn.myanimelist.net/images/fancybox/fancy_shadow_se.png) no-repeat;bottom:-20px;height:20px;right:-20px;width:20px}
+div#fancy-bg-s{background:transparent url(https://cdn.myanimelist.net/images/fancybox/fancy_shadow_s.png) repeat-x;bottom:-20px;height:20px;left:0;width:100%}
+div#fancy-bg-sw{background:transparent url(https://cdn.myanimelist.net/images/fancybox/fancy_shadow_sw.png) no-repeat;bottom:-20px;height:20px;left:-20px;width:20px}
+div#fancy-bg-w{background:transparent url(https://cdn.myanimelist.net/images/fancybox/fancy_shadow_w.png) repeat-y;height:100%;left:-20px;top:0;width:20px}
+div#fancy-bg-nw{background:transparent url(https://cdn.myanimelist.net/images/fancybox/fancy_shadow_nw.png) no-repeat;height:20px;left:-20px;top:-20px;width:20px}
+.dark-mode #fancybox-overlay{background:#e0e0e0!important}
+.dark-mode #fancybox-outer{background:#121212!important}
+.dark-mode #fancybox-inner{color:#e0e0e0!important}
+.dark-mode #fancybox_error{color:#bbb!important}
+.dark-mode .fancybox-title-inside{color:#cfcfcf!important}
+.dark-mode .fancybox-title-outside{color:#121212!important}
+.dark-mode .fancybox-title-over{color:#121212!important}
+.dark-mode #fancybox-title-main{color:#121212!important}
+a.mal-btn,button.mal-btn{border-radius:4px;display:inline-block;font-family:Verdana,Arial;font-size:11px;line-height:1;margin:0 4px;padding:6px 14px;text-decoration:none!important}
+a.mal-btn:not(:disabled),button.mal-btn:not(:disabled){cursor:pointer}
+a.mal-btn.small,button.mal-btn.small{font-size:11px;padding:4px 10px}
+a.mal-btn.large,button.mal-btn.large{font-size:12px;padding:8px 20px}
+a.mal-btn.primary,button.mal-btn.primary{background-color:#2e51a2;border:1px solid #2e51a2;color:#fff}
+a.mal-btn.primary.pressed,button.mal-btn.primary.pressed{background-color:#1d3366;border:1px solid #1d3366;color:#fff}
+a.mal-btn.primary:disabled,a.mal-btn.primary.disabled,button.mal-btn.primary:disabled,button.mal-btn.primary.disabled{background-color:#1d3366;border:1px solid #2e51a2;color:#fff;opacity:.6;pointer-events:none}
+a.mal-btn.primary:visited,button.mal-btn.primary:visited{background-color:#2e51a2;color:#fff}
+a.mal-btn.primary.outline,button.mal-btn.primary.outline{background-color:#fff;border:1px solid #2e51a2;color:#1c439b}
+a.mal-btn.primary.outline:disabled,a.mal-btn.primary.outline.disabled,a.mal-btn.primary.outline.pressed,button.mal-btn.primary.outline:disabled,button.mal-btn.primary.outline.disabled,button.mal-btn.primary.outline.pressed{background-color:rgba(46,81,162,.15);border:1px solid #2e51a2;color:#1c439b}
+a.mal-btn.primary.outline.noborder,button.mal-btn.primary.outline.noborder{background-color:transparent}
+a.mal-btn.primary.outline.noborder.pressed,button.mal-btn.primary.outline.noborder.pressed{background-color:rgba(46,81,162,.15);color:#1c439b}
+a.mal-btn.secondary,button.mal-btn.secondary{background-color:#5d5d5d;border:1px solid #5d5d5d;color:#fff}
+a.mal-btn.secondary.pressed,button.mal-btn.secondary.pressed{background-color:#373737;border:1px solid #373737;color:#fff}
+a.mal-btn.secondary:disabled,a.mal-btn.secondary.disabled,button.mal-btn.secondary:disabled,button.mal-btn.secondary.disabled{background-color:#373737;border:1px solid #d8d8d8;color:#fff;opacity:.6;pointer-events:none}
+a.mal-btn.secondary:visited,button.mal-btn.secondary:visited{background-color:#5d5d5d;color:#fff}
+a.mal-btn.secondary.outline,button.mal-btn.secondary.outline{background-color:#fff;border:1px solid #d8d8d8;color:#5d5d5d}
+a.mal-btn.secondary.outline:disabled,a.mal-btn.secondary.outline.disabled,a.mal-btn.secondary.outline.pressed,button.mal-btn.secondary.outline:disabled,button.mal-btn.secondary.outline.disabled,button.mal-btn.secondary.outline.pressed{background-color:rgba(93,93,93,.1);border:1px solid #d8d8d8;color:#5d5d5d}
+a.mal-btn.secondary.outline.noborder,button.mal-btn.secondary.outline.noborder{background-color:transparent}
+a.mal-btn.secondary.outline.noborder.pressed,button.mal-btn.secondary.outline.noborder.pressed{background-color:rgba(93,93,93,.1);color:#5d5d5d}
+a.mal-btn.info,button.mal-btn.info{background-color:#1b9fd8;border:1px solid #1b9fd8;color:#fff}
+a.mal-btn.info.pressed,button.mal-btn.info.pressed{background-color:#136d94;border:1px solid #136d94;color:#fff}
+a.mal-btn.info:disabled,a.mal-btn.info.disabled,button.mal-btn.info:disabled,button.mal-btn.info.disabled{background-color:#136d94;border:1px solid #1b9fd8;color:#fff;opacity:.6;pointer-events:none}
+a.mal-btn.info:visited,button.mal-btn.info:visited{background-color:#1b9fd8;color:#fff}
+a.mal-btn.info.outline,button.mal-btn.info.outline{background-color:#fff;border:1px solid #1b9fd8;color:#1b9fd8}
+a.mal-btn.info.outline:disabled,a.mal-btn.info.outline.disabled,a.mal-btn.info.outline.pressed,button.mal-btn.info.outline:disabled,button.mal-btn.info.outline.disabled,button.mal-btn.info.outline.pressed{background-color:rgba(27,159,216,.1);border:1px solid #1b9fd8;color:#1b9fd8}
+a.mal-btn.info.outline.noborder,button.mal-btn.info.outline.noborder{background-color:transparent}
+a.mal-btn.info.outline.noborder.pressed,button.mal-btn.info.outline.noborder.pressed{background-color:rgba(27,159,216,.1);color:#1b9fd8}
+a.mal-btn.warn,button.mal-btn.warn{background-color:#ff8a00;border:1px solid #ff8a00;color:#fff}
+a.mal-btn.warn.pressed,button.mal-btn.warn.pressed{background-color:#b36100;border:1px solid #b36100;color:#fff}
+a.mal-btn.warn:disabled,a.mal-btn.warn.disabled,button.mal-btn.warn:disabled,button.mal-btn.warn.disabled{background-color:#b36100;border:1px solid #ff8a00;color:#fff;opacity:.6;pointer-events:none}
+a.mal-btn.warn:visited,button.mal-btn.warn:visited{background-color:#ff8a00;color:#fff}
+a.mal-btn.warn.outline,button.mal-btn.warn.outline{background-color:#fff;border:1px solid #ff8a00;color:#ff8a00}
+a.mal-btn.warn.outline:disabled,a.mal-btn.warn.outline.disabled,a.mal-btn.warn.outline.pressed,button.mal-btn.warn.outline:disabled,button.mal-btn.warn.outline.disabled,button.mal-btn.warn.outline.pressed{background-color:rgba(255,138,0,.1);border:1px solid #ff8a00;color:#ff8a00}
+a.mal-btn.warn.outline.noborder,button.mal-btn.warn.outline.noborder{background-color:transparent}
+a.mal-btn.warn.outline.noborder.pressed,button.mal-btn.warn.outline.noborder.pressed{background-color:rgba(255,138,0,.1);color:#ff8a00}
+a.mal-btn.danger,button.mal-btn.danger{background-color:#cb3d2f;border:1px solid #cb3d2f;color:#fff}
+a.mal-btn.danger.pressed,button.mal-btn.danger.pressed{background-color:#8d2a21;border:1px solid #8d2a21;color:#fff}
+a.mal-btn.danger:disabled,a.mal-btn.danger.disabled,button.mal-btn.danger:disabled,button.mal-btn.danger.disabled{background-color:#8d2a21;border:1px solid #cb3d2f;color:#fff;opacity:.6;pointer-events:none}
+a.mal-btn.danger:visited,button.mal-btn.danger:visited{background-color:#cb3d2f;color:#fff}
+a.mal-btn.danger.outline,button.mal-btn.danger.outline{background-color:#fff;border:1px solid #cb3d2f;color:#cb3d2f}
+a.mal-btn.danger.outline:disabled,a.mal-btn.danger.outline.disabled,a.mal-btn.danger.outline.pressed,button.mal-btn.danger.outline:disabled,button.mal-btn.danger.outline.disabled,button.mal-btn.danger.outline.pressed{background-color:rgba(203,61,47,.1);border:1px solid #cb3d2f;color:#cb3d2f}
+a.mal-btn.danger.outline.noborder,button.mal-btn.danger.outline.noborder{background-color:transparent}
+a.mal-btn.danger.outline.noborder.pressed,button.mal-btn.danger.outline.noborder.pressed{background-color:rgba(203,61,47,.1);color:#cb3d2f}
+a.mal-btn.success,button.mal-btn.success{background-color:#40954e;border:1px solid #40954e;color:#fff}
+a.mal-btn.success.pressed,button.mal-btn.success.pressed{background-color:#295f32;border:1px solid #295f32;color:#fff}
+a.mal-btn.success:disabled,a.mal-btn.success.disabled,button.mal-btn.success:disabled,button.mal-btn.success.disabled{background-color:#295f32;border:1px solid #40954e;color:#fff;opacity:.6;pointer-events:none}
+a.mal-btn.success:visited,button.mal-btn.success:visited{background-color:#40954e;color:#fff}
+a.mal-btn.success.outline,button.mal-btn.success.outline{background-color:#fff;border:1px solid #40954e;color:#40954e}
+a.mal-btn.success.outline:disabled,a.mal-btn.success.outline.disabled,a.mal-btn.success.outline.pressed,button.mal-btn.success.outline:disabled,button.mal-btn.success.outline.disabled,button.mal-btn.success.outline.pressed{background-color:rgba(64,149,78,.1);border:1px solid #40954e;color:#40954e}
+a.mal-btn.success.outline.noborder,button.mal-btn.success.outline.noborder{background-color:transparent}
+a.mal-btn.success.outline.noborder.pressed,button.mal-btn.success.outline.noborder.pressed{background-color:rgba(64,149,78,.1);color:#40954e}
+.mal-btn-toolbar{align-items:center;-webkit-box-align:center;display:-webkit-box;display:-ms-flexbox;display:flex;-ms-flex-align:center;font-size:0;margin:2px 0}
+.mal-btn-toolbar .mal-dropdown-outer{margin:0 4px}
+.mal-btn-toolbar .mal-dropdown-outer .mal-btn{margin:0}
+.mal-btn-toolbar :first-child{margin-left:0}
+.mal-btn-toolbar :last-child{margin-right:0}
+.mal-btn-toolbar .text{font-size:11px;margin:0 4px}
+.mal-btn-group{color:mal-get((text:#000,inverse:#fff,disabled:#bababa,caption:#6a6a6a,bg:#fff,info:#f6f6f6,highlight:rgba(106,106,106,.1),shadow:rgba(0,0,0,.1),border:#e5e5e5,border-dark:#d8d8d8),"text");display:-webkit-inline-box;display:-ms-inline-flexbox;display:inline-flex;margin:2px 0;vertical-align:middle}
+.mal-btn-group .mal-btn{border-radius:0;-webkit-box-flex:1;-ms-flex:1 1 auto;flex:1 1 auto;margin:0}
+.mal-btn-group .mal-btn:first-of-type{border-bottom-left-radius:4px;border-top-left-radius:4px}
+.mal-btn-group .mal-btn:last-of-type{border-bottom-right-radius:4px;border-top-right-radius:4px}
+.mal-btn-group .mal-btn:not(:last-of-type):not(.noborder){border-right:1px solid #fff}
+.mal-btn-group .mal-btn:not(:last-of-type):not(.noborder).outline:not(.noborder){border-right:0}
+.mal-btn-group.multicolor .mal-btn:not(:last-of-type){border-right:0}
+.mal-btn-group .text{border:1px solid transparent;line-height:1;padding:4px 8px}
+.mal-btn-dropdown.chevron:after{content:'\f078';font-family:'Font Awesome 6 Pro';font-weight:900;margin-left:4px}
+.mal-navbar .mal-btn-toolbar,.mal-navbar .mal-btn-group{margin:0}
+.page-common a.mal-btn.bookstore-preview-button{background-color:#2e51a2!important;border:0;color:#fff!important;padding:6px 10px}
+.page-common a.mal-btn.bookstore-preview-button:hover{background-color:#1d3366!important}
+.page-common a.mal-btn.bookstore-preview-button.bookstore-preview-button-2{background-color:#181818!important;color:#fff!important}
+.page-common a.mal-btn.bookstore-preview-button.bookstore-preview-button-2:hover{background-color:#3e3e3e!important}
+.page-common a.mal-btn.bookstore-preview-button img.bookstore-icon,.page-common a.mal-btn.bookstore-preview-button i.bookstore-icon{font-size:12px;height:14px;vertical-align:middle;width:14px}
+.page-common .bookstore-left-preview .mal-btn-group{position:relative;width:100%}
+.page-common .bookstore-left-preview .mal-btn-group button.dropdown{max-width:30px;padding:6px 0}
+.page-common .bookstore-left-preview .mal-btn-group .mal-dropdown-menu{width:100%}
+.page-common .bookstore-left-preview .mal-btn-group .mal-dropdown-menu .dropdown-text{line-height:1.0rem}
+.page-common .bookstore-left-preview .mal-btn-group .mal-dropdown-menu .item img.bookstore-icon,.page-common .bookstore-left-preview .mal-btn-group .mal-dropdown-menu .item i.bookstore-icon{font-size:12px;height:14px;vertical-align:middle;width:14px}
+.page-common .bookstore-detail-right-bL1ppqjf .manga-store-preview-info .manga-store-preview-bottom .preview a.mal-btn.bookstore-preview-button{margin:0}
+.dark-mode .page-common a.mal-btn.bookstore-preview-button,.dark-mode .page-common a.mal-btn.bookstore-preview-button.bookstore-preview-button-1,.dark-mode .page-common a.mal-btn.bookstore-preview-button.bookstore-preview-button-2{background-color:#414141!important;border:0;color:#fff!important}
+.dark-mode .page-common a.mal-btn.bookstore-preview-button:hover,.dark-mode .page-common a.mal-btn.bookstore-preview-button.bookstore-preview-button-1:hover,.dark-mode .page-common a.mal-btn.bookstore-preview-button.bookstore-preview-button-2:hover{background-color:#343434!important}
+.dark-mode .page-common a.mal-btn.bookstore-preview-button.bookstore-preview-button-1{background-color:#4f74c8!important}
+.dark-mode .page-common a.mal-btn.bookstore-preview-button.bookstore-preview-button-1 img.bookstore-icon,.dark-mode .page-common a.mal-btn.bookstore-preview-button.bookstore-preview-button-1 i.bookstore-icon{color:#fff!important}
+.dark-mode .page-common .bookstore-interest-stacks a.mal-btn.bookstore-preview-button{background-color:#414141!important;border:0;color:#fff!important}
+.dark-mode .page-common .bookstore-interest-stacks a.mal-btn.bookstore-preview-button:hover{background-color:#343434!important}
+.mal-modal{height:100vh;left:0;opacity:0;outline:0;overflow-x:hidden;overflow-y:auto;position:fixed;top:0;transform:scale(0);-webkit-transform:scale(0);-webkit-transition:opacity .4s,-webkit-transform 0s .4s;transition:opacity .4s,-webkit-transform 0s .4s;transition:opacity .4s,transform 0s .4s;transition:opacity .4s,transform 0s .4s,-webkit-transform 0s .4s;width:100vw;z-index:1040}
+.mal-modal.show{opacity:1;-webkit-transform:scale(1);transform:scale(1);-webkit-transition:opacity .4s;transition:opacity .4s}
+.mal-modal.broadcast-sheet .mal-modal-dialog .mal-modal-content .mal-modal-header{-webkit-box-direction:normal;-webkit-box-orient:vertical;display:-webkit-box;display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column}
+.mal-modal.broadcast-sheet .mal-modal-dialog .mal-modal-content .mal-modal-header .row2{text-align:right}
+.mal-modal.broadcast-sheet .mal-modal-dialog .mal-modal-content .mal-modal-header .row.row1 .caption,.mal-modal.broadcast-sheet .mal-modal-dialog .mal-modal-content .mal-modal-header .row.row1 .title,.mal-modal.broadcast-sheet .mal-modal-dialog .mal-modal-content .mal-modal-header .row.row1 .subtitle{max-width:none}
+.mal-modal .mal-modal-dialog{-webkit-box-shadow:5px 5px 5px rgba(0,0,0,.25);box-shadow:5px 5px 5px rgba(0,0,0,.25);margin:8rem auto 0;max-width:500px;pointer-events:none;position:relative;text-align:left;width:auto}
+.mal-modal .mal-modal-dialog.preview{max-width:821px}
+.mal-modal .mal-modal-dialog.preview .mal-modal-content .mal-modal-header{border-bottom:0;padding:1.5rem}
+.mal-modal .mal-modal-dialog.preview .review-element{padding:0 10px}
+.mal-modal .mal-modal-dialog.preview .review-element .thumbbody{border-bottom:0;display:-webkit-box}
+.mal-modal .mal-modal-dialog.preview .review-element .thumbbody .reaction-box .btn-reaction{pointer-events:none}
+.mal-modal .mal-modal-dialog .mal-modal-content{background-clip:padding-box;background-color:#fff;border:1px solid rgba(0,0,0,.2);border-radius:.3rem;-webkit-box-direction:normal;-webkit-box-orient:vertical;color:#000;display:-ms-flexbox;display:-webkit-box;display:flex;-ms-flex-direction:column;flex-direction:column;outline:0;pointer-events:auto;position:relative;width:100%}
+.mal-modal .mal-modal-dialog .mal-modal-content button.btn-close{background:transparent;border:0;border-radius:.25rem;-webkit-box-sizing:content-box;box-sizing:content-box;color:#000;cursor:pointer;font-size:20px;height:1rem;opacity:.5;padding:0;position:absolute;right:1rem;top:.75rem;width:1rem}
+.mal-modal .mal-modal-dialog .mal-modal-content button.btn-close:hover{opacity:.7}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-header{border-bottom:1px solid #dde1ec;border-top-left-radius:calc(.3rem - 1px);border-top-right-radius:calc(.3rem - 1px);padding:.75rem 1rem}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-header .row.reverse{text-align:right}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-header .row.row1{line-height:1.5}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-header .row.row1 .caption,.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-header .row.row1 .title,.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-header .row.row1 .subtitle{max-width:440px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-header .row.row1 .caption{margin-bottom:2px}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-header .row.row1 .title{font-size:12px;font-weight:700}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-header .row input.js-broadcast-hide-unavailable{position:relative;top:2px}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body{border-bottom-left-radius:calc(.3rem - 1px);border-bottom-right-radius:calc(.3rem - 1px);position:relative}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .content{-webkit-box-sizing:border-box;box-sizing:border-box;font-size:11px;line-height:1.5;margin:1rem;max-height:400px;overflow-y:auto;padding:0}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .content input,.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .content select,.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .content textarea.showtext{border:1px solid #d8d8d8;border-radius:4px;-webkit-box-sizing:border-box;box-sizing:border-box;margin:4px 0;padding:4px 6px;width:100%}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .content textarea.showtext{height:200px;overflow-y:auto;overscroll-behavior-y:contain;resize:vertical}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .footer{background-color:#f6f6f6;border-top:1px solid #d8d8d8;-webkit-box-sizing:border-box;box-sizing:border-box;font-size:11px;line-height:1.5;margin:0;padding:.66rem 1rem}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .footer .mal-btn-toolbar{-webkit-box-pack:end;-ms-flex-pack:end;justify-content:flex-end}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .error{color:#b25959;font-size:12px;margin:1rem;padding:0}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .broadcasts{list-style:none;margin:0;padding:0}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .broadcasts .broadcast{border-top:1px solid #dde1ec}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .broadcasts .broadcast a{align-items:center;-webkit-box-align:center;display:-webkit-box;display:-ms-flexbox;display:flex;-ms-flex-align:center;padding:12px 14px}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .broadcasts .broadcast a:hover{background-color:#f8f8f8}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .broadcasts .broadcast a .broadcast-icon{border-radius:4px;-webkit-box-flex:0;-ms-flex:0 0 24px;flex:0 0 24px;height:24px;-o-object-fit:contain;object-fit:contain;width:24px}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .broadcasts .broadcast a .broadcast-icon-fallback{background-color:#ebebeb;color:#666;display:inline-block;font-weight:700;line-height:24px;text-align:center}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .broadcasts .broadcast a .caption{-webkit-box-flex:1;-ms-flex:1 1 auto;flex:1 1 auto;line-height:18px;margin-left:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .broadcasts .broadcast a .broadcast-ext{-webkit-box-flex:0;color:#666;-ms-flex:0 0 auto;flex:0 0 auto;margin-left:8px}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .broadcasts .broadcast[data-available=false] .caption:after{color:#b25959;content:'*';display:inline-block;margin-left:2px}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .broadcast-credit{background-color:#f8f8f8;color:#666;font-size:9px;line-height:10px;padding:8px 14px;text-align:right}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .broadcast-credit-logo{background-image:url(https://cdn.myanimelist.net/images/justwatch.svg);background-position:left bottom;background-repeat:no-repeat;background-size:contain;display:inline-block;height:10px;vertical-align:baseline;width:62px}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .nodata{color:#b25959;margin:1rem}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score{font-size:12px;margin:1rem 2rem;padding:0}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score li{list-style:none;margin:8px 0}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score li a{border:1px solid #2e51a2;border-radius:4px;display:block;padding:8px 12px}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score li a.voted,.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score li a:hover{background-color:#2e51a2;color:#fff;text-decoration:none}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score li a.voted:after,.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score li a:hover:after{content:"\f058";font-family:FontAwesome;font-size:14px;font-weight:900;padding-top:1px;position:absolute;right:46px}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score li a .mr8{margin-right:8px}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score-label{font-size:12px;margin:1rem}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score-label .caution{color:#b25959}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score-footer{-webkit-box-direction:normal;-webkit-box-orient:horizontal;-webkit-box-pack:justify;display:-ms-flexbox;display:flex;display:-webkit-box;-ms-flex-direction:row;flex-direction:row;-ms-flex-pack:justify;-ms-flex-wrap:wrap;flex-wrap:wrap;font-size:11px;justify-content:space-between;margin:1rem}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score-footer .left{margin:auto 0;text-align:left}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score-footer .right{margin:auto 0;text-align:right}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score-footer a{border-radius:4px;padding:8px}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score-footer a:hover{background-color:rgba(46,81,162,.1);text-decoration:none}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-reply{background-color:#f6f6f6;border-bottom:1px solid #f0f0f0;border-top:1px solid #f0f0f0;font-size:12px;margin:0 0 4px;padding:1rem}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-reply .textarea{-webkit-box-sizing:border-box;box-sizing:border-box;margin-bottom:8px;min-height:160px;padding:6px;width:100%}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-reply .textarea::-webkit-input-placeholder{color:#d8d8d8}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-reply .textarea::-moz-placeholder{color:#d8d8d8}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-reply .textarea::-ms-input-placeholder{color:#d8d8d8}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-reply .textarea::placeholder{color:#d8d8d8}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-replies{color:#888}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-replies .friends img.modal-vote-replies-friend{border:1px solid #f0f0f0;margin:2px;max-height:24px;max-width:24px;vertical-align:middle}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-profile-comment-description{-webkit-box-pack:justify;display:-webkit-box;display:-ms-flexbox;display:flex;-ms-flex-pack:justify;justify-content:space-between;margin:12px 20px}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-profile-comment-description .description-text{margin:auto 0}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-profile-comment-description .description-button{margin-right:0}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-profile-comment-description .description-button .fas{margin-right:4px}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-profile-comment-quote{background-color:#f6f6f6;color:#787878;line-height:13px;margin:0 32px;padding:12px;word-break:break-word;word-wrap:break-word}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-profile-comment-form{background-color:#f6f6f6;margin:12px 0 24px;padding:12px 32px}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-profile-comment-form .textarea{border:1px solid #d8d8d8;-webkit-box-sizing:border-box;box-sizing:border-box;height:120px;margin-bottom:10px;padding:12px;resize:none;width:100%}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-profile-comment-form .textarea::-webkit-input-placeholder{color:#d8d8d8}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-profile-comment-form .textarea::-moz-placeholder{color:#d8d8d8}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-profile-comment-form .textarea::-ms-input-placeholder{color:#d8d8d8}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-profile-comment-form .textarea::placeholder{color:#d8d8d8}
+.mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-profile-comment-form .message{color:#d40;margin-top:10px}
+.mal-modal.modal-friends-update-settings .mal-modal-dialog{border-radius:.3rem;max-width:none;overflow:hidden;width:640px}
+.mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content{-webkit-box-sizing:border-box;box-sizing:border-box;overflow:hidden}
+.mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content button.btn-close{display:none}
+.mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-header{display:none}
+.mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body{margin-bottom:0;padding-bottom:10px}
+.mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body table{border-collapse:collapse;display:table;width:100%}
+.mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body table th,.mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body table td{border:#bebebe 1px solid;padding:6px 12px}
+.mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body table th:first-child,.mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body table td:first-child{border-left:none}
+.mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body table th:last-child,.mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body table td:last-child{border-right:none}
+.mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body table tr:first-child th{border-top:none}
+.mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body table th{background-color:#f0f0f0;font-weight:400}
+.mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body table th:not(:first-child){text-align:center;width:50px}
+.mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body table .title-wrap{min-height:35px}
+.mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body table .title{font-weight:700}
+.mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body table .overview{color:#787878;margin-top:2px}
+.mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body .switch{padding:4px;text-align:center}
+.mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body .switch input[type=checkbox]{display:none;margin:0}
+.mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body .switch input[type=checkbox]+label{border:#1c439b 1px solid;border-radius:10px;color:#1c439b;cursor:pointer;display:inline-block;font-family:Avenir,lucida grande,tahoma,verdana,arial,sans-serif;font-size:10px;font-weight:700;height:16px;padding:2px 6px 0;position:relative;-webkit-transition-duration:.3s;transition-duration:.3s;-webkit-transition-property:all;transition-property:all;-webkit-transition-timing-function:ease-in-out;transition-timing-function:ease-in-out;width:36px}
+.mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body .switch input[type=checkbox]+label:after{background-color:#1c439b;border-radius:50%;content:'';display:block;height:14px;left:2px;margin-top:-7px;position:absolute;top:50%;width:14px}
+.mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body .switch input[type=checkbox]+label:before{color:#1c439b;content:'Off';display:block;font-family:Avenir,lucida grande,tahoma,verdana,arial,sans-serif;font-weight:700;position:absolute;right:6px;text-align:right;top:2px}
+.mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body .switch input[type=checkbox]:checked+label{background-color:#e1e7f5;text-align:left}
+.mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body .switch input[type=checkbox]:checked+label:after{left:32px}
+.mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body .switch input[type=checkbox]:checked+label:before{content:'On';right:26px}
+.mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body .mal-btn-toolbar{-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center;margin-top:10px;text-align:center}
+.mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body .message{color:#d40;margin-top:10px;text-align:center}
+.mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body .ajax-loader{background-color:rgba(255,255,255,.5);background-image:url(https://cdn.myanimelist.net/images/xmlhttp-loader.gif?v=1634263200);background-position:center center;background-repeat:no-repeat;background-size:24px 24px;display:none;height:100%;left:0;position:absolute;top:0;width:100%}
+.mal-modal-backdrop{background-color:#000;height:100vh;left:0;opacity:0;position:fixed;top:0;-webkit-transform:scale(0);transform:scale(0);-webkit-transition:opacity .4s,-webkit-transform 0s .4s;transition:opacity .4s,-webkit-transform 0s .4s;transition:opacity .4s,transform 0s .4s;transition:opacity .4s,transform 0s .4s,-webkit-transform 0s .4s;width:100vw;z-index:1020}
+.mal-modal-backdrop.show{opacity:.4;-webkit-transform:scale(1);transform:scale(1);-webkit-transition:opacity .4s;transition:opacity .4s}
+.dark-mode .mal-modal .mal-modal-dialog{-webkit-box-shadow:5px 5px 5px rgba(224,224,224,.1)!important;box-shadow:5px 5px 5px rgba(224,224,224,.1)!important}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body{background-color:#222!important}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score li a{background-color:#414141;border:1px solid #272727!important;color:#e0e0e0}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .broadcasts .broadcast a:hover{background-color:#353535!important}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .broadcast-credit{background-color:#272727!important}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .broadcast-credit-logo{background-image:url(https://cdn.myanimelist.net/images/justwatch-white.svg)!important}
+.dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-body .switch input[type=checkbox]+label{border:#414141 1px solid!important}
+.dark-mode .mal-modal-backdrop.show{opacity:.6!important}
+.membership .membership-manager .next-action .mal-btn{font-size:14px;font-weight:900;margin-bottom:5px;padding:12px 16px}
+.page-forum .forum.thread .message .message-container .content .message-toolbar .toolbar .mal-btn,.page-forum .forum.thread .message .message-container .content .message-toolbar .toolbar .mal-dropdown-menu .item{font-size:12px!important}
+.page-forum .topic-switch-layout .mal-btn{font-size:16px;padding:4px}
+.mal-profile-card a.mal-btn,.mal-profile-card button.mal-btn{font-size:12px}
+.profile.statistics .content-container .container-right a.mal-btn.large.pressed.outline.noborder{font-family:Avenir,lucida grande,tahoma,verdana,arial,sans-serif;padding:8px 0;text-align:center;width:120px}
+.profile.statistics .content-container .container-right a.mal-btn.large.pressed.outline.noborder:hover{opacity:.8}
+.profile.statistics .content-container .container-right a.mal-btn.large.pressed.outline.noborder .disabled{color:#999;cursor:default}
+.profile.statistics .footer_nav.mal-navbar .center .mal-btn-toolbar{-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center}
+.profile.statistics .filter .mal-btn-toolbar.wrap{-moz-column-gap:8px;-webkit-column-gap:8px;column-gap:8px}
+.profile.statistics .filter .mal-btn-toolbar.wrap button.mal-btn{margin:unset}
+.profile.statistics .filter button.mal-btn.outline.primary.active{background-color:#e1e7f5!important;color:#2e51a2}
+.profile.statistics .filter button.mal-btn.outline.secondary{background-color:#fff;border:1px solid #d8d8d8;color:#5d5d5d}
+.profile.statistics .filter button.mal-btn.outline.secondary.disabled,.profile.statistics .filter button.mal-btn.outline.secondary:disabled{background-color:#ebebeb;color:#787878}
+.profile.statistics .filter button.mal-btn.outline.secondary.pressed{background-color:rgba(93,93,93,.1)}
+.profile.statistics .filter button.mal-btn.custom-picker{height:24.6px;padding:3px 14px}
+.twentieth-anniversary .twentieth-anniversary-content .mal-btn{border-radius:.5em;font-size:1em;padding:1em}
+.twentieth-anniversary .twentieth-anniversary-content .claim-badge .mal-btn.voted{opacity:.6;pointer-events:none}
+mal-score-selector .container button.mal-btn.pressed{background-color:#e1e7f5!important}
+.daterangepicker .mal-btn.cancelBtn{background-color:#fff;border:1px solid #e0e0e0;color:#323232;font-size:11px;font-weight:400}
+.daterangepicker .mal-btn.applyBtn{background-color:#2e51a2;border:1px solid #2e51a2;color:#fff;font-size:11px;font-weight:400}
+.sp date-range-picker .custom-picker.mal-btn.primary.outline.noborder.active{background-color:rgba(46,81,162,.15)}
+.sp .daterangepicker .mal-btn.cancelBtn{background-color:#fff;border:1px solid #e0e0e0;color:#323232;font-size:14px;font-weight:400;padding:4px 10px;width:40%}
+.sp .daterangepicker .mal-btn.applyBtn{background-color:#2e51a2;border:1px solid #2e51a2;color:#fff;font-size:14px;font-weight:400;padding:4px 10px;width:40%}
+.dark-mode a.mal-btn,.dark-mode button.mal-btn{border-radius:4px;display:inline-block;font-family:Verdana,Arial;font-size:11px;line-height:1;margin:0 4px;padding:6px 14px;text-decoration:none!important}
+.dark-mode a.mal-btn:not(:disabled),.dark-mode button.mal-btn:not(:disabled){cursor:pointer}
+.dark-mode a.mal-btn.small,.dark-mode button.mal-btn.small{font-size:11px;padding:4px 10px}
+.dark-mode a.mal-btn.large,.dark-mode button.mal-btn.large{font-size:12px;padding:8px 20px}
+.dark-mode a.mal-btn.primary,.dark-mode button.mal-btn.primary{background-color:#4f74c8;border:1px solid #4f74c8;color:#e0e0e0}
+.dark-mode a.mal-btn.primary.pressed,.dark-mode button.mal-btn.primary.pressed{background-color:#1d3366;border:1px solid #1d3366;color:#e0e0e0}
+.dark-mode a.mal-btn.primary:disabled,.dark-mode a.mal-btn.primary.disabled,.dark-mode button.mal-btn.primary:disabled,.dark-mode button.mal-btn.primary.disabled{background-color:#1d3366;border:1px solid #4f74c8;color:#e0e0e0;opacity:.6;pointer-events:none}
+.dark-mode a.mal-btn.primary:visited,.dark-mode button.mal-btn.primary:visited{background-color:#4f74c8;color:#e0e0e0}
+.dark-mode a.mal-btn.primary.outline,.dark-mode button.mal-btn.primary.outline{background-color:#e0e0e0;border:1px solid #4f74c8;color:#abc4ed}
+.dark-mode a.mal-btn.primary.outline:disabled,.dark-mode a.mal-btn.primary.outline.disabled,.dark-mode a.mal-btn.primary.outline.pressed,.dark-mode button.mal-btn.primary.outline:disabled,.dark-mode button.mal-btn.primary.outline.disabled,.dark-mode button.mal-btn.primary.outline.pressed{background-color:rgba(79,116,200,.25);border:1px solid #4f74c8;color:#abc4ed}
+.dark-mode a.mal-btn.primary.outline.noborder,.dark-mode button.mal-btn.primary.outline.noborder{background-color:transparent}
+.dark-mode a.mal-btn.primary.outline.noborder.pressed,.dark-mode button.mal-btn.primary.outline.noborder.pressed{background-color:rgba(79,116,200,.25);color:#abc4ed}
+.dark-mode a.mal-btn.secondary,.dark-mode button.mal-btn.secondary{background-color:#a2a2a2;border:1px solid #a2a2a2;color:#121212}
+.dark-mode a.mal-btn.secondary.pressed,.dark-mode button.mal-btn.secondary.pressed{background-color:#7c7c7c;border:1px solid #7c7c7c;color:#121212}
+.dark-mode a.mal-btn.secondary:disabled,.dark-mode a.mal-btn.secondary.disabled,.dark-mode button.mal-btn.secondary:disabled,.dark-mode button.mal-btn.secondary.disabled{background-color:#7c7c7c;border:1px solid rgba(255,255,255,.2);color:#121212;opacity:.6;pointer-events:none}
+.dark-mode a.mal-btn.secondary:visited,.dark-mode button.mal-btn.secondary:visited{background-color:#a2a2a2;color:#121212}
+.dark-mode a.mal-btn.secondary.outline,.dark-mode button.mal-btn.secondary.outline{background-color:#121212;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.6)}
+.dark-mode a.mal-btn.secondary.outline:disabled,.dark-mode a.mal-btn.secondary.outline.disabled,.dark-mode a.mal-btn.secondary.outline.pressed,.dark-mode button.mal-btn.secondary.outline:disabled,.dark-mode button.mal-btn.secondary.outline.disabled,.dark-mode button.mal-btn.secondary.outline.pressed{background-color:rgba(162,162,162,.2);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.6)}
+.dark-mode a.mal-btn.secondary.outline.noborder,.dark-mode button.mal-btn.secondary.outline.noborder{background-color:transparent}
+.dark-mode a.mal-btn.secondary.outline.noborder.pressed,.dark-mode button.mal-btn.secondary.outline.noborder.pressed{background-color:rgba(162,162,162,.2);color:rgba(255,255,255,.6)}
+.dark-mode a.mal-btn.info,.dark-mode button.mal-btn.info{background-color:#1b9fd8;border:1px solid #1b9fd8;color:#121212}
+.dark-mode a.mal-btn.info.pressed,.dark-mode button.mal-btn.info.pressed{background-color:#136d94;border:1px solid #136d94;color:#121212}
+.dark-mode a.mal-btn.info:disabled,.dark-mode a.mal-btn.info.disabled,.dark-mode button.mal-btn.info:disabled,.dark-mode button.mal-btn.info.disabled{background-color:#136d94;border:1px solid #1b9fd8;color:#121212;opacity:.6;pointer-events:none}
+.dark-mode a.mal-btn.info:visited,.dark-mode button.mal-btn.info:visited{background-color:#1b9fd8;color:#121212}
+.dark-mode a.mal-btn.info.outline,.dark-mode button.mal-btn.info.outline{background-color:#121212;border:1px solid #1b9fd8;color:#1b9fd8}
+.dark-mode a.mal-btn.info.outline:disabled,.dark-mode a.mal-btn.info.outline.disabled,.dark-mode a.mal-btn.info.outline.pressed,.dark-mode button.mal-btn.info.outline:disabled,.dark-mode button.mal-btn.info.outline.disabled,.dark-mode button.mal-btn.info.outline.pressed{background-color:rgba(27,159,216,.25);border:1px solid #1b9fd8;color:#1b9fd8}
+.dark-mode a.mal-btn.info.outline.noborder,.dark-mode button.mal-btn.info.outline.noborder{background-color:transparent}
+.dark-mode a.mal-btn.info.outline.noborder.pressed,.dark-mode button.mal-btn.info.outline.noborder.pressed{background-color:rgba(27,159,216,.25);color:#1b9fd8}
+.dark-mode a.mal-btn.warn,.dark-mode button.mal-btn.warn{background-color:#ff8a00;border:1px solid #ff8a00;color:#121212}
+.dark-mode a.mal-btn.warn.pressed,.dark-mode button.mal-btn.warn.pressed{background-color:#b36100;border:1px solid #b36100;color:#121212}
+.dark-mode a.mal-btn.warn:disabled,.dark-mode a.mal-btn.warn.disabled,.dark-mode button.mal-btn.warn:disabled,.dark-mode button.mal-btn.warn.disabled{background-color:#b36100;border:1px solid #ff8a00;color:#121212;opacity:.6;pointer-events:none}
+.dark-mode a.mal-btn.warn:visited,.dark-mode button.mal-btn.warn:visited{background-color:#ff8a00;color:#121212}
+.dark-mode a.mal-btn.warn.outline,.dark-mode button.mal-btn.warn.outline{background-color:#121212;border:1px solid #ff8a00;color:#ff8a00}
+.dark-mode a.mal-btn.warn.outline:disabled,.dark-mode a.mal-btn.warn.outline.disabled,.dark-mode a.mal-btn.warn.outline.pressed,.dark-mode button.mal-btn.warn.outline:disabled,.dark-mode button.mal-btn.warn.outline.disabled,.dark-mode button.mal-btn.warn.outline.pressed{background-color:rgba(255,138,0,.25);border:1px solid #ff8a00;color:#ff8a00}
+.dark-mode a.mal-btn.warn.outline.noborder,.dark-mode button.mal-btn.warn.outline.noborder{background-color:transparent}
+.dark-mode a.mal-btn.warn.outline.noborder.pressed,.dark-mode button.mal-btn.warn.outline.noborder.pressed{background-color:rgba(255,138,0,.25);color:#ff8a00}
+.dark-mode a.mal-btn.danger,.dark-mode button.mal-btn.danger{background-color:#ff887a;border:1px solid #ff887a;color:#121212}
+.dark-mode a.mal-btn.danger.pressed,.dark-mode button.mal-btn.danger.pressed{background-color:#ff442e;border:1px solid #ff442e;color:#121212}
+.dark-mode a.mal-btn.danger:disabled,.dark-mode a.mal-btn.danger.disabled,.dark-mode button.mal-btn.danger:disabled,.dark-mode button.mal-btn.danger.disabled{background-color:#ff442e;border:1px solid #ff887a;color:#121212;opacity:.6;pointer-events:none}
+.dark-mode a.mal-btn.danger:visited,.dark-mode button.mal-btn.danger:visited{background-color:#ff887a;color:#121212}
+.dark-mode a.mal-btn.danger.outline,.dark-mode button.mal-btn.danger.outline{background-color:#121212;border:1px solid #ff887a;color:#ff887a}
+.dark-mode a.mal-btn.danger.outline:disabled,.dark-mode a.mal-btn.danger.outline.disabled,.dark-mode a.mal-btn.danger.outline.pressed,.dark-mode button.mal-btn.danger.outline:disabled,.dark-mode button.mal-btn.danger.outline.disabled,.dark-mode button.mal-btn.danger.outline.pressed{background-color:rgba(255,136,122,.25);border:1px solid #ff887a;color:#ff887a}
+.dark-mode a.mal-btn.danger.outline.noborder,.dark-mode button.mal-btn.danger.outline.noborder{background-color:transparent}
+.dark-mode a.mal-btn.danger.outline.noborder.pressed,.dark-mode button.mal-btn.danger.outline.noborder.pressed{background-color:rgba(255,136,122,.25);color:#ff887a}
+.dark-mode a.mal-btn.success,.dark-mode button.mal-btn.success{background-color:#40954e;border:1px solid #40954e;color:#121212}
+.dark-mode a.mal-btn.success.pressed,.dark-mode button.mal-btn.success.pressed{background-color:#295f32;border:1px solid #295f32;color:#121212}
+.dark-mode a.mal-btn.success:disabled,.dark-mode a.mal-btn.success.disabled,.dark-mode button.mal-btn.success:disabled,.dark-mode button.mal-btn.success.disabled{background-color:#295f32;border:1px solid #40954e;color:#121212;opacity:.6;pointer-events:none}
+.dark-mode a.mal-btn.success:visited,.dark-mode button.mal-btn.success:visited{background-color:#40954e;color:#121212}
+.dark-mode a.mal-btn.success.outline,.dark-mode button.mal-btn.success.outline{background-color:#121212;border:1px solid #40954e;color:#40954e}
+.dark-mode a.mal-btn.success.outline:disabled,.dark-mode a.mal-btn.success.outline.disabled,.dark-mode a.mal-btn.success.outline.pressed,.dark-mode button.mal-btn.success.outline:disabled,.dark-mode button.mal-btn.success.outline.disabled,.dark-mode button.mal-btn.success.outline.pressed{background-color:rgba(64,149,78,.1);border:1px solid #40954e;color:#40954e}
+.dark-mode a.mal-btn.success.outline.noborder,.dark-mode button.mal-btn.success.outline.noborder{background-color:transparent}
+.dark-mode a.mal-btn.success.outline.noborder.pressed,.dark-mode button.mal-btn.success.outline.noborder.pressed{background-color:rgba(64,149,78,.1);color:#40954e}
+.dark-mode .mal-btn-toolbar{align-items:center;-webkit-box-align:center;display:-webkit-box;display:-ms-flexbox;display:flex;-ms-flex-align:center;font-size:0;margin:2px 0}
+.dark-mode .mal-btn-toolbar .mal-dropdown-outer{margin:0 4px}
+.dark-mode .mal-btn-toolbar .mal-dropdown-outer .mal-btn{margin:0}
+.dark-mode .mal-btn-toolbar :first-child{margin-left:0}
+.dark-mode .mal-btn-toolbar :last-child{margin-right:0}
+.dark-mode .mal-btn-toolbar .text{font-size:11px;margin:0 4px}
+.dark-mode .mal-btn-group{color:mal-get((text:#e0e0e0,inverse:#121212,disabled:#777,caption:#959595,bg:#121212,info:#222,highlight:rgba(149,149,149,.1),shadow:rgba(224,224,224,.1),border:#272727,border-dark:#353535),"text");display:-webkit-inline-box;display:-ms-inline-flexbox;display:inline-flex;margin:2px 0;vertical-align:middle}
+.dark-mode .mal-btn-group .mal-btn{border-radius:0;-webkit-box-flex:1;-ms-flex:1 1 auto;flex:1 1 auto;margin:0}
+.dark-mode .mal-btn-group .mal-btn:first-of-type{border-bottom-left-radius:4px;border-top-left-radius:4px}
+.dark-mode .mal-btn-group .mal-btn:last-of-type{border-bottom-right-radius:4px;border-top-right-radius:4px}
+.dark-mode .mal-btn-group .mal-btn:not(:last-of-type):not(.noborder){border-right:1px solid #121212}
+.dark-mode .mal-btn-group .mal-btn:not(:last-of-type):not(.noborder).outline:not(.noborder){border-right:0}
+.dark-mode .mal-btn-group.multicolor .mal-btn:not(:last-of-type){border-right:0}
+.dark-mode .mal-btn-group .text{border:1px solid transparent;line-height:1;padding:4px 8px}
+.dark-mode .mal-btn-dropdown.chevron:after{content:'\f078';font-family:'Font Awesome 6 Pro';font-weight:900;margin-left:4px}
+.dark-mode .mal-navbar .mal-btn-toolbar,.dark-mode .mal-navbar .mal-btn-group{margin:0}
+.dark-mode a.mal-btn.primary.outline,.dark-mode button.mal-btn.primary.outline{background-color:transparent}
+.dark-mode a.mal-btn.secondary.outline,.dark-mode button.mal-btn.secondary.outline{background-color:transparent}
+.dark-mode a.mal-btn.info.outline,.dark-mode button.mal-btn.info.outline{background-color:transparent}
+.dark-mode a.mal-btn.warn.outline,.dark-mode button.mal-btn.warn.outline{background-color:transparent}
+.dark-mode a.mal-btn.danger.outline,.dark-mode button.mal-btn.danger.outline{background-color:transparent}
+.dark-mode a.mal-btn.success.outline,.dark-mode button.mal-btn.success.outline{background-color:transparent}
+.dark-mode a.mal-btn.primary:disabled,.dark-mode a.mal-btn.primary.disabled,.dark-mode button.mal-btn.primary:disabled,.dark-mode button.mal-btn.primary.disabled{background-color:rgba(255,255,255,.1);border:1px solid transparent;color:#abc4ed}
+.dark-mode a.mal-btn.primary.outline,.dark-mode button.mal-btn.primary.outline{background-color:rgba(255,255,255,.2);border:1px solid #272727;color:#e0e0e0}
+.dark-mode a.mal-btn.primary.outline:hover,.dark-mode a.mal-btn.primary.outline:disabled,.dark-mode a.mal-btn.primary.outline.disabled,.dark-mode a.mal-btn.primary.outline.pressed,.dark-mode button.mal-btn.primary.outline:hover,.dark-mode button.mal-btn.primary.outline:disabled,.dark-mode button.mal-btn.primary.outline.disabled,.dark-mode button.mal-btn.primary.outline.pressed{background-color:rgba(255,255,255,.1);border:1px solid #272727;color:#abc4ed}
+.dark-mode a.mal-btn.primary.outline.noborder,.dark-mode button.mal-btn.primary.outline.noborder{color:#abc4ed}
+.dark-mode a.mal-btn.primary.outline.noborder:hover,.dark-mode a.mal-btn.primary.outline.noborder.pressed,.dark-mode button.mal-btn.primary.outline.noborder:hover,.dark-mode button.mal-btn.primary.outline.noborder.pressed{background-color:rgba(255,255,255,.1);border:1px solid transparent}
+.dark-mode a.mal-btn.primary.outline.noborder:disabled,.dark-mode a.mal-btn.primary.outline.noborder.disabled,.dark-mode button.mal-btn.primary.outline.noborder:disabled,.dark-mode button.mal-btn.primary.outline.noborder.disabled{background-color:rgba(255,255,255,.1);border:1px solid transparent}
+.dark-mode .mal-modal{height:100vh;left:0;opacity:0;outline:0;overflow-x:hidden;overflow-y:auto;position:fixed;top:0;transform:scale(0);-webkit-transform:scale(0);-webkit-transition:opacity .4s,-webkit-transform 0s .4s;transition:opacity .4s,-webkit-transform 0s .4s;transition:opacity .4s,transform 0s .4s;transition:opacity .4s,transform 0s .4s,-webkit-transform 0s .4s;width:100vw;z-index:1040}
+.dark-mode .mal-modal.show{opacity:1;-webkit-transform:scale(1);transform:scale(1);-webkit-transition:opacity .4s;transition:opacity .4s}
+.dark-mode .mal-modal.broadcast-sheet .mal-modal-dialog .mal-modal-content .mal-modal-header{-webkit-box-direction:normal;-webkit-box-orient:vertical;display:-webkit-box;display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column}
+.dark-mode .mal-modal.broadcast-sheet .mal-modal-dialog .mal-modal-content .mal-modal-header .row2{text-align:right}
+.dark-mode .mal-modal.broadcast-sheet .mal-modal-dialog .mal-modal-content .mal-modal-header .row.row1 .caption,.dark-mode .mal-modal.broadcast-sheet .mal-modal-dialog .mal-modal-content .mal-modal-header .row.row1 .title,.dark-mode .mal-modal.broadcast-sheet .mal-modal-dialog .mal-modal-content .mal-modal-header .row.row1 .subtitle{max-width:none}
+.dark-mode .mal-modal .mal-modal-dialog{-webkit-box-shadow:5px 5px 5px rgba(224,224,224,.25);box-shadow:5px 5px 5px rgba(224,224,224,.25);margin:8rem auto 0;max-width:500px;pointer-events:none;position:relative;text-align:left;width:auto}
+.dark-mode .mal-modal .mal-modal-dialog.preview{max-width:821px}
+.dark-mode .mal-modal .mal-modal-dialog.preview .mal-modal-content .mal-modal-header{border-bottom:0;padding:1.5rem}
+.dark-mode .mal-modal .mal-modal-dialog.preview .review-element{padding:0 10px}
+.dark-mode .mal-modal .mal-modal-dialog.preview .review-element .thumbbody{border-bottom:0;display:-webkit-box}
+.dark-mode .mal-modal .mal-modal-dialog.preview .review-element .thumbbody .reaction-box .btn-reaction{pointer-events:none}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content{background-clip:padding-box;background-color:#121212;border:1px solid rgba(224,224,224,.2);border-radius:.3rem;-webkit-box-direction:normal;-webkit-box-orient:vertical;color:#e0e0e0;display:-ms-flexbox;display:-webkit-box;display:flex;-ms-flex-direction:column;flex-direction:column;outline:0;pointer-events:auto;position:relative;width:100%}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content button.btn-close{background:transparent;border:0;border-radius:.25rem;-webkit-box-sizing:content-box;box-sizing:content-box;color:#e0e0e0;cursor:pointer;font-size:20px;height:1rem;opacity:.5;padding:0;position:absolute;right:1rem;top:.75rem;width:1rem}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content button.btn-close:hover{opacity:.7}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-header{border-bottom:1px solid #1a1e29;border-top-left-radius:calc(.3rem - 1px);border-top-right-radius:calc(.3rem - 1px);padding:.75rem 1rem}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-header .row.reverse{text-align:right}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-header .row.row1{line-height:1.5}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-header .row.row1 .caption,.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-header .row.row1 .title,.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-header .row.row1 .subtitle{max-width:440px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-header .row.row1 .caption{margin-bottom:2px}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-header .row.row1 .title{font-size:12px;font-weight:700}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-header .row input.js-broadcast-hide-unavailable{position:relative;top:2px}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body{border-bottom-left-radius:calc(.3rem - 1px);border-bottom-right-radius:calc(.3rem - 1px);position:relative}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .content{-webkit-box-sizing:border-box;box-sizing:border-box;font-size:11px;line-height:1.5;margin:1rem;max-height:400px;overflow-y:auto;padding:0}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .content input,.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .content select,.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .content textarea.showtext{border:1px solid #353535;border-radius:4px;-webkit-box-sizing:border-box;box-sizing:border-box;margin:4px 0;padding:4px 6px;width:100%}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .content textarea.showtext{height:200px;overflow-y:auto;overscroll-behavior-y:contain;resize:vertical}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .footer{background-color:#222;border-top:1px solid #353535;-webkit-box-sizing:border-box;box-sizing:border-box;font-size:11px;line-height:1.5;margin:0;padding:.66rem 1rem}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .footer .mal-btn-toolbar{-webkit-box-pack:end;-ms-flex-pack:end;justify-content:flex-end}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .error{color:#d98080;font-size:12px;margin:1rem;padding:0}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .broadcasts{list-style:none;margin:0;padding:0}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .broadcasts .broadcast{border-top:1px solid #1a1e29}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .broadcasts .broadcast a{align-items:center;-webkit-box-align:center;display:-webkit-box;display:-ms-flexbox;display:flex;-ms-flex-align:center;padding:12px 14px}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .broadcasts .broadcast a:hover{background-color:#181818}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .broadcasts .broadcast a .broadcast-icon{border-radius:4px;-webkit-box-flex:0;-ms-flex:0 0 24px;flex:0 0 24px;height:24px;-o-object-fit:contain;object-fit:contain;width:24px}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .broadcasts .broadcast a .broadcast-icon-fallback{background-color:#333;color:#999;display:inline-block;font-weight:700;line-height:24px;text-align:center}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .broadcasts .broadcast a .caption{-webkit-box-flex:1;-ms-flex:1 1 auto;flex:1 1 auto;line-height:18px;margin-left:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .broadcasts .broadcast a .broadcast-ext{-webkit-box-flex:0;color:#999;-ms-flex:0 0 auto;flex:0 0 auto;margin-left:8px}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .broadcasts .broadcast[data-available=false] .caption:after{color:#d98080;content:'*';display:inline-block;margin-left:2px}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .broadcast-credit{background-color:#181818;color:#999;font-size:9px;line-height:10px;padding:8px 14px;text-align:right}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .broadcast-credit-logo{background-image:url(https://cdn.myanimelist.net/images/justwatch.svg);background-position:left bottom;background-repeat:no-repeat;background-size:contain;display:inline-block;height:10px;vertical-align:baseline;width:62px}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .nodata{color:#d98080;margin:1rem}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score{font-size:12px;margin:1rem 2rem;padding:0}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score li{list-style:none;margin:8px 0}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score li a{border:1px solid #4f74c8;border-radius:4px;display:block;padding:8px 12px}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score li a.voted,.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score li a:hover{background-color:#4f74c8;color:#e0e0e0;text-decoration:none}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score li a.voted:after,.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score li a:hover:after{content:"\f058";font-family:FontAwesome;font-size:14px;font-weight:900;padding-top:1px;position:absolute;right:46px}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score li a .mr8{margin-right:8px}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score-label{font-size:12px;margin:1rem}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score-label .caution{color:#d98080}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score-footer{-webkit-box-direction:normal;-webkit-box-orient:horizontal;-webkit-box-pack:justify;display:-ms-flexbox;display:flex;display:-webkit-box;-ms-flex-direction:row;flex-direction:row;-ms-flex-pack:justify;-ms-flex-wrap:wrap;flex-wrap:wrap;font-size:11px;justify-content:space-between;margin:1rem}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score-footer .left{margin:auto 0;text-align:left}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score-footer .right{margin:auto 0;text-align:right}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score-footer a{border-radius:4px;padding:8px}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score-footer a:hover{background-color:rgba(79,116,200,.1);text-decoration:none}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-reply{background-color:#222;border-bottom:1px solid #222;border-top:1px solid #222;font-size:12px;margin:0 0 4px;padding:1rem}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-reply .textarea{-webkit-box-sizing:border-box;box-sizing:border-box;margin-bottom:8px;min-height:160px;padding:6px;width:100%}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-reply .textarea::-webkit-input-placeholder{color:#272727}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-reply .textarea::-moz-placeholder{color:#272727}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-reply .textarea::-ms-input-placeholder{color:#272727}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-reply .textarea::placeholder{color:#272727}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-replies{color:#a3a3a3}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-replies .friends img.modal-vote-replies-friend{border:1px solid #222;margin:2px;max-height:24px;max-width:24px;vertical-align:middle}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-profile-comment-description{-webkit-box-pack:justify;display:-webkit-box;display:-ms-flexbox;display:flex;-ms-flex-pack:justify;justify-content:space-between;margin:12px 20px}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-profile-comment-description .description-text{margin:auto 0}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-profile-comment-description .description-button{margin-right:0}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-profile-comment-description .description-button .fas{margin-right:4px}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-profile-comment-quote{background-color:#222;color:#a3a3a3;line-height:13px;margin:0 32px;padding:12px;word-break:break-word;word-wrap:break-word}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-profile-comment-form{background-color:#222;margin:12px 0 24px;padding:12px 32px}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-profile-comment-form .textarea{border:1px solid #353535;-webkit-box-sizing:border-box;box-sizing:border-box;height:120px;margin-bottom:10px;padding:12px;resize:none;width:100%}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-profile-comment-form .textarea::-webkit-input-placeholder{color:#272727}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-profile-comment-form .textarea::-moz-placeholder{color:#272727}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-profile-comment-form .textarea::-ms-input-placeholder{color:#272727}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-profile-comment-form .textarea::placeholder{color:#272727}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-profile-comment-form .message{color:#ff8440;margin-top:10px}
+.dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog{border-radius:.3rem;max-width:none;overflow:hidden;width:640px}
+.dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content{-webkit-box-sizing:border-box;box-sizing:border-box;overflow:hidden}
+.dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content button.btn-close{display:none}
+.dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-header{display:none}
+.dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body{margin-bottom:0;padding-bottom:10px}
+.dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body table{border-collapse:collapse;display:table;width:100%}
+.dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body table th,.dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body table td{border:#414141 1px solid;padding:6px 12px}
+.dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body table th:first-child,.dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body table td:first-child{border-left:none}
+.dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body table th:last-child,.dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body table td:last-child{border-right:none}
+.dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body table tr:first-child th{border-top:none}
+.dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body table th{background-color:#222;font-weight:400}
+.dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body table th:not(:first-child){text-align:center;width:50px}
+.dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body table .title-wrap{min-height:35px}
+.dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body table .title{font-weight:700}
+.dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body table .overview{color:#a3a3a3;margin-top:2px}
+.dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body .switch{padding:4px;text-align:center}
+.dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body .switch input[type=checkbox]{display:none;margin:0}
+.dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body .switch input[type=checkbox]+label{border:#abc4ed 1px solid;border-radius:10px;color:#abc4ed;cursor:pointer;display:inline-block;font-family:Avenir,lucida grande,tahoma,verdana,arial,sans-serif;font-size:10px;font-weight:700;height:16px;padding:2px 6px 0;position:relative;-webkit-transition-duration:.3s;transition-duration:.3s;-webkit-transition-property:all;transition-property:all;-webkit-transition-timing-function:ease-in-out;transition-timing-function:ease-in-out;width:36px}
+.dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body .switch input[type=checkbox]+label:after{background-color:#abc4ed;border-radius:50%;content:'';display:block;height:14px;left:2px;margin-top:-7px;position:absolute;top:50%;width:14px}
+.dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body .switch input[type=checkbox]+label:before{color:#abc4ed;content:'Off';display:block;font-family:Avenir,lucida grande,tahoma,verdana,arial,sans-serif;font-weight:700;position:absolute;right:6px;text-align:right;top:2px}
+.dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body .switch input[type=checkbox]:checked+label{background-color:#353535;text-align:left}
+.dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body .switch input[type=checkbox]:checked+label:after{left:32px}
+.dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body .switch input[type=checkbox]:checked+label:before{content:'On';right:26px}
+.dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body .mal-btn-toolbar{-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center;margin-top:10px;text-align:center}
+.dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body .message{color:#ff8440;margin-top:10px;text-align:center}
+.dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-content .mal-modal-body .ajax-loader{background-color:rgba(18,18,18,.5);background-image:url(https://cdn.myanimelist.net/images/xmlhttp-loader.gif?v=1634263200);background-position:center center;background-repeat:no-repeat;background-size:24px 24px;display:none;height:100%;left:0;position:absolute;top:0;width:100%}
+.dark-mode .mal-modal-backdrop{background-color:#121212;height:100vh;left:0;opacity:0;position:fixed;top:0;-webkit-transform:scale(0);transform:scale(0);-webkit-transition:opacity .4s,-webkit-transform 0s .4s;transition:opacity .4s,-webkit-transform 0s .4s;transition:opacity .4s,transform 0s .4s;transition:opacity .4s,transform 0s .4s,-webkit-transform 0s .4s;width:100vw;z-index:1020}
+.dark-mode .mal-modal-backdrop.show{opacity:.4;-webkit-transform:scale(1);transform:scale(1);-webkit-transition:opacity .4s;transition:opacity .4s}
+.dark-mode .dark-mode .mal-modal .mal-modal-dialog{-webkit-box-shadow:5px 5px 5px rgba(224,224,224,.1)!important;box-shadow:5px 5px 5px rgba(224,224,224,.1)!important}
+.dark-mode .dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body{background-color:#222!important}
+.dark-mode .dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-score li a{background-color:#414141;border:1px solid #272727!important;color:#e0e0e0}
+.dark-mode .dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .broadcasts .broadcast a:hover{background-color:#353535!important}
+.dark-mode .dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .broadcast-credit{background-color:#272727!important}
+.dark-mode .dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .broadcast-credit-logo{background-image:url(https://cdn.myanimelist.net/images/justwatch-white.svg)!important}
+.dark-mode .dark-mode .mal-modal.modal-friends-update-settings .mal-modal-dialog .mal-modal-body .switch input[type=checkbox]+label{border:#414141 1px solid!important}
+.dark-mode .dark-mode .mal-modal-backdrop.show{opacity:.6!important}
+.dark-mode .membership .membership-manager .next-action .mal-btn{font-size:14px;font-weight:900;margin-bottom:5px;padding:12px 16px}
+.dark-mode .page-forum .forum.thread .message .message-container .content .message-toolbar .toolbar .mal-btn,.dark-mode .page-forum .forum.thread .message .message-container .content .message-toolbar .toolbar .mal-dropdown-menu .item{font-size:12px!important}
+.dark-mode .page-forum .topic-switch-layout .mal-btn{font-size:16px;padding:4px}
+.dark-mode .mal-profile-card a.mal-btn,.dark-mode .mal-profile-card button.mal-btn{font-size:12px}
+.dark-mode .profile.statistics .content-container .container-right a.mal-btn.large.pressed.outline.noborder{font-family:Avenir,lucida grande,tahoma,verdana,arial,sans-serif;padding:8px 0;text-align:center;width:120px}
+.dark-mode .profile.statistics .content-container .container-right a.mal-btn.large.pressed.outline.noborder:hover{opacity:.8}
+.dark-mode .profile.statistics .content-container .container-right a.mal-btn.large.pressed.outline.noborder .disabled{color:#666;cursor:default}
+.dark-mode .profile.statistics .footer_nav.mal-navbar .center .mal-btn-toolbar{-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center}
+.dark-mode .profile.statistics .filter .mal-btn-toolbar.wrap{-moz-column-gap:8px;-webkit-column-gap:8px;column-gap:8px}
+.dark-mode .profile.statistics .filter .mal-btn-toolbar.wrap button.mal-btn{margin:unset}
+.dark-mode .profile.statistics .filter button.mal-btn.outline.primary.active{background-color:#353535!important;color:#abc4ed}
+.dark-mode .profile.statistics .filter button.mal-btn.outline.secondary{background-color:#121212;border:1px solid #353535;color:#a2a2a2}
+.dark-mode .profile.statistics .filter button.mal-btn.outline.secondary.disabled,.dark-mode .profile.statistics .filter button.mal-btn.outline.secondary:disabled{background-color:#333;color:#a3a3a3}
+.dark-mode .profile.statistics .filter button.mal-btn.outline.secondary.pressed{background-color:rgba(93,93,93,.1)}
+.dark-mode .profile.statistics .filter button.mal-btn.custom-picker{height:24.6px;padding:3px 14px}
+.dark-mode .twentieth-anniversary .twentieth-anniversary-content .mal-btn{border-radius:.5em;font-size:1em;padding:1em}
+.dark-mode .twentieth-anniversary .twentieth-anniversary-content .claim-badge .mal-btn.voted{opacity:.6;pointer-events:none}
+.dark-mode .profile.statistics .content-container .container-right .filter button.mal-btn.outline.primary.active{background-color:#353535;color:#abc4ed}
+.dark-mode .profile.statistics .content-container .container-right .filter button.mal-btn.outline.secondary{background-color:transparent;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.6)}
+.dark-mode .profile.statistics .content-container .container-right .filter button.mal-btn.outline.secondary.pressed{background-color:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.1)!important}
+.dark-mode .profile.statistics .content-container .container-right .filter button.mal-btn.outline.secondary.disabled{background-color:rgba(162,162,162,.2);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.6)}
+.dark-mode .profile.statistics .content-container .container-right a.mal-btn.large.pressed.outline.secondary.noborder.disabled{background-color:#222;color:#777}
+.dark-mode .profile.statistics .daterangepicker .mal-btn.cancelBtn{background-color:rgba(255,255,255,.2);border:1px solid #272727;color:#fff}
+.dark-mode .profile.statistics .daterangepicker .mal-btn.applyBtn{background-color:#4f74c8;color:#fff}
+.dark-mode .page-forum .topic-switch-layout .mal-btn.primary{background-color:#abc4ed;border:1px solid #5c5c5c;color:#121212}
+.dark-mode .page-forum .topic-switch-layout .mal-btn.primary.outline{background-color:transparent;border:1px solid #5c5c5c;color:#abc4ed}
+.dark-mode .page-forum .topic-switch-layout .mal-btn.primary.outline:hover,.dark-mode .page-forum .topic-switch-layout .mal-btn.primary.outline.pressed{background-color:#353535}
+.dark-mode .mal-modal textarea{background-color:#333;border-color:#353535;color:#e0e0e0}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-reply .textarea::-webkit-input-placeholder,.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-profile-comment-form .textarea::-webkit-input-placeholder{color:#666}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-reply .textarea::-moz-placeholder,.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-profile-comment-form .textarea::-moz-placeholder{color:#666}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-reply .textarea::-ms-input-placeholder,.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-profile-comment-form .textarea::-ms-input-placeholder{color:#666}
+.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-vote-reply .textarea::placeholder,.dark-mode .mal-modal .mal-modal-dialog .mal-modal-content .mal-modal-body .modal-profile-comment-form .textarea::placeholder{color:#666}
+#advanced-options{position: absolute; top: 24px; left: 0; right: 0; background-color: #F6F6F6; display: none; width: 860px; margin: 0 auto; padding: 25px 0px 30px; border: #EBEBEB 1px solid; -moz-box-shadow: 0px 2px 8px 0px rgba(0,0,0,0.3); -webkit-box-shadow: 0px 2px 8px 0px rgba(0,0,0,0.3); -o-box-shadow: 0px 2px 8px 0px rgba(0,0,0,0.3); -ms-box-shadow: 0px 2px 8px 0px rgba(0,0,0,0.3); box-shadow: 0px 2px 8px 0px rgba(0,0,0,0.3); color: #323232; text-align: left; font-family: 'Helvetica neue', Helvetica, "lucida grande", tahoma, verdana, arial, sans-serif; z-index: 1101;}
+#advanced-options .advanced-options-header{width: 750px; margin: 0px auto; padding-bottom: 4px; border-bottom: 1px solid #BEBEBE; font-size: 16px;}
+#advanced-options .advanced-options-header .description{font-size: 12px; font-weight: normal; margin-left: 8px;}
+#advanced-options select{-ms-appearance: none; -webkit-appearance: none; -moz-appearance: none; appearance: none; background-image: url(https://cdn.myanimelist.net/img/pc/ownlist/icon_pulldown_triangle.png); background-repeat: no-repeat; background-position: center right; background-size: 18px 8px; background-color: #FFFFFF; display: inline-block; height: 25px; padding: 4px 20px 4px 4px; padding-right: 4px\0; border: #BEBEBE 1px solid; border-radius: 0px; font-size: 12px;}
+#advanced-options select::-ms-expand{display: none;}
+#advanced-options select:disabled{background-image: url(https://cdn.myanimelist.net/img/pc/ownlist/icon_pulldown_triangle_disable.png); color: #9B9B9B;}
+#advanced-options input[type=text]{padding: 4px; border: #BEBEBE 1px solid;}
+#advanced-options input:focus{outline: none;}
+#advanced-options .sort-widget{margin: 0px auto; padding: 12px 0px 0px; width: 750px;}
+#advanced-options .sort-widget:last-of-type{padding-bottom: 45px;}
+#advanced-options .sort-widget select{width: 172px; margin-right: 8px;}
+#advanced-options .sort-widget input[type=radio]{display: none;}
+#advanced-options .sort-widget input[type=radio] + label{background-color: #FFFFFF; display: inline-block; width: 56px; padding: 5px 0px; border: #BEBEBE 1px solid; border-radius: 4px; color: #323232; font-size: 12px; text-align: center; cursor: pointer;}
+#advanced-options .sort-widget input[type=radio]:checked + label{background-color: #4065BA; border: #4065BA 1px solid; color: #FFFFFF;}
+#advanced-options .sort-widget input[type=radio]:disabled + label{border: #BEBEBE 1px solid; color: #9B9B9B;}
+#advanced-options .sort-widget input[type=radio]:checked:disabled + label{background-color: #FFFFFF; border: #BEBEBE 1px solid; color: #9B9B9B;}
+#advanced-options .filter-widget{margin: 0px auto; padding: 12px 0px 0; width: 750px;}
+#advanced-options .filter-widget select{margin-right: 8px; font-size: 12px;}
+#advanced-options .filter-widget.title input[type=text]{width: 360px;}
+#advanced-options .filter-widget.airing-status select,
+#advanced-options .filter-widget.publishing-status select{width: 152px;}
+#advanced-options .filter-widget.producer select,
+#advanced-options .filter-widget.magazine select{width: 360px;}
+#advanced-options .filter-widget.aired-date select.year,
+#advanced-options .filter-widget.published-date select.year{width: 80px;}
+#advanced-options .filter-widget.aired-date select.month,
+#advanced-options .filter-widget.published-date select.month,
+#advanced-options .filter-widget.aired-date select.day,
+#advanced-options .filter-widget.published-date select.day{width: 60px;}
+#advanced-options .filter-widget.aired-date .text,
+#advanced-options .filter-widget.published-date .text{display: inline-block; margin-right: 4px; font-size: 12px;}
+#advanced-options .filter-widget.aired-season select.year{width: 80px;}
+#advanced-options .filter-widget.aired-season select.season{width: 110px;}
+#advanced-options .sort-widget .widget-header,
+#advanced-options .filter-widget .widget-header{display: inline-block; width: 110px; font-size: 12px; font-family: 'Helvetica neue', Helvetica, "lucida grande", tahoma, verdana, arial, sans-serif;}
+#advanced-options .sort-widget:last-of-type,
+#advanced-options .filter-widget:last-of-type{padding-bottom: 40px;}
+#advanced-options .advanced-options-button{width: 750px; margin: 0px auto; padding: 12px 0px 0px; border-top: 1px solid #BEBEBE; text-align: center;}
+#advanced-options .btn-apply,
+#advanced-options .btn-clear{background-color: rgba(64, 101, 186, 1); display: inline-block; width: 135px; margin: 0 4px; padding: 6px 0px; border-radius: 4px; font-size: 12px; color: #FFFFFF; text-align: center; -moz-transition-property: all; -o-transition-property: all; -webkit-transition-property: all; transition-property: all; -moz-transition-duration: 0.3s; -o-transition-duration: 0.3s; -webkit-transition-duration: 0.3s; transition-duration: 0.3s; -moz-transition-timing-function: ease-in-out; -o-transition-timing-function: ease-in-out; -webkit-transition-timing-function: ease-in-out; transition-timing-function: ease-in-out}
+#advanced-options .btn-apply:hover,
+#advanced-options .btn-clear:hover{background-color: rgba(64, 101, 186, 0.8);}

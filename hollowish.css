@@ -136,6 +136,8 @@ body.ownlist ::selection {
 	z-index: 1;
 	width: min(1200px, calc(100% - 48px));
 	margin: 0 auto;
+	/* short lists still push the footer to the bottom of the screen */
+	min-height: calc(100vh - 90px);
 	background: none !important;
 	border: 0;
 	text-align: left;
@@ -832,6 +834,20 @@ body.ownlist ::selection {
 	border-radius: 999px;
 	box-shadow: 0 3px 0 var(--ss-ink);
 }
+.ownlist #advanced-options .sort-widget input[type="radio"] + label {
+	border: 2px solid var(--ss-ink);
+	border-radius: 999px;
+	color: var(--ss-ink);
+	font-weight: 700;
+}
+.ownlist #advanced-options .sort-widget input[type="radio"]:checked:not(:disabled) + label {
+	background: var(--ss-plan);
+	border: 2px solid var(--ss-ink);
+	color: var(--ss-ink);
+}
+.ownlist #advanced-options .sort-widget input[type="radio"]:disabled + label {
+	opacity: 0.5;
+}
 .ownlist .loading-space {
 	color: var(--ss-soft);
 }
@@ -843,6 +859,13 @@ body.ownlist ::selection {
 	border: 0;
 	color: var(--ss-soft);
 }
+.ownlist #recaptcha-terms {
+	position: relative;
+	z-index: 1;
+	margin: 0;
+	padding: 0 0 14px;
+	text-align: center;
+}
 .ownlist #copyright,
 .ownlist #recaptcha-terms,
 .ownlist #recaptcha-terms a {
@@ -852,26 +875,89 @@ body.ownlist ::selection {
 /* ---------- popups ---------- */
 
 /* "Set as completed?" / "Move to watching?" prompts (MAL's fancybox).
-   Padding and size sit on the inner box: fancybox measures it before showing the popup. */
+   MAL's script writes a measured size and position inline, which is wrong for our bigger content,
+   so the popup sizes and centers itself instead. */
 body.ownlist #fancybox-overlay {
 	background: var(--ss-ink) !important;
 }
-body.ownlist #fancybox-wrap:has(#fancybox-confirm-yes-button) #fancybox-outer {
+body.ownlist #fancybox-wrap:has(#fancybox-confirm-yes-button, .js-sns-post-block) {
+	position: fixed !important;
+	inset: 0 !important;
+	box-sizing: border-box;
+	width: fit-content !important;
+	max-width: 100vw;
+	height: fit-content !important;
+	margin: auto !important;
+}
+body.ownlist #fancybox-wrap:has(#fancybox-confirm-yes-button, .js-sns-post-block) #fancybox-outer {
+	height: auto !important;
+	padding: 10px;
+	box-sizing: border-box;
 	background: var(--ss-paper) !important;
 	border-radius: 22px;
 	box-shadow: 0 0 0 3px var(--ss-ink), 6px 8px 0 3px var(--ss-completed);
 	animation: ss-pop 0.35s var(--ss-bounce);
 }
-body.ownlist #fancybox-wrap:has(#fancybox-confirm-yes-button) #fancybox-content {
-	background: none !important;
-	border-color: transparent !important;
+body.ownlist #fancybox-wrap:has(#fancybox-confirm-yes-button, .js-sns-post-block) #fancybox-inner {
+	position: static !important;
+	width: auto !important;
+	height: auto !important;
+	overflow: visible !important;
+	color: var(--ss-ink) !important;
 }
-body.ownlist #fancybox-wrap:has(#fancybox-confirm-yes-button) .fancybox-bg {
+body.ownlist #fancybox-wrap .fancy-bg {
 	display: none;
+}
+/* the edit window: MAL's own page in a frame, only its outside can be themed */
+body.ownlist #fancybox-wrap:has(#fancybox-frame) #fancybox-outer {
+	border-radius: 22px;
+	box-shadow: 0 0 0 3px var(--ss-ink), 6px 8px 0 3px var(--ss-plan);
+}
+/* "Share to X?" */
+body.ownlist .js-sns-post-block > .box-shadow {
+	box-sizing: border-box;
+	width: 450px !important;
+	max-width: 100%;
+	margin: 0 !important;
+	padding: 10px 12px !important;
+	box-shadow: none !important;
+	color: var(--ss-ink);
+	font: 700 13px/1.5 var(--ss-text);
+}
+body.ownlist .js-sns-post-block form > div:first-child {
+	padding-right: 18px;
+	font: 600 17px/1.35 var(--ss-display) !important;
+}
+body.ownlist .js-sns-post-block textarea {
+	box-sizing: border-box;
+	width: 100% !important;
+	height: 76px !important;
+	margin-top: 4px;
+	padding: 8px 12px;
+	background: #fff !important;
+	border: 3px solid var(--ss-ink) !important;
+	border-radius: 14px;
+	color: var(--ss-ink) !important;
+	font: 600 14px/1.5 var(--ss-text) !important;
+}
+body.ownlist .js-sns-post-block .inputButton {
+	min-width: 104px;
+	padding: 6px 18px;
+	background: var(--ss-completed) !important;
+	border: 3px solid var(--ss-ink) !important;
+	border-radius: 999px;
+	box-shadow: 0 4px 0 var(--ss-ink);
+	color: var(--ss-ink) !important;
+	font: 600 14px/1.4 var(--ss-display);
+	cursor: pointer;
+}
+body.ownlist .js-sns-post-block .js-sns-fancybox-no {
+	background: var(--ss-paper-2) !important;
 }
 body.ownlist div:has(> div > #fancybox-confirm-yes-button) {
 	box-sizing: border-box;
 	width: 340px !important;
+	max-width: 100%;
 	padding: 14px 8px 12px;
 	color: var(--ss-ink) !important;
 	font: 600 17px/1.35 var(--ss-display) !important;
@@ -913,7 +999,7 @@ body.ownlist #fancybox-confirm-no-button:active {
 }
 
 /* close buttons: the same round sticker on both popups */
-body.ownlist #fancybox-wrap #fancybox-close,
+body.ownlist :is(#fancybox-wrap, #advanced-options) #fancybox-close,
 body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content button.btn-close {
 	box-sizing: border-box;
 	width: 34px;
@@ -928,7 +1014,7 @@ body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content button.btn-close {
 	text-align: center;
 	transition: transform 0.3s var(--ss-bounce);
 }
-body.ownlist #fancybox-wrap #fancybox-close::before,
+body.ownlist :is(#fancybox-wrap, #advanced-options) #fancybox-close::before,
 body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content button.btn-close::before {
 	content: "\00d7";
 	display: block;
@@ -938,7 +1024,7 @@ body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content button.btn-close::b
 body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content button.btn-close > i {
 	display: none;
 }
-body.ownlist #fancybox-wrap #fancybox-close:hover,
+body.ownlist :is(#fancybox-wrap, #advanced-options) #fancybox-close:hover,
 body.ownlist .mal-modal .mal-modal-dialog .mal-modal-content button.btn-close:hover {
 	transform: rotate(90deg) scale(1.1);
 }

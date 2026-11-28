@@ -22,8 +22,11 @@ MAL filters `@import`, so the theme writes it as `@\import`. Leave that as it is
 `preview/index.html` is a static copy of MAL's modern-list markup with MAL's base list CSS (`vendor/mal-base-list.css`) and the theme.
 
 ```sh
-python3 serve.py          # http://localhost:8765, reloads live as you edit hollowish.css
+./dev.sh                  # dev panel: starts the server, one key to open, copy the CSS or rebuild
+python3 serve.py          # just the server: http://localhost:8765, reloads live as you edit hollowish.css
 ```
+
+The buttons in the preview's top bar open every popup MAL can show on a list page (`preview_panels.js`), and toggle MAL's dark mode.
 
 To rebuild the preview from your own list:
 
@@ -39,4 +42,4 @@ The theme only targets MAL's own classes. If MAL changes its list HTML, the sele
 
 ## License
 
-[MIT](LICENSE). `vendor/mal-base-list.css` is MyAnimeList's own list CSS, included only so the preview renders; it is not covered by this license.
+[MIT](LICENSE). `vendor/mal-base-list.css` and `vendor/mal-popups.css` are MyAnimeList's own CSS, included only so the preview renders; they are not covered by this license.
