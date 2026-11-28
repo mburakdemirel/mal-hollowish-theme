@@ -34,3 +34,7 @@ python3 build_preview.py items.json covers/
 Cover images aren't committed (`preview/covers/` is gitignored), so the preview needs a rebuild to show covers.
 
 The theme only targets MAL's own classes. If MAL changes its list HTML, the selectors may need updating.
+
+## License
+
+[MIT](LICENSE). `vendor/mal-base-list.css` is MyAnimeList's own list CSS, included only so the preview renders; it is not covered by this license.
